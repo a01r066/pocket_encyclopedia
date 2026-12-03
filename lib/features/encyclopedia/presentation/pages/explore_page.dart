@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/error/failure_message.dart';
 import '../../../../core/routing/route_names.dart';
+import '../../../../core/widgets/app_logo.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../auth/presentation/widgets/account_button.dart';
@@ -38,7 +39,14 @@ class ExplorePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.appTitle),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const AppLogo(height: 30),
+            const SizedBox(width: 10),
+            Flexible(child: Text(l10n.appTitle, overflow: TextOverflow.ellipsis)),
+          ],
+        ),
         actions: const [AccountButton()],
       ),
       body: RefreshIndicator(

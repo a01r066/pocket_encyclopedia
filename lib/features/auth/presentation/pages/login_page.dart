@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/error/failure_message.dart';
+import '../../../../core/widgets/app_logo.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/auth_providers.dart';
 
@@ -80,6 +81,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: AppLogo(height: 72, semanticLabel: l10n.appTitle),
+                      ),
+                      const SizedBox(height: 20),
                       Text(
                         _creating ? l10n.loginCreateTitle : l10n.loginTitle,
                         style: theme.textTheme.headlineMedium,

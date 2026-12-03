@@ -131,6 +131,9 @@ so content and search stay in sync.
 
 Specs live in `docs/specs/`, one file per feature (index: `docs/specs/README.md`).
 
+App icons, launch screens and the in-app logo are generated from SVG sources:
+see `docs/branding.md` (`python3 tool/branding/generate_icons.py`).
+
 **Scheduling Today:** add entries to `daily` in `tool/seed/content.json`
 (`{date, articleId, hook?, quizId?, questionIndex?}`) and re-run the seed.
 Days without an entry use an automatic rotation.
