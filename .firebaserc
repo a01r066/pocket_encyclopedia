@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "pocketencyclopedia-dev",
+    "dev": "pocketencyclopedia-dev",
+    "prod": "pocketencyclopedia-b7757"
+  }
+}

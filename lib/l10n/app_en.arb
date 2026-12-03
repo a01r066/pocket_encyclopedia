@@ -1,0 +1,174 @@
+{
+  "@@locale": "en",
+  "appTitle": "Pocket Encyclopedia",
+  "tabExplore": "Explore",
+  "tabSearch": "Search",
+  "tabSaved": "Saved",
+  "tabQuizzes": "Quizzes",
+  "exploreHeading": "What would you like to explore?",
+  "exploreSubheading": "Pick a subject to start a trail.",
+  "categoryArticlesEmpty": "No topics here yet — new ones are on the way.",
+  "articleReadingTime": "{minutes, plural, =1{1 min read} other{{minutes} min read}}",
+  "@articleReadingTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "articleReviewedOn": "Reviewed {date}",
+  "@articleReviewedOn": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "articleNotReviewed": "Not yet editorially reviewed",
+  "articleKeyFacts": "Key facts",
+  "articleKeepExploring": "Keep exploring",
+  "articleSources": "Sources",
+  "articleExploreImage": "Tap a label to learn more",
+  "imageCredit": "Image: {credit}",
+  "@imageCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "illustrationComingSoon": "Illustration coming soon",
+  "labelHotspot": "Label: {label}",
+  "@labelHotspot": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "bookmarkSave": "Save topic",
+  "bookmarkRemove": "Remove from saved",
+  "bookmarkSignInPrompt": "Sign in to save topics.",
+  "signIn": "Sign in",
+  "savedTitle": "Saved",
+  "savedEmpty": "Nothing saved yet. Tap the bookmark on any topic to keep it here.",
+  "savedSignedOutTitle": "Keep your favourite topics",
+  "savedSignedOutBody": "Sign in with a parent or adult account to save topics and find them on any device.",
+  "savedRemoved": "Removed from saved",
+  "undo": "Undo",
+  "searchHint": "Search topics or ask a question",
+  "searchRecent": "Recent searches",
+  "searchClearRecent": "Clear",
+  "searchTryAsking": "Try asking",
+  "searchSuggestion1": "Why do volcanoes erupt?",
+  "searchSuggestion2": "How does the heart pump blood?",
+  "searchSuggestion3": "Why do magnets stick to the fridge?",
+  "searchNoResults": "No topics found for “{query}”",
+  "@searchNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsHint": "Try fewer words, or a topic name like “volcano”.",
+  "searchClear": "Clear search",
+  "quizzesTitle": "Quizzes",
+  "quizzesEmpty": "No quizzes yet — check back soon.",
+  "quizQuestionCount": "{count, plural, =1{1 question} other{{count} questions}}",
+  "@quizQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quizProgress": "Question {current} of {total}",
+  "@quizProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizCorrect": "Correct!",
+  "quizIncorrect": "Not quite.",
+  "quizNext": "Next question",
+  "quizFinish": "See my score",
+  "quizScore": "You got {score} out of {total}",
+  "@quizScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizPerfect": "Perfect score!",
+  "quizKeepGoing": "Nice work — every quiz makes the next one easier.",
+  "quizTryAgain": "Try again",
+  "quizBackToList": "More quizzes",
+  "quizReadMore": "Read about this",
+  "loginTitle": "Sign in",
+  "loginCreateTitle": "Create account",
+  "loginSubtitle": "For parents and adults. Children can explore everything without an account.",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "loginSubmit": "Sign in",
+  "signUpSubmit": "Create account",
+  "loginSwitchToSignUp": "New here? Create an account",
+  "loginSwitchToSignIn": "Already have an account? Sign in",
+  "forgotPassword": "Forgot password?",
+  "resetEmailSent": "If that address has an account, a reset link is on its way.",
+  "emailInvalid": "Enter a valid email address",
+  "passwordTooShort": "Use at least 8 characters",
+  "accountTitle": "Account",
+  "accountTooltip": "Account",
+  "accountSignedInAs": "Signed in as {email}",
+  "@accountSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "articleContents": "Contents",
+  "readAloudStart": "Read aloud",
+  "readAloudStop": "Stop reading",
+  "readingLevelJunior": "Younger",
+  "readingLevelStandard": "Older",
+  "previewReadArticle": "Read article",
+  "todayTitle": "Today",
+  "todayCuriosity": "Curiosity of the day",
+  "todayDidYouKnow": "Did you know?",
+  "todayQuestion": "Question of the day",
+  "todayPlayQuiz": "Play the full quiz",
+  "todayContinue": "Continue reading",
+  "todayAllDone": "That's all for today — new picks tomorrow.",
+  "todayCardOptions": "Card options",
+  "todayHideForToday": "Hide for today",
+  "todayDontShow": "Don't show this card",
+  "todayHiddenSnack": "Hidden until tomorrow",
+  "todayDisabledSnack": "Card turned off. Turn it back on in Customise.",
+  "todayCustomise": "Customise",
+  "todayCustomiseTitle": "Cards on Today",
+  "todayShowPicks": "Show Today's picks",
+  "browseSubjects": "Browse subjects",
+  "retry": "Try again",
+  "errorNetwork": "You seem to be offline. Check your connection and try again.",
+  "errorPermission": "You don't have access to this.",
+  "errorNotFound": "We couldn't find that topic.",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorAuthInvalid": "That email and password don't match.",
+  "errorAuthEmailInUse": "An account with this email already exists.",
+  "errorAuthWeakPassword": "Choose a stronger password.",
+  "errorAuthInvalidEmail": "That email address doesn't look right.",
+  "errorAuthTooMany": "Too many attempts. Please wait a moment and try again."
+}

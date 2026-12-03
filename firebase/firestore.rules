@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// Editorial content (categories, articles, quizzes) is public to read and is
+// written only by trusted tooling (Admin SDK / seed script / future CMS),
+// which bypasses these rules. The app never writes content.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Queries must filter on status == 'published' or Firestore rejects them.
+    match /articles/{articleId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if false;
+    }
+
+    // Editor-scheduled Today picks: `daily/{yyyy-MM-dd}`.
+    match /daily/{dateKey} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /quizzes/{quizId} {
+      allow read: if resource.data.status == 'published';
+      allow write: if false;
+    }
+
+    match /users/{uid} {
+      // No profile document in v1; reserved for future server-written data.
+      allow read: if isOwner(uid);
+      allow write: if false;
+
+      match /bookmarks/{articleId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['articleId', 'title', 'categoryId', 'createdAt'])
+          && request.resource.data.articleId == articleId
+          && request.resource.data.title is string
+          && request.resource.data.title.size() <= 200
+          && request.resource.data.categoryId is string
+          && request.resource.data.categoryId.size() <= 100
+          && request.resource.data.createdAt == request.time;
+        // Bookmarks are immutable; re-saving is delete + create.
+        allow update: if false;
+      }
+    }
+  }
+}

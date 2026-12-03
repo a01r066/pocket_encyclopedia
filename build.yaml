@@ -1,0 +1,9 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # Nested models (sections, labels, questions) must serialize as maps
+          # for Firestore, not as Dart objects.
+          explicit_to_json: true
+          include_if_null: false

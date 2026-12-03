@@ -1,0 +1,12 @@
+{
+  "name": "pocket-encyclopedia-seed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node seed.mjs --dry-run",
+    "seed:emulator": "FIRESTORE_EMULATOR_HOST=localhost:8080 node seed.mjs --project demo-encyclopedia"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  }
+}

@@ -1,0 +1,992 @@
+{
+  "_note": "Original sample content for development. Written for this project; not taken from any published encyclopedia. reviewedAt is left empty on purpose: have an editor check every fact before launch.",
+  "categories": [
+    {
+      "id": "space",
+      "title": "Space",
+      "description": "Planets, stars and the universe beyond our sky.",
+      "icon": "space",
+      "accent": "#3B4BA0",
+      "order": 1
+    },
+    {
+      "id": "earth",
+      "title": "Planet Earth",
+      "description": "Volcanoes, rocks, weather and the ground beneath us.",
+      "icon": "earth",
+      "accent": "#B5532E",
+      "order": 2
+    },
+    {
+      "id": "living-world",
+      "title": "Living World",
+      "description": "Animals, plants and how they survive.",
+      "icon": "living_world",
+      "accent": "#2E7D4F",
+      "order": 3
+    },
+    {
+      "id": "human-body",
+      "title": "Human Body",
+      "description": "How your body moves, grows and keeps you alive.",
+      "icon": "human_body",
+      "accent": "#B23A5B",
+      "order": 4
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "description": "People and civilizations that shaped the world.",
+      "icon": "history",
+      "accent": "#8A6A1F",
+      "order": 5
+    },
+    {
+      "id": "science",
+      "title": "Science",
+      "description": "Forces, energy and how things work.",
+      "icon": "science",
+      "accent": "#5B4FA8",
+      "order": 6
+    }
+  ],
+  "articles": [
+    {
+      "id": "volcanoes",
+      "title": "Volcanoes",
+      "categoryId": "earth",
+      "status": "published",
+      "readingMinutes": 3,
+      "summary": "A volcano is an opening in Earth's crust where molten rock, gas and ash escape from deep underground. Some erupt gently; others explode with enormous force.",
+      "juniorSummary": "A volcano is a place where hot, melted rock from deep inside the Earth comes out. Some volcanoes ooze slowly. Others go BOOM!",
+      "hero": {
+        "imageUrl": null,
+        "altText": "Cross-section of a volcano showing magma rising from a chamber to the crater",
+        "labels": [
+          {
+            "text": "Magma chamber",
+            "x": 0.5,
+            "y": 0.88,
+            "detail": "A huge pool of molten rock several kilometres below the surface."
+          },
+          {
+            "text": "Main vent",
+            "x": 0.5,
+            "y": 0.55,
+            "detail": "The pipe that carries magma up to the surface."
+          },
+          {
+            "text": "Crater",
+            "x": 0.5,
+            "y": 0.22,
+            "detail": "The bowl-shaped hollow at the top, formed as material is blasted out."
+          },
+          {
+            "text": "Ash cloud",
+            "x": 0.62,
+            "y": 0.07,
+            "detail": "Tiny shards of rock and volcanic glass that can drift for hundreds of kilometres."
+          },
+          {
+            "text": "Lava flow",
+            "x": 0.76,
+            "y": 0.5,
+            "detail": "Magma that has reached the surface. It can be hotter than 1,000°C."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Why do volcanoes erupt?",
+          "body": "Deep underground it is hot enough to melt rock. This molten rock, called magma, is lighter than the solid rock around it, so it slowly rises. Gas dissolved in the magma builds up pressure, a bit like the fizz in a shaken bottle. When the pressure becomes too great, the magma bursts through weak spots in the crust.",
+          "juniorBody": "Deep under the ground, it is so hot that rock melts. This melted rock is called magma. Magma is lighter than the rock around it, so it slowly pushes up. Gas inside it builds up, like the fizz in a shaken bottle. Then — whoosh — it bursts out!"
+        },
+        {
+          "heading": "Gentle or explosive?",
+          "body": "Runny magma lets gas escape easily, so it oozes out as rivers of lava — the volcanoes of Hawaiʻi usually erupt this way. Thick, sticky magma traps gas until it blasts free, shattering rock into ash and sending clouds high into the sky.",
+          "juniorBody": "Runny magma lets the gas out gently, so lava flows out like a hot, glowing river. Thick, sticky magma holds the gas in until it explodes and throws ash high into the sky."
+        },
+        {
+          "heading": "Where volcanoes form",
+          "body": "Most volcanoes sit where the giant plates that make up Earth's surface pull apart or push together. Around three-quarters of the world's active volcanoes ring the Pacific Ocean, an area nicknamed the Ring of Fire.",
+          "juniorBody": "Earth's outside is broken into giant pieces called plates. Most volcanoes are found where plates move apart or bump together. Lots of them circle the Pacific Ocean. People call this the Ring of Fire."
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Potentially active volcanoes on land",
+          "value": "About 1,350"
+        },
+        {
+          "label": "Temperature of runny lava",
+          "value": "Up to about 1,200°C"
+        },
+        {
+          "label": "Molten rock is called",
+          "value": "Magma underground, lava above ground"
+        }
+      ],
+      "relatedIds": [
+        "earths-layers"
+      ],
+      "sources": [
+        {
+          "title": "USGS Volcano Hazards Program",
+          "url": "https://www.usgs.gov/programs/VHP"
+        },
+        {
+          "title": "Smithsonian Global Volcanism Program",
+          "url": "https://volcano.si.edu/"
+        }
+      ],
+      "searchTerms": [
+        "volcano",
+        "erupt",
+        "eruption",
+        "lava",
+        "magma",
+        "crater",
+        "ash",
+        "vent",
+        "ring",
+        "fire",
+        "plate",
+        "mountain"
+      ],
+      "glossary": [
+        {
+          "term": "magma",
+          "definition": "Melted rock deep underground. When it comes out of the ground, it is called lava."
+        },
+        {
+          "term": "lava",
+          "definition": "Melted rock that has come out of a volcano. It glows red or orange, then cools into hard rock."
+        },
+        {
+          "term": "crust",
+          "definition": "Earth's hard, rocky outer layer — the ground we live on."
+        },
+        {
+          "term": "Ring of Fire",
+          "definition": "A huge horseshoe of volcanoes and earthquake zones around the edge of the Pacific Ocean."
+        }
+      ]
+    },
+    {
+      "id": "earths-layers",
+      "title": "Inside the Earth",
+      "categoryId": "earth",
+      "status": "published",
+      "readingMinutes": 3,
+      "summary": "Beneath our feet, Earth is built in layers: a thin rocky crust, a thick hot mantle, and a metal core about as hot as the surface of the Sun.",
+      "juniorSummary": "Earth is made of layers, a bit like a peach. There's a thin crust on the outside, a thick hot mantle in the middle, and a metal core at the centre.",
+      "hero": {
+        "imageUrl": null,
+        "altText": "Cut-away of Earth showing the crust, mantle, outer core and inner core",
+        "labels": [
+          {
+            "text": "Crust",
+            "x": 0.5,
+            "y": 0.06,
+            "detail": "The thin outer shell we live on — as little as 5 km thick under the oceans."
+          },
+          {
+            "text": "Mantle",
+            "x": 0.5,
+            "y": 0.24,
+            "detail": "Hot rock nearly 2,900 km deep. It flows very slowly, like extremely thick toffee."
+          },
+          {
+            "text": "Outer core",
+            "x": 0.5,
+            "y": 0.4,
+            "detail": "Liquid iron and nickel. Its swirling creates Earth's magnetic field."
+          },
+          {
+            "text": "Inner core",
+            "x": 0.5,
+            "y": 0.52,
+            "detail": "A solid ball of iron and nickel at around 5,000°C or more."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Layer by layer",
+          "body": "If Earth were an apple, the crust would be about as thin as its skin. Below the crust lies the mantle, the thickest layer, made of rock so hot it can slowly flow. At the centre is the core: an outer layer of liquid metal surrounding a solid inner ball.",
+          "juniorBody": "If Earth were an apple, the crust would be as thin as the skin. Under it is the mantle — rock so hot it moves very, very slowly. In the middle is the core. Its outside is melted metal, and its very centre is a solid metal ball."
+        },
+        {
+          "heading": "How do we know?",
+          "body": "No one has ever drilled through the continental crust. Scientists learn about Earth's insides by studying earthquake waves, which speed up, slow down and bend as they pass through layers made of different materials.",
+          "juniorBody": "Nobody has ever dug all the way through the crust. Scientists study earthquakes instead. Earthquake waves change speed when they pass through different layers, and that tells us what's inside."
+        },
+        {
+          "heading": "A planet on the move",
+          "body": "Heat escaping from the core and mantle keeps the rock moving. This slow churning drags on the crust, which is broken into giant plates. Where plates meet, we get earthquakes, mountains and volcanoes.",
+          "juniorBody": "Heat from deep inside keeps the rock slowly moving. This pulls on the crust, which is cracked into giant plates. Where plates meet, we get earthquakes, mountains and volcanoes."
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Distance to the centre",
+          "value": "About 6,370 km"
+        },
+        {
+          "label": "Deepest hole ever drilled",
+          "value": "About 12 km"
+        },
+        {
+          "label": "Inner core temperature",
+          "value": "Around 5,000°C or more"
+        }
+      ],
+      "relatedIds": [
+        "volcanoes",
+        "magnets"
+      ],
+      "sources": [
+        {
+          "title": "British Geological Survey",
+          "url": "https://www.bgs.ac.uk/"
+        },
+        {
+          "title": "U.S. Geological Survey",
+          "url": "https://www.usgs.gov/"
+        }
+      ],
+      "searchTerms": [
+        "earth",
+        "layer",
+        "crust",
+        "mantle",
+        "core",
+        "inner",
+        "outer",
+        "inside",
+        "centre",
+        "center",
+        "planet",
+        "earthquake",
+        "plate",
+        "tectonic"
+      ],
+      "glossary": [
+        {
+          "term": "crust",
+          "definition": "Earth's hard, rocky outer layer — the ground we live on."
+        },
+        {
+          "term": "mantle",
+          "definition": "The thick layer of hot rock between Earth's crust and its core. It moves very slowly."
+        },
+        {
+          "term": "core",
+          "definition": "The centre of the Earth, made mostly of iron and nickel."
+        },
+        {
+          "term": "earthquake waves",
+          "definition": "Vibrations that travel through the Earth when it shakes. Scientists measure them to learn what's inside."
+        }
+      ]
+    },
+    {
+      "id": "saturn",
+      "title": "Saturn",
+      "categoryId": "space",
+      "status": "published",
+      "readingMinutes": 3,
+      "summary": "Saturn is the sixth planet from the Sun, a giant ball of gas famous for its bright, broad rings.",
+      "juniorSummary": "Saturn is the sixth planet from the Sun. It is a giant ball of gas with beautiful rings around it.",
+      "hero": {
+        "imageUrl": null,
+        "altText": "Saturn with its ring system tilted towards the viewer",
+        "labels": [
+          {
+            "text": "Rings",
+            "x": 0.86,
+            "y": 0.56,
+            "detail": "Countless chunks of ice and rock, from dust-sized grains to pieces as big as houses."
+          },
+          {
+            "text": "Cloud bands",
+            "x": 0.45,
+            "y": 0.46,
+            "detail": "Stripes of cloud whipped along by winds far faster than any hurricane on Earth."
+          },
+          {
+            "text": "North polar hexagon",
+            "x": 0.48,
+            "y": 0.13,
+            "detail": "A six-sided jet stream circling the planet's north pole."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "A giant made of gas",
+          "body": "Saturn is mostly hydrogen and helium, the same gases that make up the Sun. It has no solid surface to stand on — its clouds get thicker and hotter the deeper you go. The planet is so light for its size that, on average, it is less dense than water.",
+          "juniorBody": "Saturn is made mostly of gas, so there is no ground to stand on. It is huge, but very light for its size — lighter than the same amount of water would be."
+        },
+        {
+          "heading": "The famous rings",
+          "body": "Saturn's main rings stretch hundreds of thousands of kilometres across but are, in most places, only about ten metres thick. They are made mostly of water ice, which is why they shine so brightly in sunlight.",
+          "juniorBody": "Saturn's rings are very wide but super thin. They are made of lumps of ice and rock. The ice shines in sunlight, so the rings look bright."
+        },
+        {
+          "heading": "A family of moons",
+          "body": "More than 270 moons have been found orbiting Saturn — more than any other planet. The largest, Titan, is bigger than the planet Mercury and is wrapped in a thick, hazy atmosphere.",
+          "juniorBody": "Saturn has more than 270 moons — more than any other planet! Its biggest moon, Titan, is even bigger than the planet Mercury."
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Position from the Sun",
+          "value": "6th"
+        },
+        {
+          "label": "Length of a day",
+          "value": "About 10.7 hours"
+        },
+        {
+          "label": "Length of a year",
+          "value": "About 29.5 Earth years"
+        },
+        {
+          "label": "Known moons",
+          "value": "More than 270"
+        }
+      ],
+      "relatedIds": [],
+      "sources": [
+        {
+          "title": "NASA Science: Saturn",
+          "url": "https://science.nasa.gov/saturn/"
+        }
+      ],
+      "searchTerms": [
+        "saturn",
+        "planet",
+        "ring",
+        "moon",
+        "titan",
+        "gas",
+        "giant",
+        "solar",
+        "system",
+        "space",
+        "hexagon"
+      ],
+      "glossary": [
+        {
+          "term": "hydrogen",
+          "definition": "The lightest gas there is. Stars like the Sun are made mostly of hydrogen."
+        },
+        {
+          "term": "helium",
+          "definition": "A very light gas — the one that makes party balloons float."
+        },
+        {
+          "term": "Titan",
+          "definition": "Saturn's largest moon. It is wrapped in thick orange haze and has lakes of liquid methane."
+        },
+        {
+          "term": "atmosphere",
+          "definition": "The layer of gases around a planet or moon."
+        }
+      ]
+    },
+    {
+      "id": "honeybees",
+      "title": "Honeybees",
+      "categoryId": "living-world",
+      "status": "published",
+      "readingMinutes": 3,
+      "summary": "Honeybees are social insects that live in colonies of thousands, sharing the work of collecting food, raising young and making honey.",
+      "juniorSummary": "Honeybees live together in big families called colonies. They work as a team to find food, look after baby bees and make honey.",
+      "hero": {
+        "imageUrl": null,
+        "altText": "Side view of a worker honeybee",
+        "labels": [
+          {
+            "text": "Antennae",
+            "x": 0.28,
+            "y": 0.18,
+            "detail": "Used to smell flowers and to touch and signal to other bees in the dark hive."
+          },
+          {
+            "text": "Compound eye",
+            "x": 0.36,
+            "y": 0.32,
+            "detail": "Made of thousands of tiny lenses. Bees can see ultraviolet light, which people can't."
+          },
+          {
+            "text": "Wings",
+            "x": 0.6,
+            "y": 0.2,
+            "detail": "Two pairs that hook together in flight and beat more than 200 times a second."
+          },
+          {
+            "text": "Pollen basket",
+            "x": 0.62,
+            "y": 0.78,
+            "detail": "A hollow on each back leg, fringed with stiff hairs, for carrying pollen home."
+          },
+          {
+            "text": "Stinger",
+            "x": 0.9,
+            "y": 0.6,
+            "detail": "Only female bees have one. A worker that stings a person usually dies."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Life in the hive",
+          "body": "A colony has one queen, who lays all the eggs; thousands of female worker bees; and, in summer, a few hundred male drones. Workers change jobs as they age — cleaning cells, feeding young, building wax comb, guarding the entrance and, finally, flying out to forage.",
+          "juniorBody": "Every hive has one queen bee, who lays all the eggs. Most of the other bees are female workers. In summer there are also some male bees called drones. Workers do different jobs as they grow older, and the oldest ones fly out to find flowers."
+        },
+        {
+          "heading": "The waggle dance",
+          "body": "When a forager finds good flowers, she returns and performs a dance on the comb. The angle of her waggling run shows the direction of the food compared with the Sun, and the length of the run shows how far away it is.",
+          "juniorBody": "When a bee finds lots of flowers, she flies home and dances! The way she wiggles tells the other bees which way to fly and how far to go."
+        },
+        {
+          "heading": "From nectar to honey",
+          "body": "Bees sip sugary nectar from flowers and carry it home in a special stomach. In the hive, workers pass it between them and fan it with their wings until most of the water evaporates, leaving thick honey that keeps for years.",
+          "juniorBody": "Bees drink sweet nectar from flowers and carry it home in a special stomach. Back in the hive, they fan it with their wings to dry it out. Slowly it turns into thick, sticky honey."
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Bees in a summer colony",
+          "value": "Tens of thousands"
+        },
+        {
+          "label": "Number of eyes",
+          "value": "Five (two large, three small)"
+        },
+        {
+          "label": "Honey made by one worker in her life",
+          "value": "About 1/12 of a teaspoon"
+        }
+      ],
+      "relatedIds": [],
+      "sources": [
+        {
+          "title": "USDA Agricultural Research Service",
+          "url": "https://www.ars.usda.gov/"
+        }
+      ],
+      "searchTerms": [
+        "bee",
+        "honeybee",
+        "honey",
+        "hive",
+        "insect",
+        "pollen",
+        "nectar",
+        "queen",
+        "worker",
+        "drone",
+        "dance",
+        "waggle",
+        "flower",
+        "sting",
+        "stinger"
+      ],
+      "glossary": [
+        {
+          "term": "colony",
+          "definition": "A big group of bees (or other animals) that live and work together."
+        },
+        {
+          "term": "drones",
+          "definition": "Male honeybees. They don't collect food and can't sting."
+        },
+        {
+          "term": "nectar",
+          "definition": "A sweet, sugary juice that flowers make to attract insects."
+        },
+        {
+          "term": "forage",
+          "definition": "To search for food."
+        }
+      ]
+    },
+    {
+      "id": "heart",
+      "title": "The heart",
+      "categoryId": "human-body",
+      "status": "published",
+      "readingMinutes": 2,
+      "summary": "Your heart is a muscle about the size of your fist that pumps blood around your body every moment of your life.",
+      "juniorSummary": "Your heart is a strong muscle, about as big as your fist. It pumps blood all around your body, all day and all night.",
+      "hero": {
+        "imageUrl": null,
+        "altText": "Diagram of the human heart showing its four chambers",
+        "labels": [
+          {
+            "text": "Right atrium",
+            "x": 0.35,
+            "y": 0.36,
+            "detail": "Collects blood returning from the body."
+          },
+          {
+            "text": "Right ventricle",
+            "x": 0.4,
+            "y": 0.66,
+            "detail": "Pumps blood to the lungs to pick up oxygen."
+          },
+          {
+            "text": "Left atrium",
+            "x": 0.66,
+            "y": 0.34,
+            "detail": "Collects oxygen-rich blood coming back from the lungs."
+          },
+          {
+            "text": "Left ventricle",
+            "x": 0.6,
+            "y": 0.68,
+            "detail": "The strongest chamber. It pumps blood out to the whole body."
+          },
+          {
+            "text": "Aorta",
+            "x": 0.52,
+            "y": 0.1,
+            "detail": "The body's largest artery, carrying blood away from the heart."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Two pumps in one",
+          "body": "The heart has four hollow chambers. The right side receives blood that has used up its oxygen and pushes it to the lungs. The left side receives fresh, oxygen-rich blood from the lungs and pumps it out to every part of the body.",
+          "juniorBody": "Your heart has four rooms inside, called chambers. The right side sends blood to your lungs to pick up oxygen. The left side sends that fresh blood all around your body."
+        },
+        {
+          "heading": "Valves and the heartbeat",
+          "body": "Flaps called valves sit between the chambers and keep blood moving in one direction. The 'lub-dub' sound a doctor hears through a stethoscope is the noise of these valves snapping shut.",
+          "juniorBody": "Little doors called valves open and close to keep blood flowing the right way. When they snap shut, they make the 'lub-dub' sound of your heartbeat."
+        },
+        {
+          "heading": "Keeping it healthy",
+          "body": "Like any muscle, the heart gets stronger with exercise. Running, swimming, dancing and playing outside all make your heart work harder, which helps it stay healthy.",
+          "juniorBody": "Your heart is a muscle, so exercise makes it stronger. Running, swimming, dancing and playing outside all give your heart a good workout."
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Heartbeats in a day",
+          "value": "About 100,000"
+        },
+        {
+          "label": "Chambers",
+          "value": "Four"
+        },
+        {
+          "label": "Size",
+          "value": "About as big as your fist"
+        }
+      ],
+      "relatedIds": [],
+      "sources": [
+        {
+          "title": "National Heart, Lung, and Blood Institute",
+          "url": "https://www.nhlbi.nih.gov/"
+        }
+      ],
+      "searchTerms": [
+        "heart",
+        "blood",
+        "pump",
+        "beat",
+        "heartbeat",
+        "chamber",
+        "valve",
+        "artery",
+        "aorta",
+        "vein",
+        "lung",
+        "oxygen",
+        "body",
+        "circulation",
+        "muscle"
+      ],
+      "glossary": [
+        {
+          "term": "chambers",
+          "definition": "The four hollow spaces inside the heart that fill with blood and squeeze it out."
+        },
+        {
+          "term": "oxygen",
+          "definition": "A gas in the air that every part of your body needs to work."
+        },
+        {
+          "term": "valves",
+          "definition": "Flaps inside the heart that open to let blood through and shut to stop it flowing backwards."
+        },
+        {
+          "term": "stethoscope",
+          "definition": "A tool doctors use to listen to your heart and lungs."
+        }
+      ]
+    },
+    {
+      "id": "great-pyramid",
+      "title": "The Great Pyramid of Giza",
+      "categoryId": "history",
+      "status": "published",
+      "readingMinutes": 3,
+      "summary": "Built about 4,500 years ago as a tomb for the Egyptian king Khufu, the Great Pyramid is the oldest of the Seven Wonders of the Ancient World — and the only one still standing.",
+      "juniorSummary": "The Great Pyramid was built about 4,500 years ago as a tomb for an Egyptian king called Khufu. It is the oldest of the Seven Wonders of the Ancient World, and it is still standing.",
+      "hero": {
+        "imageUrl": null,
+        "altText": "The Great Pyramid seen from the desert, with its stepped stone blocks",
+        "labels": [
+          {
+            "text": "Summit",
+            "x": 0.5,
+            "y": 0.1,
+            "detail": "The top once rose about 146 metres. Without its capstone it stands around 138 metres today."
+          },
+          {
+            "text": "Entrance",
+            "x": 0.52,
+            "y": 0.62,
+            "detail": "The original entrance is on the north face, well above ground level."
+          },
+          {
+            "text": "Limestone blocks",
+            "x": 0.3,
+            "y": 0.75,
+            "detail": "Around 2.3 million blocks, most of them heavier than a car."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "A tomb for a king",
+          "body": "Ancient Egyptian kings, called pharaohs, prepared for the afterlife by building grand tombs. Khufu's pyramid holds a granite burial chamber deep inside, reached by narrow passages and a tall sloping corridor called the Grand Gallery.",
+          "juniorBody": "Egyptian kings were called pharaohs. They believed in life after death, so they built huge tombs. Deep inside Khufu's pyramid is a stone room where he was buried."
+        },
+        {
+          "heading": "How was it built?",
+          "body": "Workers cut stone from nearby quarries and hauled it on sledges, probably up long ramps. Archaeologists have uncovered the workers' town close by, showing they were skilled, organised labourers who were fed and housed — not slaves, as was once widely believed.",
+          "juniorBody": "Workers cut big blocks of stone and pulled them on wooden sledges, probably up long ramps. Archaeologists found the town where the workers lived. They were skilled builders who were given food and homes."
+        },
+        {
+          "heading": "Then and now",
+          "body": "The pyramid was once covered in smooth, polished white limestone that gleamed in the sun. Most of that casing was later taken away for other buildings, revealing the stepped blocks we see today.",
+          "juniorBody": "Long ago the pyramid was covered in smooth white stone that shone in the sun. Later, people took most of that stone away to build other things, so now we can see the steps underneath."
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Built",
+          "value": "About 2560 BCE"
+        },
+        {
+          "label": "Original height",
+          "value": "About 146 metres"
+        },
+        {
+          "label": "Stone blocks",
+          "value": "About 2.3 million"
+        },
+        {
+          "label": "Tallest human-made structure for",
+          "value": "Nearly 4,000 years"
+        }
+      ],
+      "relatedIds": [],
+      "sources": [
+        {
+          "title": "Ancient Egypt Research Associates",
+          "url": "https://aeraweb.org/"
+        }
+      ],
+      "searchTerms": [
+        "pyramid",
+        "giza",
+        "egypt",
+        "egyptian",
+        "khufu",
+        "pharaoh",
+        "tomb",
+        "wonder",
+        "ancient",
+        "history",
+        "build",
+        "built"
+      ],
+      "glossary": [
+        {
+          "term": "pharaohs",
+          "definition": "The kings of ancient Egypt."
+        },
+        {
+          "term": "tombs",
+          "definition": "Buildings or rooms where people are buried."
+        },
+        {
+          "term": "archaeologists",
+          "definition": "Scientists who learn about the past by digging up and studying old objects and buildings."
+        },
+        {
+          "term": "limestone",
+          "definition": "A pale rock often used for building. Much of it formed from the shells of tiny sea creatures."
+        }
+      ]
+    },
+    {
+      "id": "magnets",
+      "title": "Magnets",
+      "categoryId": "science",
+      "status": "published",
+      "readingMinutes": 2,
+      "summary": "A magnet can pull on certain metals, and push or pull other magnets, without touching them — using an invisible force called magnetism.",
+      "juniorSummary": "A magnet can pull some metals towards it without touching them. Magnets can also push or pull other magnets.",
+      "hero": {
+        "imageUrl": null,
+        "altText": "A bar magnet with curved field lines looping from one end to the other",
+        "labels": [
+          {
+            "text": "North pole",
+            "x": 0.2,
+            "y": 0.5,
+            "detail": "Opposite poles attract: a north pole pulls on a south pole."
+          },
+          {
+            "text": "South pole",
+            "x": 0.8,
+            "y": 0.5,
+            "detail": "Like poles repel: two south poles push each other away."
+          },
+          {
+            "text": "Magnetic field",
+            "x": 0.5,
+            "y": 0.15,
+            "detail": "The space around a magnet where its force can be felt."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Poles that pull and push",
+          "body": "Every magnet has two ends, called its north and south poles. Bring a north pole near a south pole and they snap together. Bring two north poles together and they push apart. Cut a magnet in half and each piece becomes a new magnet with its own north and south poles.",
+          "juniorBody": "Every magnet has two ends called poles: north and south. A north pole and a south pole pull together. Two north poles push apart. If you cut a magnet in half, you get two new magnets!"
+        },
+        {
+          "heading": "What sticks to a magnet?",
+          "body": "Magnets attract only a few metals — mainly iron, nickel and cobalt — and alloys made from them, such as steel. That's why a fridge magnet sticks to a steel fridge door but not to an aluminium drinks can or a wooden table.",
+          "juniorBody": "Magnets only stick to a few metals — mostly iron, nickel and cobalt — and steel, which is made with iron. That's why a magnet sticks to a fridge door but not to a drinks can or a wooden table."
+        },
+        {
+          "heading": "Earth is a giant magnet",
+          "body": "Swirling molten iron in Earth's outer core makes our planet behave like an enormous magnet. A compass needle is a tiny magnet that lines up with Earth's magnetic field, which is why it points north.",
+          "juniorBody": "Deep inside the Earth, hot melted iron swirls around. This makes the whole planet act like a giant magnet. A compass needle is a tiny magnet that always turns to point north."
+        }
+      ],
+      "keyFacts": [
+        {
+          "label": "Main magnetic metals",
+          "value": "Iron, nickel and cobalt"
+        },
+        {
+          "label": "Like poles",
+          "value": "Repel (push apart)"
+        },
+        {
+          "label": "Opposite poles",
+          "value": "Attract (pull together)"
+        }
+      ],
+      "relatedIds": [
+        "earths-layers"
+      ],
+      "sources": [
+        {
+          "title": "NASA Space Place",
+          "url": "https://spaceplace.nasa.gov/"
+        }
+      ],
+      "searchTerms": [
+        "magnet",
+        "magnetism",
+        "magnetic",
+        "pole",
+        "north",
+        "south",
+        "compass",
+        "iron",
+        "nickel",
+        "cobalt",
+        "steel",
+        "fridge",
+        "attract",
+        "repel",
+        "stick",
+        "force",
+        "field"
+      ],
+      "glossary": [
+        {
+          "term": "poles",
+          "definition": "The two ends of a magnet, called north and south, where its pull is strongest."
+        },
+        {
+          "term": "alloys",
+          "definition": "Metals made by mixing a metal with other things. Steel is an alloy of iron."
+        },
+        {
+          "term": "compass",
+          "definition": "A tool with a magnetic needle that points north, used to find your way."
+        },
+        {
+          "term": "magnetic field",
+          "definition": "The space around a magnet where you can feel its push or pull."
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "earth-and-space",
+      "title": "Our planet and beyond",
+      "description": "Volcanoes, Earth's core, magnets and Saturn.",
+      "categoryId": "earth",
+      "status": "published",
+      "order": 1,
+      "questions": [
+        {
+          "prompt": "What is molten rock called once it reaches Earth's surface?",
+          "options": [
+            "Magma",
+            "Lava",
+            "Granite",
+            "Ash"
+          ],
+          "correctIndex": 1,
+          "explanation": "Underground it's magma. Once it flows out of a volcano, it's called lava.",
+          "articleId": "volcanoes"
+        },
+        {
+          "prompt": "Which layer of Earth is made of liquid metal?",
+          "options": [
+            "The crust",
+            "The mantle",
+            "The outer core",
+            "The inner core"
+          ],
+          "correctIndex": 2,
+          "explanation": "The outer core is liquid iron and nickel. The inner core is solid because of the huge pressure.",
+          "articleId": "earths-layers"
+        },
+        {
+          "prompt": "Why does a compass needle point north?",
+          "options": [
+            "The North Star pulls it",
+            "It lines up with Earth's magnetic field",
+            "The wind pushes it",
+            "One end is heavier"
+          ],
+          "correctIndex": 1,
+          "explanation": "The needle is a tiny magnet, and Earth behaves like a giant one.",
+          "articleId": "magnets"
+        },
+        {
+          "prompt": "Saturn's rings are made mostly of…",
+          "options": [
+            "Gas",
+            "Water ice",
+            "Gold dust",
+            "Cooled lava"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mostly water ice, which is why they shine so brightly in sunlight.",
+          "articleId": "saturn"
+        },
+        {
+          "prompt": "Roughly how long is a day on Saturn?",
+          "options": [
+            "24 hours",
+            "About 10.7 hours",
+            "About 3 days",
+            "About a month"
+          ],
+          "correctIndex": 1,
+          "explanation": "Saturn spins very fast, so a full day lasts under 11 hours.",
+          "articleId": "saturn"
+        }
+      ]
+    },
+    {
+      "id": "bodies-and-bees",
+      "title": "Bodies and bees",
+      "description": "How hearts and honeybee colonies work.",
+      "categoryId": "living-world",
+      "status": "published",
+      "order": 2,
+      "questions": [
+        {
+          "prompt": "Which bee lays all the eggs in a hive?",
+          "options": [
+            "A drone",
+            "A worker",
+            "The queen",
+            "A guard bee"
+          ],
+          "correctIndex": 2,
+          "explanation": "A colony has one queen, and she lays all the eggs.",
+          "articleId": "honeybees"
+        },
+        {
+          "prompt": "What does a honeybee's waggle dance tell other bees?",
+          "options": [
+            "Where to find food",
+            "That rain is coming",
+            "That it's time to sleep",
+            "Which bee is the queen"
+          ],
+          "correctIndex": 0,
+          "explanation": "The dance shows the direction and distance of good flowers.",
+          "articleId": "honeybees"
+        },
+        {
+          "prompt": "How many chambers does the human heart have?",
+          "options": [
+            "Two",
+            "Three",
+            "Four",
+            "Six"
+          ],
+          "correctIndex": 2,
+          "explanation": "Two atria on top and two ventricles below.",
+          "articleId": "heart"
+        },
+        {
+          "prompt": "Which side of the heart pumps blood out to the whole body?",
+          "options": [
+            "The left side",
+            "The right side",
+            "Both sides equally",
+            "Neither — the lungs do"
+          ],
+          "correctIndex": 0,
+          "explanation": "The left ventricle is the strongest chamber and pumps oxygen-rich blood to the body.",
+          "articleId": "heart"
+        }
+      ]
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-12-25",
+      "articleId": "saturn",
+      "hook": "Saturn is so light for its size that it is less dense than water.",
+      "quizId": "earth-and-space",
+      "questionIndex": 3
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "754999400034",
+    "project_id": "pocketencyclopedia-dev",
+    "storage_bucket": "pocketencyclopedia-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:754999400034:android:ce3d61ad62c39a4dad233b",
+        "android_client_info": {
+          "package_name": "com.pocketencyclopedia.app.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "754999400034-eebnlr53u3no5qvtjgk6p40qqmgrvi0q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7S2hHcfXqpch3X6jbTaMVDeGDSed06Ok"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "754999400034-eebnlr53u3no5qvtjgk6p40qqmgrvi0q.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "754999400034-k640fo1tt0mes7ltriv2pjj3951b3pnv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.pocketencyclopedia.app.dev"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,30 @@
+# Native flavor setup. Run ONLY the native processors — the default set also
+# regenerates lib/main.dart, lib/flavors.dart and lib/app.dart, which would
+# overwrite this project's own files:
+#
+#   dart run flutter_flavorizr -f -p android:buildGradle,android:flavorizrGradle,android:androidManifest,ios:xcconfig,ios:buildTargets,ios:schema,ios:plist
+#
+# Already applied in this repo; re-run only after editing this file.
+#
+# (Firebase config is Dart-side — see firebase_options_*.dart — so the
+# google:firebase / ios firebase processors are intentionally not used.)
+app:
+  android:
+    flavorDimensions: "flavor-type"
+
+flavors:
+  dev:
+    app:
+      name: "Encyclopedia Dev"
+    android:
+      applicationId: "com.pocketencyclopedia.app.dev"
+    ios:
+      bundleId: "com.pocketencyclopedia.app.dev"
+
+  prod:
+    app:
+      name: "Pocket Encyclopedia"
+    android:
+      applicationId: "com.pocketencyclopedia.app"
+    ios:
+      bundleId: "com.pocketencyclopedia.app"

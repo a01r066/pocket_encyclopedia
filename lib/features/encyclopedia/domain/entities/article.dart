@@ -1,0 +1,106 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import 'reading_level.dart';
+
+part 'article.freezed.dart';
+
+@freezed
+abstract class Article with _$Article {
+  const Article._();
+
+  const factory Article({
+    required String id,
+    required String title,
+    required String categoryId,
+    required String summary,
+    /// Simpler summary for younger readers; falls back to [summary].
+    String? juniorSummary,
+    @Default(3) int readingMinutes,
+    Illustration? hero,
+    @Default([]) List<ArticleSection> sections,
+    @Default([]) List<KeyFact> keyFacts,
+    @Default([]) List<String> relatedIds,
+    @Default([]) List<Source> sources,
+    @Default([]) List<GlossaryTerm> glossary,
+    DateTime? publishedAt,
+    DateTime? reviewedAt,
+    String? reviewedBy,
+  }) = _Article;
+
+  bool get isReviewed => reviewedAt != null;
+
+  /// True when any younger-reader text exists, so the level switch is useful.
+  bool get hasJuniorText =>
+      (juniorSummary?.isNotEmpty ?? false) ||
+      sections.any((s) => s.juniorBody?.isNotEmpty ?? false);
+
+  String summaryFor(ReadingLevel level) =>
+      level == ReadingLevel.junior && (juniorSummary?.isNotEmpty ?? false)
+          ? juniorSummary!
+          : summary;
+}
+
+/// An image with optional tappable labels ("explore by image").
+@freezed
+abstract class Illustration with _$Illustration {
+  const factory Illustration({
+    String? imageUrl,
+    required String altText,
+    String? credit,
+    @Default([]) List<ImageLabel> labels,
+  }) = _Illustration;
+}
+
+/// A hotspot on an [Illustration]. [x] and [y] are fractions (0–1) of the
+/// image width and height, so they survive any rendering size.
+@freezed
+abstract class ImageLabel with _$ImageLabel {
+  const factory ImageLabel({
+    required String text,
+    required double x,
+    required double y,
+    String? detail,
+  }) = _ImageLabel;
+}
+
+@freezed
+abstract class ArticleSection with _$ArticleSection {
+  const ArticleSection._();
+
+  const factory ArticleSection({
+    required String heading,
+    required String body,
+    /// Simpler text for younger readers; falls back to [body].
+    String? juniorBody,
+  }) = _ArticleSection;
+
+  String bodyFor(ReadingLevel level) =>
+      level == ReadingLevel.junior && (juniorBody?.isNotEmpty ?? false)
+          ? juniorBody!
+          : body;
+}
+
+/// A word explained when tapped in the article text.
+@freezed
+abstract class GlossaryTerm with _$GlossaryTerm {
+  const factory GlossaryTerm({
+    required String term,
+    required String definition,
+  }) = _GlossaryTerm;
+}
+
+@freezed
+abstract class KeyFact with _$KeyFact {
+  const factory KeyFact({
+    required String label,
+    required String value,
+  }) = _KeyFact;
+}
+
+@freezed
+abstract class Source with _$Source {
+  const factory Source({
+    required String title,
+    String? url,
+  }) = _Source;
+}
