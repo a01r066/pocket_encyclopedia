@@ -7,8 +7,14 @@
 //   FIRESTORE_EMULATOR_HOST=localhost:8080 node seed.mjs --project demo-encyclopedia
 //   GOOGLE_APPLICATION_CREDENTIALS=key.json node seed.mjs --project <dev-project-id>
 //
+// Dev-only mock data (mock_content.json, from generate_mock.mjs):
+//   node seed.mjs --project pocketencyclopedia-dev --with-mock   # curated + mock
+//   node seed.mjs --project pocketencyclopedia-dev --clean-mock  # delete all mock docs
+//   node seed.mjs --dry-run --with-mock                         # validate both files
+//
 // Refuses to write to a project whose id doesn't look like dev/demo unless
-// --allow-prod is passed.
+// --allow-prod is passed. Mock data is NEVER written to such a project, even
+// with --allow-prod.
 
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -22,17 +28,30 @@ const option = (name) => {
 };
 
 const here = dirname(fileURLToPath(import.meta.url));
+const withMock = flag('with-mock');
+const cleanMock = flag('clean-mock');
 const content = JSON.parse(await readFile(join(here, 'content.json'), 'utf8'));
+
+if (withMock) {
+  const mock = JSON.parse(await readFile(join(here, 'mock_content.json'), 'utf8'));
+  for (const key of ['categories', 'articles', 'quizzes', 'daily']) {
+    content[key] = [...(content[key] ?? []), ...(mock[key] ?? [])];
+  }
+  // Curated days win over mock days on the same date.
+  const seen = new Set();
+  content.daily = content.daily.filter((d) => !seen.has(d.date) && seen.add(d.date));
+}
 
 const errors = validate(content);
 if (errors.length) {
-  console.error(`content.json has ${errors.length} problem(s):`);
+  console.error(`content${withMock ? ' + mock' : ''} has ${errors.length} problem(s):`);
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
 const { categories, articles, quizzes, daily = [] } = content;
 console.log(
-  `content.json OK: ${categories.length} categories, ${articles.length} articles, ${quizzes.length} quizzes, ${daily.length} scheduled days`,
+  `${withMock ? 'content.json + mock_content.json' : 'content.json'} OK: ${categories.length} categories, ` +
+    `${articles.length} articles, ${quizzes.length} quizzes, ${daily.length} scheduled days`,
 );
 if (flag('dry-run')) process.exit(0);
 
@@ -42,16 +61,37 @@ if (!projectId) {
   process.exit(1);
 }
 const usingEmulator = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
-if (!usingEmulator && !/(dev|demo|staging|test)/i.test(projectId) && !flag('allow-prod')) {
+const looksLikeDev = usingEmulator || /(dev|demo|staging|test)/i.test(projectId);
+if ((withMock || cleanMock) && !looksLikeDev) {
+  console.error(`Refusing to touch mock data in "${projectId}": mock data is dev-only.`);
+  process.exit(1);
+}
+if (!looksLikeDev && !flag('allow-prod')) {
   console.error(`Refusing to seed "${projectId}" (looks like production). Pass --allow-prod to override.`);
   process.exit(1);
 }
 
 const { initializeApp, applicationDefault } = await import('firebase-admin/app');
-const { getFirestore, FieldValue } = await import('firebase-admin/firestore');
+const { getFirestore, FieldValue, Timestamp } = await import('firebase-admin/firestore');
 
 initializeApp(usingEmulator ? { projectId } : { projectId, credential: applicationDefault() });
 const db = getFirestore();
+
+if (cleanMock) {
+  let removed = 0;
+  for (const col of ['categories', 'articles', 'quizzes', 'daily']) {
+    const snap = await db.collection(col).where('mock', '==', true).get();
+    for (let i = 0; i < snap.docs.length; i += 400) {
+      const del = db.batch();
+      snap.docs.slice(i, i + 400).forEach((d) => del.delete(d.ref));
+      await del.commit();
+    }
+    removed += snap.size;
+  }
+  console.log(`Removed ${removed} mock docs from ${projectId}${usingEmulator ? ' (emulator)' : ''}.`);
+  process.exit(0);
+}
+
 const batch = db.batch();
 
 for (const { id, ...data } of categories) {
@@ -61,9 +101,10 @@ for (const { id, ...data } of articles) {
   batch.set(db.collection('articles').doc(id), {
     ...data,
     publishedAt: FieldValue.serverTimestamp(),
-    // Set by an editor after fact-checking — never by this script.
-    reviewedAt: null,
-    reviewedBy: null,
+    // Curated content is reviewed by an editor, never by this script. Only
+    // mock docs may carry a (fake) review date, to show the badge in dev.
+    reviewedAt: data.mock && data.reviewedAt ? Timestamp.fromDate(new Date(data.reviewedAt)) : null,
+    reviewedBy: data.mock ? (data.reviewedBy ?? null) : null,
   });
 }
 for (const { id, ...data } of quizzes) {
@@ -98,7 +139,7 @@ function validate({ categories = [], articles = [], quizzes = [], daily = [] }) 
     for (const l of a.hero?.labels ?? []) {
       if (!(l.x >= 0 && l.x <= 1 && l.y >= 0 && l.y <= 1)) out.push(`${where}: label "${l.text}" outside 0–1`);
     }
-    if (!a.hero?.altText) out.push(`${where}: hero needs altText`);
+    if (a.hero && !a.hero.altText) out.push(`${where}: hero needs altText`);
     const terms = a.searchTerms ?? [];
     if (!terms.length) out.push(`${where}: no searchTerms`);
     for (const t of terms) {
@@ -130,7 +171,9 @@ function validate({ categories = [], articles = [], quizzes = [], daily = [] }) 
     if (q.categoryId && !catIds.has(q.categoryId)) out.push(`quiz ${q.id}: unknown category`);
     q.questions.forEach((qq, i) => {
       const where = `quiz ${q.id} Q${i + 1}`;
-      if (!(qq.correctIndex >= 0 && qq.correctIndex < qq.options.length)) out.push(`${where}: correctIndex out of range`);
+      if (!qq._invalidOnPurpose && !(qq.correctIndex >= 0 && qq.correctIndex < qq.options.length)) {
+        out.push(`${where}: correctIndex out of range`);
+      }
       if (qq.articleId && !articleIds.has(qq.articleId)) out.push(`${where}: article "${qq.articleId}" not found`);
     });
   }

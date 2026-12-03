@@ -3,6 +3,7 @@
 #
 #   ./tool/firebase_setup.sh            # configure apps + deploy rules/indexes
 #   ./tool/firebase_setup.sh --seed-dev # …and load the sample content into dev
+#   ./tool/firebase_setup.sh --seed-dev-mock # …sample content + dev mock data
 #
 # Needs: Firebase CLI (npm i -g firebase-tools), FlutterFire CLI
 # (dart pub global activate flutterfire_cli), and a Google account with
@@ -79,10 +80,12 @@ if grep -q "REPLACE_ME" lib/firebase_options_dev.dart lib/firebase_options_prod.
   exit 1
 fi
 
-if [[ "${1:-}" == "--seed-dev" ]]; then
-  echo "▸ Seeding sample content into $DEV_PROJECT…"
+if [[ "${1:-}" == "--seed-dev" || "${1:-}" == "--seed-dev-mock" ]]; then
+  mock_flag=""
+  [[ "$1" == "--seed-dev-mock" ]] && mock_flag="--with-mock"
+  echo "▸ Seeding sample content${mock_flag:+ and mock data} into $DEV_PROJECT…"
   echo "  (uses Application Default Credentials: run 'gcloud auth application-default login' first)"
-  (cd tool/seed && npm install --no-audit --no-fund && node seed.mjs --project "$DEV_PROJECT")
+  (cd tool/seed && npm install --no-audit --no-fund && node seed.mjs --project "$DEV_PROJECT" $mock_flag)
 fi
 
 cat <<EOF
@@ -90,4 +93,5 @@ cat <<EOF
 ✓ Firebase is set up for both flavors.
   Try it:  fvm flutter run --flavor dev
   Sample content (dev only):  ./tool/firebase_setup.sh --seed-dev
+  + mock data (dev only):     ./tool/firebase_setup.sh --seed-dev-mock
 EOF

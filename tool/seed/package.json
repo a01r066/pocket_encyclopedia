@@ -4,7 +4,12 @@
   "type": "module",
   "scripts": {
     "validate": "node seed.mjs --dry-run",
-    "seed:emulator": "FIRESTORE_EMULATOR_HOST=localhost:8080 node seed.mjs --project demo-encyclopedia"
+    "seed:emulator": "FIRESTORE_EMULATOR_HOST=localhost:8080 node seed.mjs --project demo-encyclopedia",
+    "mock:generate": "node generate_mock.mjs",
+    "seed:dev": "node seed.mjs --project pocketencyclopedia-dev",
+    "seed:dev:mock": "node seed.mjs --project pocketencyclopedia-dev --with-mock",
+    "clean:dev:mock": "node seed.mjs --project pocketencyclopedia-dev --clean-mock",
+    "seed:emulator:mock": "FIRESTORE_EMULATOR_HOST=localhost:8080 node seed.mjs --project demo-encyclopedia --with-mock"
   },
   "dependencies": {
     "firebase-admin": "^14.5.1"
