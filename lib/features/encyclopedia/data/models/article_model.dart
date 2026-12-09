@@ -42,6 +42,10 @@ abstract class ArticleModel with _$ArticleModel {
     @TimestampConverter() DateTime? publishedAt,
     @TimestampConverter() DateTime? reviewedAt,
     String? reviewedBy,
+    /// Who to credit for the text and pictures (from the content package).
+    String? creditLine,
+    /// `contentSources/{sourceId}` this article was imported from.
+    String? sourceId,
   }) = _ArticleModel;
 
   factory ArticleModel.fromJson(Map<String, dynamic> json) =>
@@ -68,6 +72,8 @@ abstract class ArticleModel with _$ArticleModel {
         publishedAt: publishedAt,
         reviewedAt: reviewedAt,
         reviewedBy: reviewedBy,
+        creditLine: (creditLine?.trim().isEmpty ?? true) ? null : creditLine!.trim(),
+        sourceId: sourceId,
       );
 }
 

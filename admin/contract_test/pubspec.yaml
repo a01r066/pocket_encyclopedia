@@ -1,0 +1,18 @@
+name: pocket_admin_contract_test
+description: "Checks that what the admin portal writes reads correctly in the app."
+publish_to: 'none'
+
+environment:
+  sdk: ^3.14.0
+
+# A separate package so the portal's web build doesn't include the app's
+# mobile plugins. Run: cd admin/contract_test && flutter test
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  fake_cloud_firestore: ^4.5.0
+  flutter_lints: ^6.0.0
+  pocket_admin:
+    path: ../
+  pocket_encyclopedia:
+    path: ../../

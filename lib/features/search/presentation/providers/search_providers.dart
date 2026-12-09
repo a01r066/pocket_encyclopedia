@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
+import '../../../../core/locale/content_language.dart';
 import '../../../../core/typedefs/typedefs.dart';
 import '../../../../shared/providers/firebase_providers.dart';
 import '../../../encyclopedia/domain/entities/article.dart';
@@ -11,7 +12,10 @@ import '../../domain/repositories/search_repository.dart';
 import 'recent_searches_notifier.dart';
 
 final searchDataSourceProvider =
-    Provider((ref) => SearchRemoteDataSource(ref.watch(firestoreProvider)));
+    Provider((ref) => SearchRemoteDataSource(
+          ref.watch(firestoreProvider),
+          language: ref.watch(contentLanguageProvider),
+        ));
 
 final searchRepositoryProvider = Provider<SearchRepository>(
   (ref) => SearchRepositoryImpl(ref.watch(searchDataSourceProvider)),

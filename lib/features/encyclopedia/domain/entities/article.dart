@@ -25,6 +25,10 @@ abstract class Article with _$Article {
     DateTime? publishedAt,
     DateTime? reviewedAt,
     String? reviewedBy,
+    /// Credit shown under the article, e.g. "Text © 2026 Publisher".
+    String? creditLine,
+    /// Content source id; details are on the About screen.
+    String? sourceId,
   }) = _Article;
 
   bool get isReviewed => reviewedAt != null;

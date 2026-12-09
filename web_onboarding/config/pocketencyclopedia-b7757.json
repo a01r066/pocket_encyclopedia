@@ -1,0 +1,29 @@
+{
+  "_note": "Public values only (they ship to every browser). Secrets live in Secret Manager. See docs/web-onboarding.md.",
+  "environment": "prod",
+  "firebase": {
+    "apiKey": "REPLACE_ME",
+    "appId": "REPLACE_ME",
+    "messagingSenderId": "REPLACE_ME",
+    "projectId": "pocketencyclopedia-b7757",
+    "authDomain": "pocketencyclopedia-b7757.firebaseapp.com",
+    "storageBucket": "pocketencyclopedia-b7757.firebasestorage.app"
+  },
+  "paypal": {
+    "clientId": "REPLACE_ME_LIVE_CLIENT_ID",
+    "planAnnual": "REPLACE_ME",
+    "planMonthly": "REPLACE_ME"
+  },
+  "prices": {
+    "currency": "USD",
+    "annual": 29.99,
+    "monthly": 3.99,
+    "trialDays": 7
+  },
+  "links": {
+    "appStore": "",
+    "googlePlay": "",
+    "privacy": "",
+    "terms": ""
+  }
+}

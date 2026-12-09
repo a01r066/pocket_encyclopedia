@@ -4,10 +4,13 @@ import '../../../../l10n/l10n.dart';
 import '../../domain/entities/article.dart';
 
 class KeyFactsCard extends StatelessWidget {
-  const KeyFactsCard({super.key, required this.facts, required this.accent});
+  const KeyFactsCard({super.key, required this.facts, required this.accent, this.onShare});
 
   final List<KeyFact> facts;
   final Color accent;
+
+  /// Opens the fact cards to share; no button when null.
+  final VoidCallback? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -26,11 +29,20 @@ class KeyFactsCard extends StatelessWidget {
             children: [
               Icon(Icons.lightbulb_outline, color: accent, size: 20),
               const SizedBox(width: 8),
-              Text(
-                context.l10n.articleKeyFacts,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+              Expanded(
+                child: Text(
+                  context.l10n.articleKeyFacts,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
               ),
+              if (onShare != null)
+                IconButton(
+                  tooltip: context.l10n.shareTitle,
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(Icons.ios_share, color: accent, size: 20),
+                  onPressed: onShare,
+                ),
             ],
           ),
           const SizedBox(height: 12),

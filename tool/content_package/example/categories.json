@@ -1,0 +1,16 @@
+[
+  {
+    "id": "weather",
+    "title": {
+      "en": "Weather",
+      "vi": "Thời tiết"
+    },
+    "description": {
+      "en": "Rain, wind, clouds and rainbows.",
+      "vi": "Mưa, gió, mây và cầu vồng."
+    },
+    "icon": "earth",
+    "accent": "#2F7FC1",
+    "order": 20
+  }
+]

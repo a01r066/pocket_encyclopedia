@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/firestore/converters.dart';
+import '../../../../core/firestore/localized_json.dart';
 import '../models/article_model.dart';
 import '../models/category_model.dart';
 
@@ -11,9 +12,13 @@ import '../models/category_model.dart';
 /// rules only allow reading published articles, and Firestore rejects a query
 /// that *could* return documents the rules would deny.
 class EncyclopediaRemoteDataSource {
-  EncyclopediaRemoteDataSource(this._db);
+  EncyclopediaRemoteDataSource(this._db, {this.language = 'en'});
 
   final FirebaseFirestore _db;
+
+  /// Content language: `i18n.<language>` is laid over the English fields
+  /// (see [localizedJson]).
+  final String language;
 
   static const categoriesPath = 'categories';
   static const articlesPath = 'articles';
@@ -27,9 +32,17 @@ class EncyclopediaRemoteDataSource {
   Query<Map<String, dynamic>> get _published =>
       _articles.where('status', isEqualTo: ArticleStatus.published.wire);
 
+  /// Builds an article in [language] from a document snapshot.
+  ArticleModel articleFrom(DocumentSnapshot<Map<String, dynamic>> doc) =>
+      ArticleModel.fromJson(localizedJson(withId(doc), language));
+
+  /// Builds an article in [language] from stored raw data (offline guides).
+  ArticleModel articleFromRaw(Map<String, dynamic> raw) =>
+      ArticleModel.fromJson(localizedJson(raw, language));
+
   Future<List<CategoryModel>> getCategories() async {
     final snap = await _db.collection(categoriesPath).orderBy('order').get();
-    return [for (final d in snap.docs) CategoryModel.fromJson(withId(d))];
+    return [for (final d in snap.docs) CategoryModel.fromJson(localizedJson(withId(d), language))];
   }
 
   Future<List<ArticleModel>> getArticlesByCategory(String categoryId) async {
@@ -37,13 +50,13 @@ class EncyclopediaRemoteDataSource {
         .where('categoryId', isEqualTo: categoryId)
         .orderBy('title')
         .get();
-    return [for (final d in snap.docs) ArticleModel.fromJson(withId(d))];
+    return [for (final d in snap.docs) articleFrom(d)];
   }
 
   /// Published articles ordered by title (used for the daily rotation).
   Future<List<ArticleModel>> getPublishedArticles({int limit = 200}) async {
     final snap = await _published.orderBy('title').limit(limit).get();
-    return [for (final d in snap.docs) ArticleModel.fromJson(withId(d))];
+    return [for (final d in snap.docs) articleFrom(d)];
   }
 
   Future<ArticleModel> getArticle(String id) async {
@@ -57,7 +70,7 @@ class EncyclopediaRemoteDataSource {
       rethrow;
     }
     if (!doc.exists) throw NotFoundException('article $id');
-    final model = ArticleModel.fromJson(withId(doc));
+    final model = articleFrom(doc);
     if (model.statusValue != ArticleStatus.published) {
       throw NotFoundException('article $id');
     }
@@ -74,7 +87,22 @@ class EncyclopediaRemoteDataSource {
       final snap =
           await _published.where(FieldPath.documentId, whereIn: chunk).get();
       for (final d in snap.docs) {
-        byId[d.id] = ArticleModel.fromJson(withId(d));
+        byId[d.id] = articleFrom(d);
+      }
+    }
+    return [for (final id in ids) ?byId[id]];
+  }
+
+  /// Published articles among [ids] as JSON-safe raw data with every
+  /// language, for saving on the device (field guides).
+  Future<List<Map<String, dynamic>>> getRawArticlesByIds(List<String> ids) async {
+    final byId = <String, Map<String, dynamic>>{};
+    for (var i = 0; i < ids.length; i += _whereInLimit) {
+      final chunk = ids.sublist(i, (i + _whereInLimit).clamp(0, ids.length));
+      final snap =
+          await _published.where(FieldPath.documentId, whereIn: chunk).get();
+      for (final d in snap.docs) {
+        byId[d.id] = jsonSafe(withId(d))! as Map<String, dynamic>;
       }
     }
     return [for (final id in ids) ?byId[id]];

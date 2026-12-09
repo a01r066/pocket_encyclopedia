@@ -1,0 +1,22 @@
+{
+  "name": "pocket-encyclopedia-functions",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "firebase emulators:exec --only auth,firestore,storage --project demo-encyclopedia --config ../firebase.json 'node --test test/*.test.mjs'",
+    "grant-role": "node scripts/grant-role.mjs",
+    "emulator-seed": "node scripts/emulator-seed.mjs",
+    "test:unit": "node --test test/purchases.test.mjs test/paypal.test.mjs",
+    "paypal-setup": "node scripts/paypal-setup.mjs"
+  },
+  "dependencies": {
+    "@apple/app-store-server-library": "^3.1.0",
+    "@googleapis/androidpublisher": "^42.4.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  }
+}

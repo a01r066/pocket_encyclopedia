@@ -1,0 +1,25 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - lib/l10n/gen/**
+    - "**/node_modules/**"
+    - android/**
+    - ios/**
+    - web/**
+    # Separate package (its own pubspec and analysis); run from admin/contract_test.
+    - contract_test/**
+  errors:
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    always_declare_return_types: true
+    avoid_print: true
+    prefer_final_locals: true
+    require_trailing_commas: false
+    unawaited_futures: true

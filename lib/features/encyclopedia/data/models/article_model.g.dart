@@ -52,6 +52,8 @@ _ArticleModel _$ArticleModelFromJson(
   publishedAt: const TimestampConverter().fromJson(json['publishedAt']),
   reviewedAt: const TimestampConverter().fromJson(json['reviewedAt']),
   reviewedBy: json['reviewedBy'] as String?,
+  creditLine: json['creditLine'] as String?,
+  sourceId: json['sourceId'] as String?,
 );
 
 Map<String, dynamic> _$ArticleModelToJson(_ArticleModel instance) =>
@@ -73,6 +75,8 @@ Map<String, dynamic> _$ArticleModelToJson(_ArticleModel instance) =>
       'publishedAt': ?const TimestampConverter().toJson(instance.publishedAt),
       'reviewedAt': ?const TimestampConverter().toJson(instance.reviewedAt),
       'reviewedBy': ?instance.reviewedBy,
+      'creditLine': ?instance.creditLine,
+      'sourceId': ?instance.sourceId,
     };
 
 _IllustrationModel _$IllustrationModelFromJson(Map<String, dynamic> json) =>

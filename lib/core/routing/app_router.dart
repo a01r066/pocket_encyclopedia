@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/about/presentation/pages/about_page.dart';
 import '../../features/auth/presentation/pages/account_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/providers/auth_providers.dart';
@@ -9,6 +10,16 @@ import '../../features/bookmarks/presentation/pages/bookmarks_page.dart';
 import '../../features/encyclopedia/presentation/pages/article_page.dart';
 import '../../features/encyclopedia/presentation/pages/category_page.dart';
 import '../../features/encyclopedia/presentation/pages/explore_page.dart';
+import '../../features/field_guides/presentation/pages/field_guide_page.dart';
+import '../../features/field_guides/presentation/pages/field_guides_page.dart';
+import '../../features/paths/presentation/pages/path_page.dart';
+import '../../features/pictures/presentation/pages/find_it_page.dart';
+import '../../features/pictures/presentation/pages/picture_page.dart';
+import '../../features/pictures/presentation/pages/pictures_page.dart';
+import '../../features/premium/presentation/pages/premium_page.dart';
+import '../../features/premium/presentation/widgets/premium_entry.dart';
+import '../../features/profiles/presentation/pages/profiles_page.dart';
+import '../../features/progress/presentation/pages/family_report_page.dart';
 import '../../features/quizzes/presentation/pages/quiz_play_page.dart';
 import '../../features/quizzes/presentation/pages/quizzes_page.dart';
 import '../../features/search/presentation/pages/search_page.dart';
@@ -105,6 +116,62 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         path: Routes.account,
         builder: (_, _) => const AccountPage(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.about,
+        builder: (_, _) => const AboutPage(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.profiles,
+        builder: (_, _) => const ProfilesPage(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.familyReport,
+        builder: (_, _) => const FamilyReportPage(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.pictures,
+        builder: (_, _) => const PicturesPage(),
+        routes: [
+          GoRoute(
+            path: ':articleId',
+            builder: (_, state) => PicturePage(articleId: state.pathParameters['articleId']!),
+            routes: [
+              GoRoute(
+                path: 'find',
+                builder: (_, state) => FindItPage(articleId: state.pathParameters['articleId']!),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.premium,
+        builder: (_, state) => PremiumPage(
+          reason: PremiumReason.fromWire(state.uri.queryParameters['reason']),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/paths/:pathId',
+        builder: (_, state) => PathPage(pathId: state.pathParameters['pathId']!),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.fieldGuides,
+        builder: (_, _) => const FieldGuidesPage(),
+        routes: [
+          GoRoute(
+            path: ':guideId',
+            builder: (_, state) =>
+                FieldGuidePage(guideId: state.pathParameters['guideId']!),
+          ),
+        ],
       ),
     ],
   );

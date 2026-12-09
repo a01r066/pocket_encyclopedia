@@ -48,10 +48,11 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-const { categories, articles, quizzes, daily = [] } = content;
+const { categories, articles, quizzes, daily = [], fieldGuides = [], answers = [], paths = [] } = content;
 console.log(
   `${withMock ? 'content.json + mock_content.json' : 'content.json'} OK: ${categories.length} categories, ` +
-    `${articles.length} articles, ${quizzes.length} quizzes, ${daily.length} scheduled days`,
+    `${articles.length} articles, ${quizzes.length} quizzes, ${daily.length} scheduled days, ` +
+    `${fieldGuides.length} field guides, ${answers.length} answers, ${paths.length} paths`,
 );
 if (flag('dry-run')) process.exit(0);
 
@@ -79,7 +80,7 @@ const db = getFirestore();
 
 if (cleanMock) {
   let removed = 0;
-  for (const col of ['categories', 'articles', 'quizzes', 'daily']) {
+  for (const col of ['categories', 'articles', 'quizzes', 'daily', 'fieldGuides', 'answers', 'paths']) {
     const snap = await db.collection(col).where('mock', '==', true).get();
     for (let i = 0; i < snap.docs.length; i += 400) {
       const del = db.batch();
@@ -114,11 +115,26 @@ for (const { id, ...data } of quizzes) {
 for (const { date, ...data } of daily) {
   batch.set(db.collection('daily').doc(date), data);
 }
+for (const { id, ...data } of [...answers.map((a) => ({ ...a, _col: 'answers' })), ...paths.map((p) => ({ ...p, _col: 'paths' }))]) {
+  const { _col, ...doc } = data;
+  batch.set(db.collection(_col).doc(id), {
+    ...doc,
+    publishedAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp(),
+  });
+}
+for (const { id, ...data } of fieldGuides) {
+  batch.set(db.collection('fieldGuides').doc(id), {
+    ...data,
+    publishedAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp(),
+  });
+}
 
 await batch.commit();
 console.log(`Seeded ${projectId}${usingEmulator ? ' (emulator)' : ''}.`);
 
-function validate({ categories = [], articles = [], quizzes = [], daily = [] }) {
+function validate({ categories = [], articles = [], quizzes = [], daily = [], fieldGuides = [], answers = [], paths = [] }) {
   const out = [];
   const catIds = new Set(categories.map((c) => c.id));
   const articleIds = new Set(articles.map((a) => a.id));
@@ -166,6 +182,34 @@ function validate({ categories = [], articles = [], quizzes = [], daily = [] }) 
     if (quiz && !(day.questionIndex >= 0 && day.questionIndex < quiz.questions.length)) {
       out.push(`${where}: questionIndex out of range`);
     }
+  }
+  const published = new Set(articles.filter((a) => a.status === 'published').map((a) => a.id));
+  for (const g of fieldGuides) {
+    const where = `field guide ${g.id}`;
+    if (!g.title) out.push(`${where}: no title`);
+    if (!Array.isArray(g.articleIds) || g.articleIds.length === 0) out.push(`${where}: no articles`);
+    for (const id of g.articleIds ?? []) {
+      if (!published.has(id)) out.push(`${where}: article "${id}" not found or not published`);
+    }
+    if (!Number.isInteger(g.version) || g.version < 1) out.push(`${where}: version must be a whole number from 1`);
+  }
+  for (const a of answers) {
+    const where = `answer ${a.id}`;
+    if (!a.question || !a.answer) out.push(`${where}: question and answer are required`);
+    if ((a.answer ?? '').length > 400) out.push(`${where}: answer longer than 400 characters`);
+    if (!published.has(a.articleId)) out.push(`${where}: article "${a.articleId}" not found or not published`);
+    if (!Array.isArray(a.searchTerms) || a.searchTerms.length < 2) out.push(`${where}: needs at least two searchTerms`);
+  }
+  const quizIds = new Set(quizzes.map((q) => q.id));
+  for (const p of paths) {
+    const where = `path ${p.id}`;
+    if (!p.title) out.push(`${where}: no title`);
+    if (!Array.isArray(p.steps) || p.steps.length < 2) out.push(`${where}: needs at least two steps`);
+    for (const st of p.steps ?? []) {
+      if (!published.has(st.articleId)) out.push(`${where}: article "${st.articleId}" not found or not published`);
+    }
+    if (p.categoryId && !catIds.has(p.categoryId)) out.push(`${where}: unknown category`);
+    if (p.quizId && !quizIds.has(p.quizId)) out.push(`${where}: quiz "${p.quizId}" not found`);
   }
   for (const q of quizzes) {
     if (q.categoryId && !catIds.has(q.categoryId)) out.push(`quiz ${q.id}: unknown category`);

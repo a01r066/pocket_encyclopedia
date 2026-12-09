@@ -355,4 +355,690 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorAuthTooMany =>
       'Too many attempts. Please wait a moment and try again.';
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String get aboutTagline => 'Quick, illustrated answers to big questions.';
+
+  @override
+  String get aboutContentCredits => 'Content credits';
+
+  @override
+  String get aboutNoSources =>
+      'Articles and pictures are written and made by the Pocket Encyclopedia team.';
+
+  @override
+  String get aboutSoftware => 'Software';
+
+  @override
+  String get aboutLicences => 'Open-source licences';
+
+  @override
+  String articleCreditSemantics(String credit) {
+    return 'Credit: $credit. Opens About.';
+  }
+
+  @override
+  String get appearanceTitle => 'Reading appearance';
+
+  @override
+  String get appearanceTheme => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeSepia => 'Sepia';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get appearanceTextSize => 'Text size';
+
+  @override
+  String get textSizeSmaller => 'Smaller';
+
+  @override
+  String get textSizeDefault => 'Default';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeLarger => 'Larger';
+
+  @override
+  String get textSizeLargest => 'Largest';
+
+  @override
+  String get appearanceSample =>
+      'Volcanoes form where melted rock rises up through cracks in the Earth\'s crust.';
+
+  @override
+  String get appearanceDimImages => 'Dim pictures in dark theme';
+
+  @override
+  String get readAlongListenFromHere => 'Listen from here';
+
+  @override
+  String get pictureViewerOpen => 'View picture full screen';
+
+  @override
+  String get pictureViewerClose => 'Close picture';
+
+  @override
+  String get pictureViewerShowLabels => 'Show labels';
+
+  @override
+  String get pictureViewerHideLabels => 'Hide labels';
+
+  @override
+  String get surpriseMe => 'Surprise me';
+
+  @override
+  String get surpriseMeEmpty =>
+      'There\'s nothing to show yet. Check back soon!';
+
+  @override
+  String get loadingArticle => 'Loading article';
+
+  @override
+  String readingProgress(int percent) {
+    return '$percent% read';
+  }
+
+  @override
+  String get readingLevelLabel => 'Reading level';
+
+  @override
+  String get parentalGateTitle => 'Ask a grown-up';
+
+  @override
+  String get parentalGateBody =>
+      'This part is for parents. To continue, type the answer.';
+
+  @override
+  String parentalGateQuestion(int a, int b) {
+    return 'What is $a times $b?';
+  }
+
+  @override
+  String get parentalGateAnswer => 'Answer';
+
+  @override
+  String get parentalGateWrong => 'Not quite. Here\'s a new one.';
+
+  @override
+  String get parentalGateContinue => 'Continue';
+
+  @override
+  String get profileDefaultName => 'Reader';
+
+  @override
+  String profileSwitchTooltip(String name) {
+    return 'Reading as $name. Switch reader';
+  }
+
+  @override
+  String get profileWhoIsReading => 'Who\'s reading?';
+
+  @override
+  String get profileManage => 'Manage readers';
+
+  @override
+  String get profileManageHint => 'Add, rename or remove readers';
+
+  @override
+  String get profilesTitle => 'Readers';
+
+  @override
+  String profilesIntro(int max) {
+    return 'Each reader gets their own name, picture and reading level. Up to $max readers on this device with Premium.';
+  }
+
+  @override
+  String get profileAdd => 'Add a reader';
+
+  @override
+  String get profileEdit => 'Edit reader';
+
+  @override
+  String get profileRemove => 'Remove';
+
+  @override
+  String profileRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get profileRemoveBody =>
+      'Their name, picture and reading level are removed from this device. Saved articles stay.';
+
+  @override
+  String get profileNameLabel => 'Name';
+
+  @override
+  String get profileNameHint => 'First name or nickname';
+
+  @override
+  String get profilePicture => 'Picture';
+
+  @override
+  String profilePictureOption(int number) {
+    return 'Picture $number';
+  }
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get premiumTitle => 'Pocket Premium';
+
+  @override
+  String get premiumBadge => 'Premium';
+
+  @override
+  String get premiumHeadline => 'More to explore for the whole family';
+
+  @override
+  String get premiumReasonProfiles => 'Add more readers with Premium';
+
+  @override
+  String get premiumReasonGuides => 'Download every field guide with Premium';
+
+  @override
+  String get premiumSubtitle => 'Everything in the free app, plus:';
+
+  @override
+  String get premiumBenefitProfiles => 'Up to 5 readers';
+
+  @override
+  String get premiumBenefitProfilesBody =>
+      'Each child gets their own name, picture and reading level.';
+
+  @override
+  String get premiumBenefitOffline => 'All offline field guides';
+
+  @override
+  String get premiumBenefitOfflineBody =>
+      'Download themed guides for trips, classrooms and days outdoors.';
+
+  @override
+  String get premiumBenefitSupport => 'No ads, ever';
+
+  @override
+  String get premiumBenefitSupportBody =>
+      'Your subscription pays for new articles and pictures.';
+
+  @override
+  String get premiumPlanFamilyAnnual => 'Family, yearly';
+
+  @override
+  String get premiumPlanMonthly => 'Family, monthly';
+
+  @override
+  String get premiumYear => 'per year';
+
+  @override
+  String get premiumMonth => 'per month';
+
+  @override
+  String premiumSave(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String premiumTrialDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days free',
+      one: '1 day free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumPerMonth(String price) {
+    return '$price/month';
+  }
+
+  @override
+  String premiumPerYear(String price) {
+    return '$price/year';
+  }
+
+  @override
+  String premiumTrialThen(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days free, then $price',
+      one: '1 day free, then $price',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumStartTrial(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Start $days-day free trial',
+      one: 'Start 1-day free trial',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get premiumSubscribe => 'Subscribe';
+
+  @override
+  String get premiumAutoRenewTerms =>
+      'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in your App Store or Google Play settings. Payment is taken from your store account.';
+
+  @override
+  String get premiumRestore => 'Restore purchases';
+
+  @override
+  String get premiumTerms => 'Terms of use';
+
+  @override
+  String get premiumPrivacy => 'Privacy policy';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'The store isn\'t available right now. Check your connection and try again.';
+
+  @override
+  String get premiumOn => 'Premium is on';
+
+  @override
+  String get premiumOnShort => 'On';
+
+  @override
+  String get premiumTileUpsell => 'Up to 5 readers and offline field guides';
+
+  @override
+  String get premiumOnTrial => 'Free trial';
+
+  @override
+  String get premiumFamilyShared => 'Shared with you through Family Sharing';
+
+  @override
+  String premiumRenewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String premiumEndsOn(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String get premiumOnAccount => 'Included with your family account';
+
+  @override
+  String get premiumManagedElsewhere =>
+      'This plan is managed where it was set up, not in the app store.';
+
+  @override
+  String get premiumManage => 'Manage subscription';
+
+  @override
+  String get premiumNoticePurchased => 'Welcome to Premium!';
+
+  @override
+  String get premiumNoticeRestored => 'Premium restored.';
+
+  @override
+  String get premiumNoticeNothingToRestore =>
+      'No active subscription found for this store account.';
+
+  @override
+  String get premiumNoticePending =>
+      'Waiting for approval. Premium turns on once it\'s approved.';
+
+  @override
+  String get premiumNoticeFailed =>
+      'The purchase didn\'t go through. You haven\'t been charged.';
+
+  @override
+  String get premiumNoticeCheckFailed =>
+      'Couldn\'t confirm the purchase yet. We\'ll check again when you\'re online.';
+
+  @override
+  String get guidesTitle => 'Field guides';
+
+  @override
+  String get guidesSubtitle => 'Download a guide and read it without internet.';
+
+  @override
+  String get guidesSeeAll => 'See all';
+
+  @override
+  String get guidesOffline =>
+      'You\'re offline. These guides are saved on this device.';
+
+  @override
+  String guideArticleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles',
+      one: '1 article',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideFree => 'Free';
+
+  @override
+  String get guideSaved => 'Saved';
+
+  @override
+  String get guideUpdateAvailable => 'Update available';
+
+  @override
+  String get guideDownloading => 'Downloading…';
+
+  @override
+  String get guideDownload => 'Download for offline';
+
+  @override
+  String get guideUnlock => 'Unlock with Premium';
+
+  @override
+  String get guideUpdate => 'Update';
+
+  @override
+  String get guideRemove => 'Remove download';
+
+  @override
+  String get guideSavedHint => 'Saved on this device.';
+
+  @override
+  String get guideInThisGuide => 'In this guide';
+
+  @override
+  String get guideDownloadFailed =>
+      'The download didn\'t finish. Check your connection and try again.';
+
+  @override
+  String get answerLabel => 'Quick answer';
+
+  @override
+  String get answerReadMore => 'Read the article';
+
+  @override
+  String get pathsTitle => 'Learning paths';
+
+  @override
+  String get pathsSubtitle =>
+      'A few articles in a row, from first steps to the big picture.';
+
+  @override
+  String pathProgress(int done, int total) {
+    return '$done of $total read';
+  }
+
+  @override
+  String get pathComplete => 'Finished!';
+
+  @override
+  String get pathCompleteTitle => 'You finished this path!';
+
+  @override
+  String get pathCompleteBody =>
+      'Every article read. Try the quiz, or pick another path.';
+
+  @override
+  String get pathStart => 'Start the path';
+
+  @override
+  String pathContinue(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get pathUnlock => 'Unlock with Premium';
+
+  @override
+  String get pathQuiz => 'Test yourself';
+
+  @override
+  String get pathStepDone => 'Read';
+
+  @override
+  String get premiumReasonPaths => 'Follow every learning path with Premium';
+
+  @override
+  String streakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get streakDoneToday =>
+      'You\'ve read something today. See you tomorrow!';
+
+  @override
+  String get streakReadToday => 'Read one article today to keep it going.';
+
+  @override
+  String get streakHowItWorks =>
+      'Finish an article or a quiz on a day to count it. Missed a day? One rest day a week won\'t break your streak.';
+
+  @override
+  String get reminderTitle => 'Daily reminder';
+
+  @override
+  String get reminderOff => 'Off';
+
+  @override
+  String reminderAt(String time) {
+    return 'Every day at $time';
+  }
+
+  @override
+  String get reminderChangeTime => 'Change time';
+
+  @override
+  String get reminderPickTime => 'Remind at';
+
+  @override
+  String get reminderNotAllowed =>
+      'Notifications are turned off for this app. Turn them on in your phone\'s settings.';
+
+  @override
+  String get reminderNotificationTitle => 'Something new to discover';
+
+  @override
+  String get reminderNotificationBody =>
+      'Today\'s curiosity is waiting in Pocket Encyclopedia.';
+
+  @override
+  String get shareTitle => 'Share a fact';
+
+  @override
+  String get shareButton => 'Share';
+
+  @override
+  String get shareDidYouKnow => 'Did you know?';
+
+  @override
+  String shareFrom(String title) {
+    return 'From: $title';
+  }
+
+  @override
+  String shareText(String label, String value, String title) {
+    return '$label: $value. From \"$title\" in Pocket Encyclopedia.';
+  }
+
+  @override
+  String get shareFailed => 'Couldn\'t share right now. Please try again.';
+
+  @override
+  String get bilingualTitle => 'Side-by-side reading';
+
+  @override
+  String get bilingualShowEnglish => 'Show English under each paragraph';
+
+  @override
+  String get bilingualShowVietnamese => 'Show Vietnamese under each paragraph';
+
+  @override
+  String get picturesTitle => 'Explore by picture';
+
+  @override
+  String get picturesSubtitle =>
+      'Tap the labels in our pictures and play \"find it\".';
+
+  @override
+  String get picturesEmpty => 'No labelled pictures yet. Check back soon.';
+
+  @override
+  String picturesLabels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count labels',
+      one: '1 label',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String picturesLabelsAndGame(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count labels · find it',
+      one: '1 label · find it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get picturesTapHint => 'Tap a label to find out more.';
+
+  @override
+  String get findItTitle => 'Find it';
+
+  @override
+  String get findItPlay => 'Play \"find it\"';
+
+  @override
+  String findItProgress(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
+  String findItPrompt(String label) {
+    return 'Find: $label';
+  }
+
+  @override
+  String get findItTap => 'Tap the spot in the picture.';
+
+  @override
+  String get findItTryAgain => 'Not there. Try again!';
+
+  @override
+  String get findItHint => 'Here\'s a clue: look inside the circle.';
+
+  @override
+  String get findItDoneTitle => 'All found!';
+
+  @override
+  String findItDoneBody(int firstTry, int total) {
+    return 'You found $firstTry of $total on the first try.';
+  }
+
+  @override
+  String get findItAgain => 'Play again';
+
+  @override
+  String get reportTitle => 'Family report';
+
+  @override
+  String get reportHint => 'What each reader explored this week';
+
+  @override
+  String get reportIntro =>
+      'The last seven days, for each reader on this phone. It stays on this device.';
+
+  @override
+  String reportActiveDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Read on $count days',
+      one: 'Read on 1 day',
+      zero: 'No reading days yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportArticlesRead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles finished',
+      one: '1 article finished',
+      zero: 'No articles finished',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportAndMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String reportQuizzes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quizzes finished',
+      one: '1 quiz finished',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportNothingYet(String name) {
+    return '$name hasn\'t finished anything this week yet.';
+  }
+
+  @override
+  String get reportTalkTitle => 'Talk about it';
+
+  @override
+  String reportTalkQuestion(String name, String fact, String title) {
+    return 'Ask $name: \"$fact?\" (from $title)';
+  }
+
+  @override
+  String reportTalkAnswer(String answer) {
+    return 'Answer: $answer';
+  }
+
+  @override
+  String get reportShowAnswer => 'Show the answer';
 }

@@ -16,6 +16,23 @@ abstract final class AppTheme {
         ColorScheme.fromSeed(seedColor: _seed, brightness: Brightness.dark),
       );
 
+  /// Warm paper for long reading: brown ink on cream. Body text on the
+  /// background is about 11:1 contrast (WCAG AAA).
+  static ThemeData sepia() => _build(
+        ColorScheme.fromSeed(
+          seedColor: const Color(0xFF8A5A2B),
+          surface: const Color(0xFFF4ECD8),
+        ).copyWith(
+          onSurface: const Color(0xFF3B2A1A),
+          onSurfaceVariant: const Color(0xFF5F4B37),
+          surfaceContainerLowest: const Color(0xFFFAF4E6),
+          surfaceContainerLow: const Color(0xFFEFE5CD),
+          surfaceContainer: const Color(0xFFEADFC4),
+          surfaceContainerHigh: const Color(0xFFE5D8BB),
+          surfaceContainerHighest: const Color(0xFFDFD0B1),
+        ),
+      );
+
   static ThemeData _build(ColorScheme scheme) {
     final base = ThemeData(colorScheme: scheme, useMaterial3: true);
     return base.copyWith(

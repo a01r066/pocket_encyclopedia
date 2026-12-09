@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,14 +82,34 @@ Future<PrefsService> testPrefs() async {
   return PrefsService.create();
 }
 
-/// Records what would have been spoken.
+/// Records what would have been spoken. Set [script] to report word
+/// positions, and [hold] to keep "speaking" until it completes.
 class FakeSpeechService implements SpeechService {
   final spoken = <List<String>>[];
+  final spokenIds = <List<String>>[];
+  final languages = <String>[];
   int stops = 0;
+  List<SpeechProgress> script = const [];
+  Completer<void>? hold;
 
   @override
-  Future<void> speakAll(List<String> parts) async => spoken.add(parts);
+  Future<void> speakAll(
+    List<SpeechPart> parts, {
+    String language = 'en',
+    ValueChanged<SpeechProgress>? onProgress,
+  }) async {
+    spoken.add([for (final p in parts) p.text]);
+    spokenIds.add([for (final p in parts) p.id]);
+    languages.add(language);
+    for (final p in script) {
+      onProgress?.call(p);
+    }
+    if (hold case final h?) await h.future;
+  }
 
   @override
-  Future<void> stop() async => stops++;
+  Future<void> stop() async {
+    stops++;
+    if (hold case final h? when !h.isCompleted) h.complete();
+  }
 }

@@ -11,6 +11,21 @@ abstract final class Routes {
 
   static const login = '/login';
   static const account = '/account';
+  static const about = '/about';
+
+  static const profiles = '/profiles';
+  static const familyReport = '/family-report';
+  static const pictures = '/pictures';
+  static String picture(String articleId) => '$pictures/$articleId';
+  static String findIt(String articleId) => '$pictures/$articleId/find';
+  static const premium = '/premium';
+  static String premiumFor(String reason) =>
+      Uri(path: premium, queryParameters: {'reason': reason}).toString();
+
+  static String path(String id) => '/paths/$id';
+
+  static const fieldGuides = '/guides';
+  static String fieldGuide(String id) => '$fieldGuides/$id';
 
   /// Login that returns to [from] after sign-in (used by auth redirects).
   static String loginFrom(String from) =>

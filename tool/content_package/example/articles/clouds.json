@@ -1,0 +1,103 @@
+{
+  "id": "clouds",
+  "categoryId": "weather",
+  "status": "published",
+  "readingMinutes": 2,
+  "title": {
+    "en": "Clouds",
+    "vi": "Mây"
+  },
+  "summary": {
+    "en": "Clouds are made of billions of tiny water droplets or ice crystals floating in the air.",
+    "vi": "Mây được tạo thành từ hàng tỉ giọt nước li ti hoặc tinh thể băng lơ lửng trong không khí."
+  },
+  "sections": [
+    {
+      "heading": {
+        "en": "How clouds form",
+        "vi": "Mây hình thành như thế nào"
+      },
+      "body": {
+        "en": "Warm air near the ground holds invisible water vapour. As the air rises it cools, and the water vapour turns into tiny droplets around specks of dust. Billions of droplets together make a cloud.",
+        "vi": "Không khí ấm gần mặt đất chứa hơi nước mà ta không nhìn thấy. Khi không khí bay lên cao, nó nguội đi và hơi nước ngưng tụ thành những giọt nước li ti bám quanh các hạt bụi. Hàng tỉ giọt nước tụ lại tạo thành đám mây."
+      }
+    },
+    {
+      "heading": {
+        "en": "Kinds of clouds",
+        "vi": "Các loại mây"
+      },
+      "body": {
+        "en": "Puffy cumulus clouds look like cotton wool. Stratus clouds spread across the sky in flat grey sheets. Thin, wispy cirrus clouds float very high up, where it is cold enough for them to be made of ice.",
+        "vi": "Mây tích (cumulus) phồng lên như bông gòn. Mây tầng (stratus) trải khắp bầu trời thành những lớp phẳng màu xám. Mây ti (cirrus) mỏng như sợi tơ, trôi rất cao, nơi đủ lạnh để chúng được tạo thành từ băng."
+      }
+    },
+    {
+      "heading": {
+        "en": "From cloud to rain",
+        "vi": "Từ mây thành mưa"
+      },
+      "body": {
+        "en": "Inside a cloud, droplets bump into each other and join together. When they grow too heavy to float, they fall as rain, or as snow when it is cold enough.",
+        "vi": "Trong đám mây, các giọt nước va vào nhau và nhập lại. Khi chúng nặng đến mức không thể lơ lửng được nữa, chúng rơi xuống thành mưa, hoặc thành tuyết khi trời đủ lạnh."
+      }
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "en": "Made of",
+        "vi": "Được tạo thành từ"
+      },
+      "value": {
+        "en": "Water droplets or ice crystals",
+        "vi": "Giọt nước hoặc tinh thể băng"
+      }
+    },
+    {
+      "label": {
+        "en": "Three main shapes",
+        "vi": "Ba dạng chính"
+      },
+      "value": {
+        "en": "Cumulus, stratus, cirrus",
+        "vi": "Mây tích, mây tầng, mây ti"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": {
+        "en": "water vapour",
+        "vi": "hơi nước"
+      },
+      "definition": {
+        "en": "Water in the form of an invisible gas.",
+        "vi": "Nước ở dạng khí, không nhìn thấy được."
+      }
+    }
+  ],
+  "relatedIds": [
+    "rainbows"
+  ],
+  "sources": [
+    {
+      "title": "Pocket Encyclopedia editorial team (original)"
+    }
+  ],
+  "keywords": {
+    "en": [
+      "cumulus",
+      "stratus",
+      "cirrus",
+      "rain",
+      "sky",
+      "weather"
+    ],
+    "vi": [
+      "mưa",
+      "bầu trời",
+      "thời tiết"
+    ]
+  }
+}

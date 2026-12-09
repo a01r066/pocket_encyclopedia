@@ -1,0 +1,259 @@
+{
+  "clouds": {
+    "title": "Clouds",
+    "categoryId": "weather",
+    "status": "published",
+    "readingMinutes": 2,
+    "summary": "Clouds are made of billions of tiny water droplets or ice crystals floating in the air.",
+    "sections": [
+      {
+        "heading": "How clouds form",
+        "body": "Warm air near the ground holds invisible water vapour. As the air rises it cools, and the water vapour turns into tiny droplets around specks of dust. Billions of droplets together make a cloud."
+      },
+      {
+        "heading": "Kinds of clouds",
+        "body": "Puffy cumulus clouds look like cotton wool. Stratus clouds spread across the sky in flat grey sheets. Thin, wispy cirrus clouds float very high up, where it is cold enough for them to be made of ice."
+      },
+      {
+        "heading": "From cloud to rain",
+        "body": "Inside a cloud, droplets bump into each other and join together. When they grow too heavy to float, they fall as rain, or as snow when it is cold enough."
+      }
+    ],
+    "keyFacts": [
+      {
+        "label": "Made of",
+        "value": "Water droplets or ice crystals"
+      },
+      {
+        "label": "Three main shapes",
+        "value": "Cumulus, stratus, cirrus"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "water vapour",
+        "definition": "Water in the form of an invisible gas."
+      }
+    ],
+    "relatedIds": [
+      "rainbows"
+    ],
+    "sources": [
+      {
+        "title": "Pocket Encyclopedia editorial team (original)"
+      }
+    ],
+    "searchTerms": [
+      "cloud",
+      "mây",
+      "cumulus",
+      "stratus",
+      "cirrus",
+      "rain",
+      "sky",
+      "weather",
+      "mưa",
+      "bầu",
+      "trời",
+      "thời",
+      "tiết"
+    ],
+    "creditLine": "Text and illustrations © 2026 Pocket Encyclopedia",
+    "packageId": "example-2026-12",
+    "sourceId": "pocket-original",
+    "i18n": {
+      "vi": {
+        "title": "Mây",
+        "summary": "Mây được tạo thành từ hàng tỉ giọt nước li ti hoặc tinh thể băng lơ lửng trong không khí.",
+        "creditLine": "Nội dung và hình minh họa © 2026 Bách khoa bỏ túi",
+        "sections": [
+          {
+            "heading": "Mây hình thành như thế nào",
+            "body": "Không khí ấm gần mặt đất chứa hơi nước mà ta không nhìn thấy. Khi không khí bay lên cao, nó nguội đi và hơi nước ngưng tụ thành những giọt nước li ti bám quanh các hạt bụi. Hàng tỉ giọt nước tụ lại tạo thành đám mây."
+          },
+          {
+            "heading": "Các loại mây",
+            "body": "Mây tích (cumulus) phồng lên như bông gòn. Mây tầng (stratus) trải khắp bầu trời thành những lớp phẳng màu xám. Mây ti (cirrus) mỏng như sợi tơ, trôi rất cao, nơi đủ lạnh để chúng được tạo thành từ băng."
+          },
+          {
+            "heading": "Từ mây thành mưa",
+            "body": "Trong đám mây, các giọt nước va vào nhau và nhập lại. Khi chúng nặng đến mức không thể lơ lửng được nữa, chúng rơi xuống thành mưa, hoặc thành tuyết khi trời đủ lạnh."
+          }
+        ],
+        "keyFacts": [
+          {
+            "label": "Được tạo thành từ",
+            "value": "Giọt nước hoặc tinh thể băng"
+          },
+          {
+            "label": "Ba dạng chính",
+            "value": "Mây tích, mây tầng, mây ti"
+          }
+        ],
+        "glossary": [
+          {
+            "term": "hơi nước",
+            "definition": "Nước ở dạng khí, không nhìn thấy được."
+          }
+        ]
+      }
+    }
+  },
+  "rainbows": {
+    "title": "Rainbows",
+    "categoryId": "weather",
+    "status": "published",
+    "readingMinutes": 2,
+    "summary": "A rainbow appears when sunlight shines through raindrops and splits into a band of colours.",
+    "juniorSummary": "When sunshine and rain meet, the sky can paint a stripe of colours called a rainbow.",
+    "hero": {
+      "imageUrl": "https://example.com/rainbow.png",
+      "altText": "A rainbow arching over two white clouds with rain falling on the right",
+      "credit": "Illustration: Pocket Encyclopedia",
+      "labels": [
+        {
+          "text": "Outer band (red)",
+          "x": 0.5,
+          "y": 0.35,
+          "detail": "Red light bends the least, so it sits on the outside of the bow."
+        },
+        {
+          "text": "Inner band (violet)",
+          "x": 0.5,
+          "y": 0.6,
+          "detail": "Violet light bends the most, so it sits on the inside."
+        },
+        {
+          "text": "Rain",
+          "x": 0.86,
+          "y": 0.96,
+          "detail": "You need raindrops in the air in front of you to see a rainbow."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": "How a rainbow forms",
+        "body": "Sunlight looks white, but it is really a mix of colours. When light enters a raindrop it bends, bounces off the back of the drop and bends again on the way out. Each colour bends by a slightly different amount, so the colours spread apart.",
+        "juniorBody": "Sunlight is made of many colours mixed together. Each raindrop bends the light and spreads the colours out, like a fan."
+      },
+      {
+        "heading": "Where to look",
+        "body": "To see a rainbow, stand with the Sun behind you and rain in front of you. A rainbow is really a full circle, but the ground usually hides the bottom part. From an aeroplane you can sometimes see the whole ring."
+      },
+      {
+        "heading": "Double rainbows",
+        "body": "Sometimes a second, fainter rainbow appears outside the first. To make it, light bounces twice inside each raindrop, which flips the order of the colours."
+      }
+    ],
+    "keyFacts": [
+      {
+        "label": "Colours (traditional names)",
+        "value": "Red, orange, yellow, green, blue, indigo, violet"
+      },
+      {
+        "label": "Where the Sun must be",
+        "value": "Behind you"
+      },
+      {
+        "label": "Shape",
+        "value": "A full circle, usually seen as an arch"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "raindrop",
+        "definition": "A tiny drop of water falling from a cloud."
+      }
+    ],
+    "relatedIds": [
+      "clouds"
+    ],
+    "sources": [
+      {
+        "title": "Pocket Encyclopedia editorial team (original)"
+      }
+    ],
+    "searchTerms": [
+      "rainbow",
+      "cầu",
+      "vồng",
+      "light",
+      "rain",
+      "colour",
+      "color",
+      "weather",
+      "ánh",
+      "sáng",
+      "mưa",
+      "màu",
+      "sắc",
+      "thời",
+      "tiết"
+    ],
+    "creditLine": "Text and illustrations © 2026 Pocket Encyclopedia",
+    "packageId": "example-2026-12",
+    "sourceId": "pocket-original",
+    "i18n": {
+      "vi": {
+        "title": "Cầu vồng",
+        "summary": "Cầu vồng xuất hiện khi ánh nắng chiếu qua những giọt mưa và tách thành một dải nhiều màu sắc.",
+        "juniorSummary": "Khi nắng và mưa gặp nhau, bầu trời có thể vẽ nên một dải màu gọi là cầu vồng.",
+        "creditLine": "Nội dung và hình minh họa © 2026 Bách khoa bỏ túi",
+        "hero": {
+          "altText": "Cầu vồng uốn cong phía trên hai đám mây trắng, bên phải có mưa rơi",
+          "credit": "Minh họa: Bách khoa bỏ túi",
+          "labels": [
+            {
+              "text": "Dải ngoài cùng (đỏ)",
+              "detail": "Ánh sáng đỏ bị bẻ cong ít nhất nên nằm ở phía ngoài cùng."
+            },
+            {
+              "text": "Dải trong cùng (tím)",
+              "detail": "Ánh sáng tím bị bẻ cong nhiều nhất nên nằm ở phía trong cùng."
+            },
+            {
+              "text": "Mưa",
+              "detail": "Phải có giọt mưa trong không khí phía trước mặt thì bạn mới thấy được cầu vồng."
+            }
+          ]
+        },
+        "sections": [
+          {
+            "heading": "Cầu vồng hình thành như thế nào",
+            "body": "Ánh nắng trông có màu trắng nhưng thật ra là hỗn hợp của nhiều màu. Khi đi vào một giọt mưa, ánh sáng bị bẻ cong, phản xạ ở mặt sau giọt nước rồi lại bị bẻ cong khi đi ra. Mỗi màu bị bẻ cong một chút khác nhau, nên các màu tách xa nhau.",
+            "juniorBody": "Ánh nắng được tạo từ nhiều màu trộn lẫn. Mỗi giọt mưa bẻ cong ánh sáng và xòe các màu ra như một chiếc quạt."
+          },
+          {
+            "heading": "Nhìn về đâu",
+            "body": "Muốn thấy cầu vồng, hãy đứng quay lưng về phía Mặt Trời và nhìn về phía có mưa. Cầu vồng thật ra là một vòng tròn trọn vẹn, nhưng mặt đất thường che mất phần dưới. Từ trên máy bay, đôi khi ta có thể thấy cả vòng tròn."
+          },
+          {
+            "heading": "Cầu vồng đôi",
+            "body": "Đôi khi một cầu vồng thứ hai, mờ hơn, xuất hiện phía ngoài cầu vồng thứ nhất. Để tạo ra nó, ánh sáng phản xạ hai lần bên trong mỗi giọt mưa, nên thứ tự các màu bị đảo ngược."
+          }
+        ],
+        "keyFacts": [
+          {
+            "label": "Các màu (theo cách gọi truyền thống)",
+            "value": "Đỏ, cam, vàng, lục, lam, chàm, tím"
+          },
+          {
+            "label": "Vị trí Mặt Trời",
+            "value": "Sau lưng bạn"
+          },
+          {
+            "label": "Hình dạng",
+            "value": "Một vòng tròn, thường chỉ thấy hình vòm"
+          }
+        ],
+        "glossary": [
+          {
+            "term": "giọt mưa",
+            "definition": "Một giọt nước nhỏ rơi từ đám mây xuống."
+          }
+        ]
+      }
+    }
+  }
+}

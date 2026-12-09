@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_encyclopedia/core/error/failure.dart';
+import 'package:pocket_encyclopedia/core/locale/content_language.dart';
 import 'package:pocket_encyclopedia/core/speech/speech_service.dart';
 import 'package:pocket_encyclopedia/core/storage/prefs_service.dart';
+import 'package:pocket_encyclopedia/core/widgets/skeleton.dart';
 import 'package:pocket_encyclopedia/core/typedefs/typedefs.dart';
 import 'package:pocket_encyclopedia/features/auth/presentation/providers/auth_providers.dart';
 import 'package:pocket_encyclopedia/features/encyclopedia/domain/entities/article.dart';
@@ -12,9 +17,40 @@ import 'package:pocket_encyclopedia/features/encyclopedia/domain/entities/catego
 import 'package:pocket_encyclopedia/features/encyclopedia/domain/repositories/encyclopedia_repository.dart';
 import 'package:pocket_encyclopedia/features/encyclopedia/presentation/pages/article_page.dart';
 import 'package:pocket_encyclopedia/features/encyclopedia/presentation/providers/encyclopedia_providers.dart';
+import 'package:pocket_encyclopedia/features/progress/presentation/providers/activity_providers.dart';
 import 'package:pocket_encyclopedia/shared/providers/firebase_providers.dart';
 
 import '../../helpers/fixtures.dart';
+
+/// Pretends the device is set to [lang].
+class _FixedLanguage extends ContentLanguageNotifier {
+  _FixedLanguage(this.lang);
+  final String lang;
+  @override
+  String build() => lang;
+}
+
+/// Never finishes loading, to show the skeleton.
+class _SlowRepo extends _FakeRepo {
+  final pending = Completer<Never>();
+  @override
+  ResultFuture<Article> getArticle(String id) => pending.future;
+}
+
+/// Pieces of [finder]'s rich text that have a highlight background.
+List<String> highlighted(WidgetTester tester) {
+  final out = <String>[];
+  for (final rt in tester.widgetList<RichText>(find.byType(RichText))) {
+    rt.text.visitChildren((span) {
+      if (span is TextSpan && span.style?.backgroundColor != null && span.text != null) {
+        out.add(span.text!);
+      }
+      return true;
+    });
+  }
+  return out;
+}
+
 
 class _FakeRepo implements EncyclopediaRepository {
   static const volcano = Article(
@@ -42,6 +78,8 @@ class _FakeRepo implements EncyclopediaRepository {
     relatedIds: ['plate'],
     sources: [Source(title: 'USGS', url: 'https://www.usgs.gov/')],
     glossary: [GlossaryTerm(term: 'magma', definition: 'Melted rock underground.')],
+    creditLine: 'Text © 2026 Example Press',
+    sourceId: 'example-press',
   );
 
   @override
@@ -73,6 +111,9 @@ class _FakeRepo implements EncyclopediaRepository {
   @override
   ResultFuture<List<Article>> getArticlesByCategory(String categoryId) async =>
       const Right([]);
+
+  @override
+  ResultFuture<List<Article>> getPublishedArticles({int limit = 200}) async => const Right([volcano]);
 }
 
 void main() {
@@ -84,16 +125,17 @@ void main() {
     speech = FakeSpeechService();
   });
 
-  List overrides() => [
-        encyclopediaRepositoryProvider.overrideWithValue(_FakeRepo()),
+  List overrides({String lang = 'en', EncyclopediaRepository? repo}) => [
+        encyclopediaRepositoryProvider.overrideWithValue(repo ?? _FakeRepo()),
+        contentLanguageProvider.overrideWith(() => _FixedLanguage(lang)),
         currentUserProvider.overrideWithValue(null),
         firestoreProvider.overrideWithValue(FakeFirebaseFirestore()),
         prefsProvider.overrideWithValue(prefs),
         speechServiceProvider.overrideWithValue(speech),
       ];
 
-  Future<void> pumpArticle(WidgetTester tester, [String id = 'volcano']) async {
-    await tester.pumpWidget(testApp(ArticlePage(articleId: id), overrides: overrides()));
+  Future<void> pumpArticle(WidgetTester tester, [String id = 'volcano', String lang = 'en']) async {
+    await tester.pumpWidget(testApp(ArticlePage(articleId: id), overrides: overrides(lang: lang)));
     await tester.pumpAndSettle();
   }
 
@@ -109,6 +151,11 @@ void main() {
         scrollable: find.byType(Scrollable).first);
     expect(find.text('About 1,350'), findsOneWidget);
     expect(find.text('Keep exploring'), findsOneWidget);
+ 
+    await tester.scrollUntilVisible(find.text('Text © 2026 Example Press'), 200,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.bySemanticsLabel('Credit: Text © 2026 Example Press. Opens About.'),
+        findsOneWidget);
   });
 
   testWidgets('tapping an image label opens its detail', (tester) async {
@@ -189,6 +236,24 @@ void main() {
     expect(prefs.lastRead['id'], 'volcano');
   });
 
+  testWidgets('v1.4 reading to the end counts as finished for the reader', (tester) async {
+    await pumpArticle(tester);
+    final c = ProviderScope.containerOf(tester.element(find.byType(ArticlePage)));
+    expect(c.read(readerActivityProvider).finished, isNot(contains('volcano')));
+    await tester.fling(find.byType(Scrollable).first, const Offset(0, -6000), 3000);
+    await tester.pumpAndSettle();
+    expect(c.read(readerActivityProvider).finished, contains('volcano'));
+    expect(c.read(streakProvider).days, 1);
+  });
+
+  testWidgets('v1.4 key facts open the share cards', (tester) async {
+    await pumpArticle(tester);
+    await tester.ensureVisible(find.byTooltip('Share a fact'));
+    await tester.tap(find.byTooltip('Share a fact'));
+    await tester.pumpAndSettle();
+    expect(find.text('Did you know?'), findsWidgets);
+  });
+
   testWidgets('guests tapping bookmark are asked to sign in', (tester) async {
     await pumpArticle(tester);
     await tester.tap(find.byTooltip('Save topic'));
@@ -201,5 +266,93 @@ void main() {
     await pumpArticle(tester, 'nope');
     expect(find.text("We couldn't find that topic."), findsOneWidget);
     expect(find.byType(FilledButton), findsOneWidget); // retry
+  });
+
+  group('v1.2', () {
+    testWidgets('read-along highlights the word being spoken, then clears', (tester) async {
+      speech
+        ..script = [(partId: 's0.body', start: 0, end: 8)]
+        ..hold = Completer<void>();
+      await pumpArticle(tester);
+      await tester.tap(find.byTooltip('Read aloud'));
+      await tester.pump();
+      expect(highlighted(tester), ['Pressure']);
+
+      speech.hold!.complete();
+      await tester.pumpAndSettle();
+      expect(highlighted(tester), isEmpty);
+    });
+
+    testWidgets('a highlighted glossary word stays tappable', (tester) async {
+      // "magma" in "Pressure from magma builds." is 14..19.
+      speech
+        ..script = [(partId: 's0.body', start: 14, end: 19)]
+        ..hold = Completer<void>();
+      await pumpArticle(tester);
+      await tester.tap(find.byTooltip('Read aloud'));
+      await tester.pumpAndSettle(); // auto-scroll brings the passage into view
+      expect(highlighted(tester), ['magma']);
+      expect(tester.getRect(find.textContaining('Pressure from')).top, inInclusiveRange(0, 600));
+      await tester.tapOnText(find.textRange.ofSubstring('magma').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Melted rock underground.'), findsOneWidget);
+      speech.hold!.complete();
+    });
+
+    testWidgets('Listen from here starts at that section', (tester) async {
+      await pumpArticle(tester);
+      await tester.ensureVisible(find.byTooltip('Listen from here').at(1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Listen from here').at(1));
+      await tester.pumpAndSettle();
+      expect(speech.spokenIds.single.first, 's1.heading');
+      expect(speech.spoken.single.first, 'Where they form');
+      expect(speech.spoken.single, isNot(contains('How eruptions start')));
+    });
+
+    testWidgets('read-aloud speaks in the content language', (tester) async {
+      await pumpArticle(tester, 'volcano', 'vi');
+      await tester.tap(find.byTooltip('Read aloud'));
+      await tester.pumpAndSettle();
+      expect(speech.languages.single, 'vi');
+    });
+
+    testWidgets('text size applies to the article and is remembered', (tester) async {
+      await pumpArticle(tester);
+      await tester.tap(find.byTooltip('Reading appearance'));
+      await tester.pumpAndSettle();
+      expect(find.text('Text size'), findsOneWidget);
+      tester.widget<Slider>(find.byType(Slider)).onChanged!(4);
+      await tester.pumpAndSettle();
+      expect(find.text('Largest'), findsWidgets);
+      await tester.tap(find.text('Sepia'));
+      await tester.pumpAndSettle();
+      expect(prefs.textSize, 4);
+      expect(prefs.theme, 'sepia');
+
+      Navigator.of(tester.element(find.text('Text size'))).pop();
+      await tester.pumpAndSettle();
+      final scaler = MediaQuery.textScalerOf(tester.element(find.text('Where they form')));
+      expect(scaler.scale(10), closeTo(15, 0.001));
+    });
+
+    testWidgets('shows a skeleton of the page while loading', (tester) async {
+      await tester.pumpWidget(testApp(
+        const ArticlePage(articleId: 'volcano'),
+        overrides: overrides(repo: _SlowRepo()),
+      ));
+      await tester.pump();
+      expect(find.byType(ArticleSkeleton), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('shows a Surprise me button and a reading progress bar', (tester) async {
+      await pumpArticle(tester);
+      expect(find.text('Surprise me'), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).value, 1.0);
+    });
   });
 }

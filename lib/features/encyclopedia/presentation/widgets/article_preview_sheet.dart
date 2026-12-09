@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +31,12 @@ class _ArticlePreview extends ConsumerWidget {
     final category = ref.watch(categoryProvider(article.categoryId));
     final visual = CategoryVisual.of(category, theme.colorScheme);
     final level = ref.watch(readingLevelProvider);
+    // Start loading the full article and its picture now, so "Read" opens
+    // instantly (the article then stays cached for a few minutes).
+    ref.watch(articleProvider(article.id));
+    if (article.hero?.imageUrl case final url? when url.isNotEmpty) {
+      precacheImage(CachedNetworkImageProvider(url), context, onError: (_, _) {});
+    }
 
     return SafeArea(
       child: Padding(

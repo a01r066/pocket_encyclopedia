@@ -39,7 +39,32 @@ List<GlossarySegment> splitByGlossary(String text, List<GlossaryTerm> glossary) 
   return out;
 }
 
-/// Body text with tappable glossary words.
+/// Splits [segments] (which together spell the text) so [highlight] falls
+/// on its own pieces, keeping each piece's glossary term. Pure; unit-tested.
+List<({String text, GlossaryTerm? term, bool highlighted})> applyHighlight(
+  List<GlossarySegment> segments,
+  TextRange? highlight,
+) {
+  final out = <({String text, GlossaryTerm? term, bool highlighted})>[];
+  var offset = 0;
+  for (final s in segments) {
+    final start = offset, end = offset + s.text.length;
+    offset = end;
+    if (highlight == null || highlight.end <= start || highlight.start >= end) {
+      out.add((text: s.text, term: s.term, highlighted: false));
+      continue;
+    }
+    final a = (highlight.start - start).clamp(0, s.text.length);
+    final b = (highlight.end - start).clamp(0, s.text.length);
+    if (a > 0) out.add((text: s.text.substring(0, a), term: s.term, highlighted: false));
+    out.add((text: s.text.substring(a, b), term: s.term, highlighted: true));
+    if (b < s.text.length) out.add((text: s.text.substring(b), term: s.term, highlighted: false));
+  }
+  return out;
+}
+
+/// Body text with tappable glossary words, and the word being read aloud
+/// highlighted (read-along).
 class GlossaryText extends StatefulWidget {
   const GlossaryText({
     super.key,
@@ -47,12 +72,16 @@ class GlossaryText extends StatefulWidget {
     required this.glossary,
     required this.onTermTap,
     this.style,
+    this.highlight,
   });
 
   final String text;
   final List<GlossaryTerm> glossary;
   final ValueChanged<GlossaryTerm> onTermTap;
   final TextStyle? style;
+
+  /// The range being spoken, drawn with a marker colour.
+  final TextRange? highlight;
 
   @override
   State<GlossaryText> createState() => _GlossaryTextState();
@@ -85,17 +114,27 @@ class _GlossaryTextState extends State<GlossaryText> {
       decorationStyle: TextDecorationStyle.dotted,
       decorationColor: scheme.primary,
     );
+    final marker = TextStyle(
+      backgroundColor: scheme.tertiaryContainer,
+      color: scheme.onTertiaryContainer,
+    );
     final spans = <InlineSpan>[];
-    for (final s in splitByGlossary(widget.text, widget.glossary)) {
+    final pieces = applyHighlight(splitByGlossary(widget.text, widget.glossary), widget.highlight);
+    for (final s in pieces) {
       final term = s.term;
+      final base = s.highlighted ? marker : null;
       if (term == null) {
-        spans.add(TextSpan(text: s.text));
+        spans.add(TextSpan(text: s.text, style: base));
         continue;
       }
       final recognizer = TapGestureRecognizer()
         ..onTap = () => widget.onTermTap(term);
       _recognizers.add(recognizer);
-      spans.add(TextSpan(text: s.text, style: linkStyle, recognizer: recognizer));
+      spans.add(TextSpan(
+        text: s.text,
+        style: base == null ? linkStyle : linkStyle.merge(base),
+        recognizer: recognizer,
+      ));
     }
     return Text.rich(TextSpan(style: widget.style, children: spans));
   }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/route_names.dart';
 import '../../../../core/widgets/async_value_view.dart';
+import '../../../../core/widgets/skeleton.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/encyclopedia_providers.dart';
 import '../widgets/article_tile.dart';
@@ -22,6 +23,7 @@ class CategoryPage extends ConsumerWidget {
       body: AsyncValueView(
         value: articles,
         onRetry: () => ref.invalidate(articlesInCategoryProvider(categoryId)),
+        loading: () => const ListSkeleton(),
         data: (list) => list.isEmpty
             ? MessageView(
                 icon: Icons.menu_book_outlined,

@@ -1,0 +1,13 @@
+{
+  "name": "pocket-encyclopedia-content-package",
+  "private": true,
+  "type": "module",
+  "description": "Validate and import content packages (docs/content-package.md).",
+  "scripts": {
+    "validate:example": "node validate.mjs ./example",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  }
+}

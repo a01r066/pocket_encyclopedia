@@ -10,4 +10,7 @@ abstract interface class EncyclopediaRepository {
   ResultFuture<Article> getArticle(String id);
 
   ResultFuture<List<Article>> getArticlesByIds(List<String> ids);
+
+  /// Published articles by title, at most [limit] (Surprise me).
+  ResultFuture<List<Article>> getPublishedArticles({int limit = 200});
 }

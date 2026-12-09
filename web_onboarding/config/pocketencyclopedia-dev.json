@@ -1,0 +1,29 @@
+{
+  "_note": "Public values only (they ship to every browser). Secrets live in Secret Manager. See docs/web-onboarding.md.",
+  "environment": "dev",
+  "firebase": {
+    "apiKey": "AIzaSyAAoWz803J3sWs_Wy-jOsnpw_kTYyAD4Yg",
+    "appId": "1:754999400034:web:6e588d23cc195f92ad233b",
+    "messagingSenderId": "754999400034",
+    "projectId": "pocketencyclopedia-dev",
+    "authDomain": "pocketencyclopedia-dev.firebaseapp.com",
+    "storageBucket": "pocketencyclopedia-dev.firebasestorage.app"
+  },
+  "paypal": {
+    "clientId": "REPLACE_ME_SANDBOX_CLIENT_ID",
+    "planAnnual": "REPLACE_ME",
+    "planMonthly": "REPLACE_ME"
+  },
+  "prices": {
+    "currency": "USD",
+    "annual": 29.99,
+    "monthly": 3.99,
+    "trialDays": 7
+  },
+  "links": {
+    "appStore": "",
+    "googlePlay": "",
+    "privacy": "",
+    "terms": ""
+  }
+}

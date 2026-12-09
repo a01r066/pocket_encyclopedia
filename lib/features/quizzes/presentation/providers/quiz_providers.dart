@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
+import '../../../../core/locale/content_language.dart';
 import '../../../../core/typedefs/typedefs.dart';
 import '../../../../shared/providers/firebase_providers.dart';
 import '../../data/datasources/quiz_remote_datasource.dart';
@@ -11,7 +12,10 @@ import 'quiz_session_notifier.dart';
 import 'quiz_session_state.dart';
 
 final quizDataSourceProvider =
-    Provider((ref) => QuizRemoteDataSource(ref.watch(firestoreProvider)));
+    Provider((ref) => QuizRemoteDataSource(
+          ref.watch(firestoreProvider),
+          language: ref.watch(contentLanguageProvider),
+        ));
 
 final quizRepositoryProvider = Provider<QuizRepository>(
   (ref) => QuizRepositoryImpl(ref.watch(quizDataSourceProvider)),

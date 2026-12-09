@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Content pictures are public to read. The content-package importer writes
+// `content/<packageId>/...` with the Admin SDK (bypassing these rules); staff
+// upload pictures from the admin portal to `content/uploads/<docId>/...`.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function role() {
+      return request.auth != null ? request.auth.token.get('role', '') : '';
+    }
+
+    match /content/{allPaths=**} {
+      allow read: if true;
+    }
+
+    match /content/uploads/{docId}/{fileName} {
+      allow create, update: if role() in ['editor', 'admin']
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|webp)');
+      allow delete: if role() == 'admin';
+    }
+  }
+}

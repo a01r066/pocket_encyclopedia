@@ -1,4 +1,5 @@
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -13,6 +14,7 @@ import 'core/error/failure_mapper.dart';
 import 'core/storage/prefs_service.dart';
 import 'firebase_options_dev.dart' as dev;
 import 'firebase_options_prod.dart' as prod;
+import 'features/premium/presentation/providers/premium_providers.dart';
 import 'flavors.dart';
 import 'shared/providers/firebase_providers.dart';
 
@@ -48,6 +50,13 @@ Future<void> bootstrap() async {
         : const AppleAppAttestWithDeviceCheckFallbackProvider(),
   );
 
+  // On-device cache, so articles opened before stay readable offline and
+  // reopen fast. Must be set before the first Firestore read.
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: 100 * 1024 * 1024,
+  );
+
   final prefs = await PrefsService.create();
 
   final container = ProviderContainer(
@@ -67,6 +76,8 @@ Future<void> bootstrap() async {
 
   // Eager providers: listeners that must exist before any UI.
   container.read(sessionCleanupProvider);
+  // Handles purchases the store re-delivers at launch.
+  container.read(premiumProvider);
 
   runApp(UncontrolledProviderScope(container: container, child: const App()));
 }

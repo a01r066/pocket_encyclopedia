@@ -1,0 +1,21 @@
+{
+  "packageId": "example-2026-12",
+  "version": "1.0.0",
+  "languages": [
+    "en",
+    "vi"
+  ],
+  "source": {
+    "id": "pocket-original",
+    "name": {
+      "en": "Pocket Encyclopedia editorial team",
+      "vi": "Nhóm biên tập Bách khoa bỏ túi"
+    },
+    "creditLine": {
+      "en": "Text and illustrations © 2026 Pocket Encyclopedia",
+      "vi": "Nội dung và hình minh họa © 2026 Bách khoa bỏ túi"
+    },
+    "url": "https://example.com/",
+    "licenceRef": "Original content, no external licence"
+  }
+}

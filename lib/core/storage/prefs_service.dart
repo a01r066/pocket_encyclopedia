@@ -14,6 +14,16 @@ class PrefsService {
   static const _todayHiddenKey = 'today_hidden';
   static const _todayDisabledKey = 'today_disabled';
   static const _lastReadKey = 'last_read';
+  static const _themeKey = 'appearance_theme';
+  static const _textSizeKey = 'appearance_text_size';
+  static const _dimImagesKey = 'appearance_dim_images';
+  static const _profilesKey = 'profiles';
+  static const _activeProfileKey = 'active_profile';
+  static const _entitlementKey = 'premium_entitlement';
+  static const _receiptKey = 'premium_receipt';
+  static const _activityKey = 'reader_activity';
+  static const _reminderKey = 'reminder_minutes';
+  static const _bilingualKey = 'bilingual_reading';
   static const _maxRecentSearches = 8;
 
   static const allKeys = {
@@ -22,10 +32,22 @@ class PrefsService {
     _todayHiddenKey,
     _todayDisabledKey,
     _lastReadKey,
+    _themeKey,
+    _textSizeKey,
+    _dimImagesKey,
+    _profilesKey,
+    _activeProfileKey,
+    _entitlementKey,
+    _receiptKey,
+    _activityKey,
+    _reminderKey,
+    _bilingualKey,
   };
 
   /// Keys tied to the signed-in user, wiped by session cleanup on sign-out.
-  /// Reading level, Today layout and last-read are device settings and stay.
+  /// Reading level, Today layout, last-read, appearance, reader profiles,
+  /// reading activity and the reminder are device settings and stay. So does a store purchase: it belongs to the
+  /// device's App Store / Google Play account, not to the signed-in user.
   static const perUserKeys = {_recentSearchesKey};
 
   static Future<PrefsService> create() async => PrefsService(
@@ -81,6 +103,72 @@ class PrefsService {
 
   Future<void> setLastRead(Map<String, String> value) =>
       _prefs.setString(_lastReadKey, jsonEncode(value));
+
+  // Appearance ---------------------------------------------------------------
+
+  /// `system` | `light` | `sepia` | `dark`.
+  String? get theme => _prefs.getString(_themeKey);
+
+  Future<void> setTheme(String wire) => _prefs.setString(_themeKey, wire);
+
+  /// Article text size step, 0 (smallest) … 4 (largest).
+  int? get textSize => _prefs.getInt(_textSizeKey);
+
+  Future<void> setTextSize(int step) => _prefs.setInt(_textSizeKey, step);
+
+  bool? get dimImages => _prefs.getBool(_dimImagesKey);
+
+  Future<void> setDimImages(bool value) => _prefs.setBool(_dimImagesKey, value);
+
+  // Reader profiles ----------------------------------------------------------
+
+  /// JSON list of reader profiles on this device (see ProfilesStore).
+  String? get profilesJson => _prefs.getString(_profilesKey);
+
+  Future<void> setProfilesJson(String value) =>
+      _prefs.setString(_profilesKey, value);
+
+  String? get activeProfileId => _prefs.getString(_activeProfileKey);
+
+  Future<void> setActiveProfileId(String id) =>
+      _prefs.setString(_activeProfileKey, id);
+
+  // Premium ------------------------------------------------------------------
+
+  /// Last verified store entitlement on this device, as JSON.
+  String? get entitlementJson => _prefs.getString(_entitlementKey);
+
+  Future<void> setEntitlementJson(String? value) => value == null
+      ? _prefs.remove(_entitlementKey)
+      : _prefs.setString(_entitlementKey, value);
+
+  /// The store receipt it was verified from, as JSON, so it can be
+  /// re-checked when the period ends.
+  String? get receiptJson => _prefs.getString(_receiptKey);
+
+  Future<void> setReceiptJson(String? value) => value == null
+      ? _prefs.remove(_receiptKey)
+      : _prefs.setString(_receiptKey, value);
+
+  // Reading activity ---------------------------------------------------------
+
+  /// JSON: reader id → `{finished: [articleId], days: [yyyy-MM-dd]}`.
+  String? get activityJson => _prefs.getString(_activityKey);
+
+  Future<void> setActivityJson(String value) => _prefs.setString(_activityKey, value);
+
+  /// Daily reminder time as minutes after midnight; null when off.
+  int? get reminderMinutes => _prefs.getInt(_reminderKey);
+
+  Future<void> setReminderMinutes(int? value) =>
+      value == null ? _prefs.remove(_reminderKey) : _prefs.setInt(_reminderKey, value);
+
+  // Bilingual reading --------------------------------------------------------
+
+  /// Show the other content language under each paragraph.
+  bool get bilingual => _prefs.getBool(_bilingualKey) ?? false;
+
+  Future<void> setBilingual(bool value) => _prefs.setBool(_bilingualKey, value);
 
   // Session ------------------------------------------------------------------
 

@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../../core/firestore/converters.dart';
+import '../../../../core/firestore/localized_json.dart';
 import '../../../encyclopedia/data/datasources/encyclopedia_remote_datasource.dart';
 import '../../../encyclopedia/data/models/article_model.dart';
 
@@ -10,9 +11,13 @@ import '../../../encyclopedia/data/models/article_model.dart';
 /// or the need for typo tolerance grows, swap this datasource for the
 /// Algolia/Typesense Firebase extension — the repository interface stays.
 class SearchRemoteDataSource {
-  SearchRemoteDataSource(this._db);
+  SearchRemoteDataSource(this._db, {this.language = 'en'});
 
   final FirebaseFirestore _db;
+
+  /// Content language: `i18n.<language>` is laid over the English fields
+  /// (see [localizedJson]).
+  final String language;
 
   static const resultLimit = 40;
 
@@ -24,6 +29,6 @@ class SearchRemoteDataSource {
         .where('searchTerms', arrayContainsAny: terms)
         .limit(resultLimit)
         .get();
-    return [for (final d in snap.docs) ArticleModel.fromJson(withId(d))];
+    return [for (final d in snap.docs) ArticleModel.fromJson(localizedJson(withId(d), language))];
   }
 }

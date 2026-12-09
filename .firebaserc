@@ -3,5 +3,27 @@
     "default": "pocketencyclopedia-dev",
     "dev": "pocketencyclopedia-dev",
     "prod": "pocketencyclopedia-b7757"
+  },
+  "targets": {
+    "pocketencyclopedia-dev": {
+      "hosting": {
+        "admin": [
+          "pocketencyclopedia-dev-admin"
+        ],
+        "web": [
+          "pocketencyclopedia-dev"
+        ]
+      }
+    },
+    "pocketencyclopedia-b7757": {
+      "hosting": {
+        "admin": [
+          "pocketencyclopedia-b7757-admin"
+        ],
+        "web": [
+          "pocketencyclopedia-b7757"
+        ]
+      }
+    }
   }
 }

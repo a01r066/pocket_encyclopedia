@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../../core/clock/clock.dart';
+import '../../../../core/locale/content_language.dart';
 import '../../../../core/typedefs/typedefs.dart';
 import '../../../../shared/providers/firebase_providers.dart';
 import '../../../encyclopedia/presentation/providers/encyclopedia_providers.dart';
@@ -14,7 +15,10 @@ import 'today_layout_notifier.dart';
 import 'today_layout_state.dart';
 
 final todayDataSourceProvider =
-    Provider((ref) => TodayRemoteDataSource(ref.watch(firestoreProvider)));
+    Provider((ref) => TodayRemoteDataSource(
+          ref.watch(firestoreProvider),
+          language: ref.watch(contentLanguageProvider),
+        ));
 
 final todayRepositoryProvider = Provider<TodayRepository>(
   (ref) => TodayRepositoryImpl(

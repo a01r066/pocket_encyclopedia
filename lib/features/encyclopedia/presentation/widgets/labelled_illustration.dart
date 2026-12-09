@@ -1,30 +1,44 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/appearance.dart';
+
 import '../../../../l10n/l10n.dart';
+import '../../../field_guides/data/guide_images.dart';
+import '../../../field_guides/presentation/providers/field_guides_providers.dart';
 import '../../domain/entities/article.dart';
 import 'category_visuals.dart';
+import 'picture_viewer.dart';
 
 /// The article's main picture with tappable label hotspots
 /// ("explore by image"). Without an image URL it draws a placeholder in the
 /// category colour, so labels and layout can be reviewed before art exists.
-class LabelledIllustration extends StatelessWidget {
+class LabelledIllustration extends ConsumerWidget {
   const LabelledIllustration({
     super.key,
     required this.illustration,
     required this.visual,
+    this.heroTag,
   });
 
   final Illustration illustration;
   final CategoryVisual visual;
 
+  /// Shared with the full-screen viewer for a smooth zoom between them.
+  final Object? heroTag;
+
   static const _aspectRatio = 4 / 3;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final savedUrls = ref.watch(savedImageUrlsProvider);
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final labels = illustration.labels;
+    final hasImage = illustration.imageUrl?.isNotEmpty ?? false;
+    final dim = ref.watch(appearanceProvider.select((a) => a.dimImages)) &&
+        theme.brightness == Brightness.dark;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,16 +55,48 @@ class LabelledIllustration extends StatelessWidget {
                     container: true,
                     image: true,
                     label: illustration.altText,
-                    child: _image(context),
+                    child: GestureDetector(
+                      onTap: hasImage
+                          ? () => showPictureViewer(context,
+                              illustration: illustration,
+                              visual: visual,
+                              heroTag: heroTag,
+                              saved: savedUrls.contains(illustration.imageUrl))
+                          : null,
+                      child: _maybeHero(
+                        dimmed(
+                          dim,
+                          _image(
+                            context,
+                            (box.maxWidth * MediaQuery.devicePixelRatioOf(context)).round(),
+                            saved: savedUrls.contains(illustration.imageUrl),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                   for (final label in labels)
                     Positioned(
-                      left: label.x * box.maxWidth - _Hotspot.size / 2,
-                      top: label.y * box.maxHeight - _Hotspot.size / 2,
-                      child: _Hotspot(
+                      left: label.x * box.maxWidth - LabelHotspot.size / 2,
+                      top: label.y * box.maxHeight - LabelHotspot.size / 2,
+                      child: LabelHotspot(
                         label: label,
                         color: visual.color,
-                        onTap: () => _showLabel(context, label),
+                        onTap: () => showLabelSheet(context, label),
+                      ),
+                    ),
+                  if (hasImage)
+                    Positioned(
+                      right: 8,
+                      bottom: 8,
+                      child: IconButton.filledTonal(
+                        tooltip: l10n.pictureViewerOpen,
+                        icon: const Icon(Icons.open_in_full, size: 20),
+                        onPressed: () => showPictureViewer(context,
+                            illustration: illustration,
+                            visual: visual,
+                            heroTag: heroTag,
+                            saved: savedUrls.contains(illustration.imageUrl)),
                       ),
                     ),
                 ],
@@ -75,18 +121,38 @@ class LabelledIllustration extends StatelessWidget {
     );
   }
 
-  Widget _image(BuildContext context) {
+  Widget _maybeHero(Widget child) =>
+      heroTag == null ? child : Hero(tag: heroTag!, child: child);
+
+  /// Decoded at [cacheWidth] pixels (the size it's shown at), not the full
+  /// file: less memory and smoother scrolling. The disk cache keeps it for
+  /// offline reading.
+  Widget _image(BuildContext context, int cacheWidth, {bool saved = false}) {
     final url = illustration.imageUrl;
     if (url == null || url.isEmpty) return _Placeholder(visual: visual);
     return CachedNetworkImage(
       imageUrl: url,
+      // Pictures of downloaded field guides live in their own cache.
+      cacheManager: saved ? fieldGuideImageCache : null,
       fit: BoxFit.cover,
+      memCacheWidth: cacheWidth > 0 ? cacheWidth : null,
+      fadeInDuration: const Duration(milliseconds: 150),
       placeholder: (_, _) => _Placeholder(visual: visual, showCaption: false),
       errorWidget: (_, _, _) => _Placeholder(visual: visual),
     );
   }
+}
 
-  void _showLabel(BuildContext context, ImageLabel label) {
+/// Darkens a picture slightly in the dark theme so it doesn't glare.
+Widget dimmed(bool dim, Widget child) => dim
+    ? ColorFiltered(
+        colorFilter: ColorFilter.mode(Colors.black.withValues(alpha: 0.22), BlendMode.darken),
+        child: child,
+      )
+    : child;
+
+/// The detail sheet for a picture label.
+void showLabelSheet(BuildContext context, ImageLabel label) {
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -110,11 +176,11 @@ class LabelledIllustration extends StatelessWidget {
         );
       },
     );
-  }
 }
 
-class _Hotspot extends StatelessWidget {
-  const _Hotspot({required this.label, required this.color, required this.onTap});
+/// A tappable dot on a picture label.
+class LabelHotspot extends StatelessWidget {
+  const LabelHotspot({super.key, required this.label, required this.color, required this.onTap});
 
   /// 44pt touch target around a 24pt visible dot.
   static const size = 44.0;

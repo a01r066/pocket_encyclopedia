@@ -7,6 +7,7 @@ import {
   assertSucceeds,
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
+import { ref, uploadBytes, getBytes, deleteObject } from 'firebase/storage';
 import {
   collection,
   deleteDoc,
@@ -26,6 +27,7 @@ before(async () => {
   env = await initializeTestEnvironment({
     projectId: 'demo-encyclopedia',
     firestore: { rules: readFileSync('../firestore.rules', 'utf8') },
+    storage: { rules: readFileSync('../storage.rules', 'utf8') },
   });
 });
 
@@ -33,6 +35,7 @@ after(() => env.cleanup());
 
 beforeEach(async () => {
   await env.clearFirestore();
+  await env.clearStorage();
   await env.withSecurityRulesDisabled(async (ctx) => {
     const db = ctx.firestore();
     await setDoc(doc(db, 'categories/earth'), { title: 'Earth', order: 1 });
@@ -40,13 +43,27 @@ beforeEach(async () => {
     await setDoc(doc(db, 'articles/draft'), { title: 'Draft', status: 'draft', categoryId: 'earth' });
     await setDoc(doc(db, 'quizzes/q1'), { title: 'Q', status: 'published', order: 1 });
     await setDoc(doc(db, 'daily/2026-12-03'), { articleId: 'live' });
+    await setDoc(doc(db, 'contentSources/pocket-original'), { name: 'Pocket', creditLine: '©' });
     await setDoc(doc(db, 'users/alice/bookmarks/live'), { articleId: 'live', title: 'Live', categoryId: 'earth' });
+    await setDoc(doc(db, 'fieldGuides/planet'), { title: 'Planet', status: 'published', order: 1, articleIds: ['live'] });
+    await setDoc(doc(db, 'fieldGuides/secret'), { title: 'Secret', status: 'draft', order: 2, articleIds: [] });
+    await setDoc(doc(db, 'answers/live'), { question: 'Why?', status: 'published', searchTerms: ['why'] });
+    await setDoc(doc(db, 'answers/draft'), { question: 'Draft?', status: 'draft', searchTerms: ['x'] });
+    await setDoc(doc(db, 'paths/live'), { title: 'Path', status: 'published', order: 1 });
+    await setDoc(doc(db, 'paths/draft'), { title: 'Draft path', status: 'draft', order: 2 });
+    await setDoc(doc(db, 'entitlements/alice'), { active: true, productId: 'premium_annual' });
+    await setDoc(doc(db, 'purchaseLinks/app_store:1'), { uid: 'alice' });
   });
 });
 
 const guest = () => env.unauthenticatedContext().firestore();
 const alice = () => env.authenticatedContext('alice').firestore();
 const bob = () => env.authenticatedContext('bob').firestore();
+const editorCtx = () => env.authenticatedContext('ed', { role: 'editor' });
+const adminCtx = () => env.authenticatedContext('ada', { role: 'admin' });
+const editor = () => editorCtx().firestore();
+const admin = () => adminCtx().firestore();
+const by = (uid) => ({ updatedBy: uid, updatedAt: serverTimestamp() });
 
 describe('editorial content', () => {
   test('guests read categories and published articles', async () => {
@@ -62,17 +79,102 @@ describe('editorial content', () => {
     await assertFails(getDocs(collection(guest(), 'articles')));
   });
 
-  test('anyone reads the daily schedule; nobody writes it', async () => {
+  test('anyone reads the daily schedule; readers cannot write it', async () => {
     await assertSucceeds(getDoc(doc(guest(), 'daily/2026-12-03')));
     await assertSucceeds(getDoc(doc(guest(), 'daily/2030-01-01'))); // missing day
     await assertFails(setDoc(doc(alice(), 'daily/2026-12-04'), { articleId: 'live' }));
   });
 
-  test('nobody writes content from the client', async () => {
+  test('anyone reads content sources; readers cannot write them', async () => {
+    await assertSucceeds(getDocs(collection(guest(), 'contentSources')));
+    await assertFails(setDoc(doc(alice(), 'contentSources/x'), { name: 'Me' }));
+  });
+
+  test('readers cannot write content', async () => {
     await assertFails(setDoc(doc(alice(), 'articles/new'), { title: 'x', status: 'published' }));
     await assertFails(updateDoc(doc(alice(), 'articles/live'), { title: 'hacked' }));
     await assertFails(setDoc(doc(alice(), 'categories/x'), { title: 'x' }));
     await assertFails(setDoc(doc(alice(), 'quizzes/x'), { title: 'x', status: 'published' }));
+  });
+});
+
+describe('staff (admin portal)', () => {
+  test('editors read every status but cannot query other collections they do not own', async () => {
+    await assertSucceeds(getDocs(collection(editor(), 'articles')));
+    await assertSucceeds(getDoc(doc(editor(), 'articles/draft')));
+    await assertSucceeds(getDocs(collection(editor(), 'contentPackages')));
+    await assertFails(getDocs(collection(editor(), 'adminAudit')));
+    await assertFails(getDocs(collection(editor(), 'users/alice/bookmarks')));
+  });
+
+  test('editors create and edit drafts and send them for review', async () => {
+    await assertSucceeds(setDoc(doc(editor(), 'articles/new'), { title: 'New', status: 'draft', ...by('ed') }));
+    await assertSucceeds(updateDoc(doc(editor(), 'articles/draft'), { title: 'Better', status: 'review', ...by('ed') }));
+    await assertSucceeds(setDoc(doc(editor(), 'quizzes/qd'), { title: 'Q', status: 'draft', ...by('ed') }));
+  });
+
+  test('editors cannot publish, edit live content, sign off reviews or delete', async () => {
+    await assertFails(setDoc(doc(editor(), 'articles/new'), { title: 'New', status: 'published', ...by('ed') }));
+    await assertFails(updateDoc(doc(editor(), 'articles/draft'), { status: 'published', ...by('ed') }));
+    await assertFails(updateDoc(doc(editor(), 'articles/live'), { title: 'x', ...by('ed') }));
+    await assertFails(updateDoc(doc(editor(), 'articles/draft'), { reviewedAt: serverTimestamp(), reviewedBy: 'ed', ...by('ed') }));
+    await assertFails(setDoc(doc(editor(), 'articles/new'), { title: 'New', status: 'draft', reviewedBy: 'ed', ...by('ed') }));
+    await assertFails(deleteDoc(doc(editor(), 'articles/draft')));
+    await assertFails(setDoc(doc(editor(), 'categories/x'), { title: 'x', ...by('ed') }));
+    await assertFails(setDoc(doc(editor(), 'daily/2026-12-24'), { articleId: 'live', ...by('ed') }));
+  });
+
+  test('editors may clear a review after changing reviewed content', async () => {
+    await env.withSecurityRulesDisabled((ctx) =>
+      updateDoc(doc(ctx.firestore(), 'articles/draft'), { reviewedAt: new Date(), reviewedBy: 'ada' }));
+    await assertSucceeds(updateDoc(doc(editor(), 'articles/draft'), { body: 'changed', reviewedAt: null, reviewedBy: null, ...by('ed') }));
+  });
+
+  test('every staff write is stamped with its author and server time', async () => {
+    await assertFails(setDoc(doc(editor(), 'articles/new'), { title: 'New', status: 'draft' }));
+    await assertFails(setDoc(doc(editor(), 'articles/new'), { title: 'New', status: 'draft', ...by('someone-else') }));
+    await assertFails(setDoc(doc(admin(), 'categories/x'), { title: 'x', updatedBy: 'ada', updatedAt: new Date(0) }));
+  });
+
+  test('admins publish, schedule, credit and delete', async () => {
+    await assertSucceeds(updateDoc(doc(admin(), 'articles/draft'),
+      { status: 'published', publishedAt: serverTimestamp(), reviewedAt: serverTimestamp(), reviewedBy: 'ada', ...by('ada') }));
+    await assertSucceeds(updateDoc(doc(admin(), 'articles/live'), { status: 'archived', ...by('ada') }));
+    await assertSucceeds(setDoc(doc(admin(), 'categories/x'), { title: 'x', ...by('ada') }));
+    await assertSucceeds(setDoc(doc(admin(), 'daily/2026-12-24'), { articleId: 'live', ...by('ada') }));
+    await assertFails(setDoc(doc(admin(), 'daily/christmas'), { articleId: 'live', ...by('ada') }));
+    await assertSucceeds(setDoc(doc(admin(), 'contentSources/x'), { name: 'X', creditLine: '©', ...by('ada') }));
+    await assertSucceeds(deleteDoc(doc(admin(), 'quizzes/q1')));
+    await assertSucceeds(getDocs(collection(admin(), 'adminAudit')));
+  });
+
+  test('nobody writes packages, the audit log or roles from the client', async () => {
+    await assertFails(setDoc(doc(admin(), 'contentPackages/p'), { packageId: 'p' }));
+    await assertFails(setDoc(doc(admin(), 'adminAudit/a'), { action: 'x' }));
+    await assertFails(setDoc(doc(admin(), 'users/alice'), { role: 'admin' }));
+  });
+});
+
+describe('storage', () => {
+  const png = new Uint8Array([137, 80, 78, 71]);
+  const meta = { contentType: 'image/png' };
+
+  test('anyone reads content pictures', async () => {
+    await env.withSecurityRulesDisabled((ctx) => uploadBytes(ref(ctx.storage(), 'content/pkg/a.png'), png, meta));
+    await assertSucceeds(getBytes(ref(env.unauthenticatedContext().storage(), 'content/pkg/a.png')));
+  });
+
+  test('staff upload pictures to content/uploads only', async () => {
+    await assertSucceeds(uploadBytes(ref(editorCtx().storage(), 'content/uploads/rainbows/hero.png'), png, meta));
+    await assertFails(uploadBytes(ref(editorCtx().storage(), 'content/pkg/hero.png'), png, meta));
+    await assertFails(uploadBytes(ref(editorCtx().storage(), 'content/uploads/rainbows/x.svg'), png, { contentType: 'image/svg+xml' }));
+    await assertFails(uploadBytes(ref(env.authenticatedContext('alice').storage(), 'content/uploads/rainbows/hero.png'), png, meta));
+  });
+
+  test('only admins delete uploads', async () => {
+    await env.withSecurityRulesDisabled((ctx) => uploadBytes(ref(ctx.storage(), 'content/uploads/r/h.png'), png, meta));
+    await assertFails(deleteObject(ref(editorCtx().storage(), 'content/uploads/r/h.png')));
+    await assertSucceeds(deleteObject(ref(adminCtx().storage(), 'content/uploads/r/h.png')));
   });
 });
 
@@ -117,4 +219,59 @@ describe('bookmarks', () => {
   test('user profile docs are not client-writable', async () => {
     await assertFails(setDoc(doc(alice(), 'users/alice'), { role: 'admin' }));
   });
+});
+
+describe('field guides', () => {
+  test('readers list published guides only', async () => {
+    const published = query(collection(guest(), 'fieldGuides'), where('status', '==', 'published'));
+    await assertSucceeds(getDocs(published));
+    await assertSucceeds(getDoc(doc(guest(), 'fieldGuides/planet')));
+    await assertFails(getDoc(doc(guest(), 'fieldGuides/secret')));
+    await assertFails(getDocs(collection(alice(), 'fieldGuides')));
+  });
+
+  test('readers cannot write; editors draft; admins publish', async () => {
+    await assertFails(setDoc(doc(alice(), 'fieldGuides/x'), { title: 'x', status: 'draft', ...by('alice') }));
+    await assertSucceeds(setDoc(doc(editor(), 'fieldGuides/d'), { title: 'D', status: 'draft', ...by('ed') }));
+    await assertFails(setDoc(doc(editor(), 'fieldGuides/p'), { title: 'P', status: 'published', ...by('ed') }));
+    await assertSucceeds(setDoc(doc(admin(), 'fieldGuides/p'), { title: 'P', status: 'published', ...by('ada') }));
+    await assertFails(deleteDoc(doc(editor(), 'fieldGuides/planet')));
+    await assertSucceeds(deleteDoc(doc(admin(), 'fieldGuides/planet')));
+  });
+});
+
+describe('premium', () => {
+  test('readers see only their own entitlement and never write it', async () => {
+    await assertSucceeds(getDoc(doc(alice(), 'entitlements/alice')));
+    await assertFails(getDoc(doc(bob(), 'entitlements/alice')));
+    await assertFails(getDoc(doc(guest(), 'entitlements/alice')));
+    await assertFails(setDoc(doc(bob(), 'entitlements/bob'), { active: true }));
+    await assertFails(updateDoc(doc(alice(), 'entitlements/alice'), { active: true }));
+    await assertFails(setDoc(doc(admin(), 'entitlements/bob'), { active: true }));
+  });
+
+  test('purchase links are server-only', async () => {
+    await assertFails(getDoc(doc(alice(), 'purchaseLinks/app_store:1')));
+    await assertFails(setDoc(doc(bob(), 'purchaseLinks/app_store:2'), { uid: 'bob' }));
+  });
+});
+
+describe('answers and paths', () => {
+  for (const col of ['answers', 'paths']) {
+    test(`${col}: readers see published only and never write`, async () => {
+      await assertSucceeds(getDoc(doc(guest(), `${col}/live`)));
+      await assertFails(getDoc(doc(guest(), `${col}/draft`)));
+      await assertSucceeds(getDocs(query(collection(guest(), col), where('status', '==', 'published'))));
+      await assertFails(getDocs(collection(alice(), col)));
+      await assertFails(setDoc(doc(alice(), `${col}/x`), { title: 'x', status: 'draft', ...by('alice') }));
+    });
+
+    test(`${col}: editors draft, admins publish and delete`, async () => {
+      await assertSucceeds(setDoc(doc(editor(), `${col}/d`), { title: 'D', status: 'draft', ...by('ed') }));
+      await assertFails(setDoc(doc(editor(), `${col}/p`), { title: 'P', status: 'published', ...by('ed') }));
+      await assertSucceeds(setDoc(doc(admin(), `${col}/p`), { title: 'P', status: 'published', ...by('ada') }));
+      await assertFails(deleteDoc(doc(editor(), `${col}/live`)));
+      await assertSucceeds(deleteDoc(doc(admin(), `${col}/live`)));
+    });
+  }
 });

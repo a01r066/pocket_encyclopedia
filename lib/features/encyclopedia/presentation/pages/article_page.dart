@@ -1,13 +1,26 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/error/failure_message.dart';
+import '../../../../core/locale/content_language.dart';
+import '../../../../core/routing/route_names.dart';
+import '../../../../core/theme/appearance.dart';
 import '../../../../core/widgets/async_value_view.dart';
+import '../../../../core/widgets/skeleton.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../bookmarks/presentation/widgets/bookmark_button.dart';
+import '../../../progress/presentation/providers/activity_providers.dart';
+import '../../../sharing/presentation/fact_card.dart';
 import '../../domain/entities/article.dart';
 import '../../domain/entities/reading_level.dart';
+import '../providers/bilingual_providers.dart';
 import '../providers/encyclopedia_providers.dart';
 import '../providers/reading_providers.dart';
+import '../providers/surprise_providers.dart';
+import '../widgets/appearance_sheet.dart';
 import '../widgets/article_preview_sheet.dart';
 import '../widgets/category_visuals.dart';
 import '../widgets/glossary_text.dart';
@@ -42,18 +55,58 @@ class ArticlePage extends ConsumerStatefulWidget {
 
 class _ArticlePageState extends ConsumerState<ArticlePage> {
   final _anchors = <_Anchor, GlobalKey>{};
+  final _partKeys = <String, GlobalKey>{};
+
+  /// How far through the article the reader has scrolled, 0–1.
+  final _progress = ValueNotifier<double>(0);
+
+  /// Reading to (nearly) the end counts as finished, once per visit.
+  bool _finished = false;
 
   GlobalKey _keyFor(_Anchor anchor) => _anchors.putIfAbsent(anchor, GlobalKey.new);
+  GlobalKey _partKey(String partId) => _partKeys.putIfAbsent(partId, GlobalKey.new);
+
+  @override
+  void dispose() {
+    _progress.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
+    // Read-along: keep the passage being spoken in view.
+    ref.listenManual(
+      readAloudProvider(widget.articleId).select((s) => s.speaking ? s.partId : null),
+      (_, partId) {
+        final ctx = partId == null ? null : _partKeys[partId]?.currentContext;
+        if (ctx == null) return;
+        Scrollable.ensureVisible(
+          ctx,
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeOutCubic,
+          alignment: 0.15,
+        );
+      },
+    );
     // Remember the article for "Continue reading" once it has loaded.
     ref.listenManual(articleProvider(widget.articleId), (_, next) {
       if (next.value case final article?) {
         ref.read(lastReadProvider.notifier).record(article);
       }
     }, fireImmediately: true);
+  }
+
+  bool _track(ScrollMetrics m, int depth) {
+    if (depth == 0 && m.axis == Axis.vertical) {
+      _progress.value = m.maxScrollExtent <= 0 ? 1 : (m.pixels / m.maxScrollExtent).clamp(0, 1);
+      if (!_finished && _progress.value >= 0.9 && ref.read(articleProvider(widget.articleId)).hasValue) {
+        _finished = true;
+        // Notifications arrive during layout; record after it.
+        Future.microtask(() => ref.read(activityProvider.notifier).finishArticle(widget.articleId));
+      }
+    }
+    return false;
   }
 
   void _scrollTo(_Anchor anchor) {
@@ -73,9 +126,29 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
     final loaded = article.value;
     return Scaffold(
       appBar: AppBar(
+        bottom: loaded == null
+            ? null
+            : PreferredSize(
+                preferredSize: const Size.fromHeight(3),
+                child: ExcludeSemantics(
+                  child: ValueListenableBuilder<double>(
+                    valueListenable: _progress,
+                    builder: (context, v, _) => LinearProgressIndicator(
+                      value: v,
+                      minHeight: 3,
+                      backgroundColor: Colors.transparent,
+                    ),
+                  ),
+                ),
+              ),
         actions: [
           if (loaded != null) ...[
             _ReadAloudButton(article: loaded),
+            IconButton(
+              tooltip: context.l10n.appearanceTitle,
+              icon: const Icon(Icons.text_fields),
+              onPressed: () => showAppearanceSheet(context),
+            ),
             if (loaded.sections.length >= 2)
               IconButton(
                 tooltip: context.l10n.articleContents,
@@ -89,7 +162,16 @@ class _ArticlePageState extends ConsumerState<ArticlePage> {
       body: AsyncValueView(
         value: article,
         onRetry: () => ref.invalidate(articleProvider(widget.articleId)),
-        data: (a) => _ArticleBody(article: a, keyFor: _keyFor),
+        loading: () => ArticleSkeleton(label: context.l10n.loadingArticle),
+        data: (a) => NotificationListener<ScrollMetricsNotification>(
+          onNotification: (n) => _track(n.metrics, n.depth),
+          child: NotificationListener<ScrollUpdateNotification>(
+            onNotification: (n) => _track(n.metrics, n.depth),
+            child: ArticleTextScale(
+              child: _ArticleBody(article: a, keyFor: _keyFor, partKey: _partKey),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -152,7 +234,7 @@ class _ReadAloudButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final speaking = ref.watch(readAloudProvider(article.id));
+    final speaking = ref.watch(readAloudProvider(article.id).select((s) => s.speaking));
     return IconButton(
       tooltip: speaking ? l10n.readAloudStop : l10n.readAloudStart,
       isSelected: speaking,
@@ -160,16 +242,18 @@ class _ReadAloudButton extends ConsumerWidget {
       selectedIcon: const Icon(Icons.stop_circle_outlined),
       onPressed: () => ref.read(readAloudProvider(article.id).notifier).toggle(
             speechPartsFor(article, ref.read(readingLevelProvider)),
+            language: ref.read(contentLanguageProvider),
           ),
     );
   }
 }
 
 class _ArticleBody extends ConsumerWidget {
-  const _ArticleBody({required this.article, required this.keyFor});
+  const _ArticleBody({required this.article, required this.keyFor, required this.partKey});
 
   final Article article;
   final GlobalKey Function(_Anchor) keyFor;
+  final GlobalKey Function(String partId) partKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -180,6 +264,14 @@ class _ArticleBody extends ConsumerWidget {
     final level = ref.watch(readingLevelProvider);
     final muted = theme.textTheme.bodyMedium
         ?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final second = ref.watch(secondLanguageArticleProvider(article.id)).value;
+    final secondTag = ref.watch(secondLanguageProvider).toUpperCase();
+    List<Widget> alt(String first, String? other, {bool heading = false}) => [
+          if (translationOf(first, other) case final text?)
+            SecondLanguageText(text: text, tag: secondTag, heading: heading),
+        ];
+    String? secondSection(int i, String Function(ArticleSection) pick) =>
+        second == null || i >= second.sections.length ? null : pick(second.sections[i]);
 
     // A plain Column (not a lazy list) so every Contents target exists.
     return SingleChildScrollView(
@@ -199,7 +291,13 @@ class _ArticleBody extends ConsumerWidget {
           const SizedBox(height: 6),
           Semantics(
             header: true,
-            child: Text(article.title, style: theme.textTheme.headlineMedium),
+            child: _SpokenText(
+              key: partKey(SpeechParts.title),
+              articleId: article.id,
+              partId: SpeechParts.title,
+              text: article.title,
+              style: theme.textTheme.headlineMedium,
+            ),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -216,32 +314,63 @@ class _ArticleBody extends ConsumerWidget {
             const _ReadingLevelSwitch(),
           ],
           const SizedBox(height: 16),
-          Text(
-            article.summaryFor(level),
+          _SpokenText(
+            key: partKey(SpeechParts.summary),
+            articleId: article.id,
+            partId: SpeechParts.summary,
+            text: article.summaryFor(level),
             style: theme.textTheme.titleMedium?.copyWith(height: 1.45),
           ),
+          ...alt(article.summaryFor(level), second?.summaryFor(level)),
           if (article.hero case final hero?) ...[
             const SizedBox(height: 20),
-            LabelledIllustration(illustration: hero, visual: visual),
+            LabelledIllustration(
+              illustration: hero,
+              visual: visual,
+              heroTag: 'picture-${article.id}',
+            ),
           ],
           for (final (i, section) in article.sections.indexed) ...[
             const SizedBox(height: 24),
-            Semantics(
+            Row(
               key: keyFor(_SectionAnchor(i)),
-              header: true,
-              child: Text(
-                section.heading,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: _SpokenText(
+                      key: partKey(SpeechParts.heading(i)),
+                      articleId: article.id,
+                      partId: SpeechParts.heading(i),
+                      text: section.heading,
+                      style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.readAlongListenFromHere,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.play_circle_outline),
+                  onPressed: () => ref.read(readAloudProvider(article.id).notifier).play(
+                        speechPartsFor(article, level),
+                        language: ref.read(contentLanguageProvider),
+                        fromPartId: SpeechParts.heading(i),
+                      ),
+                ),
+              ],
             ),
+            ...alt(section.heading, secondSection(i, (s) => s.heading), heading: true),
             const SizedBox(height: 8),
-            GlossaryText(
+            _SpokenText(
+              key: partKey(SpeechParts.body(i)),
+              articleId: article.id,
+              partId: SpeechParts.body(i),
               text: section.bodyFor(level),
               glossary: article.glossary,
               style: theme.textTheme.bodyLarge,
-              onTermTap: (term) => showGlossarySheet(context, term),
             ),
+            ...alt(section.bodyFor(level), secondSection(i, (s) => s.bodyFor(level))),
           ],
           if (article.keyFacts.isNotEmpty) ...[
             const SizedBox(height: 28),
@@ -249,6 +378,7 @@ class _ArticleBody extends ConsumerWidget {
               key: keyFor(_FixedAnchor.keyFacts),
               facts: article.keyFacts,
               accent: visual.color,
+              onShare: () => showFactShareSheet(context, article: article),
             ),
           ],
           if (article.relatedIds.isNotEmpty) ...[
@@ -258,6 +388,15 @@ class _ArticleBody extends ConsumerWidget {
               articleId: article.id,
             ),
           ],
+          const SizedBox(height: 20),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.casino_outlined),
+              label: Text(l10n.surpriseMe),
+              onPressed: () => openSurprise(context, ref, currentId: article.id),
+            ),
+          ),
           if (article.sources.isNotEmpty) ...[
             const SizedBox(height: 28),
             Text(
@@ -279,9 +418,61 @@ class _ArticleBody extends ConsumerWidget {
                 ),
               ),
           ],
+          if (article.creditLine case final credit?) ...[
+            const SizedBox(height: 20),
+            _CreditLine(credit: credit),
+          ],
         ],
       ),
     );
+  }
+}
+
+/// Text that highlights the word being read aloud (read-along). Only the
+/// part being spoken rebuilds as words advance.
+class _SpokenText extends ConsumerWidget {
+  const _SpokenText({
+    super.key,
+    required this.articleId,
+    required this.partId,
+    required this.text,
+    this.style,
+    this.glossary = const [],
+  });
+
+  final String articleId;
+  final String partId;
+  final String text;
+  final TextStyle? style;
+  final List<GlossaryTerm> glossary;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final highlight = ref.watch(readAloudProvider(articleId).select((s) => s.highlightIn(partId)));
+    return GlossaryText(
+      text: text,
+      glossary: glossary,
+      style: style,
+      highlight: highlight,
+      onTermTap: (term) => showGlossarySheet(context, term),
+    );
+  }
+}
+
+/// Opens a random published article (Surprise me).
+Future<void> openSurprise(BuildContext context, WidgetRef ref, {String? currentId}) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final router = GoRouter.of(context);
+  final l10n = context.l10n;
+  try {
+    final id = await ref.read(surpriseMeProvider).pick(currentId: currentId);
+    if (id == null) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.surpriseMeEmpty)));
+      return;
+    }
+    unawaited(router.push(Routes.article(id)));
+  } catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(errorMessageFor(e, l10n))));
   }
 }
 
@@ -311,6 +502,45 @@ class _ReadingLevelSwitch extends ConsumerWidget {
         selected: {level},
         onSelectionChanged: (s) =>
             ref.read(readingLevelProvider.notifier).set(s.first),
+      ),
+    );
+  }
+}
+
+/// The licence credit for the text and pictures, e.g. "Text © 2026 …".
+/// Tapping it opens About, where every content source is listed.
+class _CreditLine extends StatelessWidget {
+  const _CreditLine({required this.credit});
+
+  final String credit;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
+    return Semantics(
+      button: true,
+      label: context.l10n.articleCreditSemantics(credit),
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => context.push(Routes.about),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.copyright, size: 16, color: color),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  credit,
+                  style: theme.textTheme.bodySmall?.copyWith(color: color),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -381,6 +611,50 @@ class _KeepExploring extends ConsumerWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// The same paragraph in the second language, quieter and marked with its
+/// language, under the first (side-by-side reading).
+class SecondLanguageText extends StatelessWidget {
+  const SecondLanguageText({super.key, required this.text, required this.tag, this.heading = false});
+
+  final String text;
+
+  /// "EN" or "VI".
+  final String tag;
+  final bool heading;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(left: BorderSide(color: scheme.tertiary.withValues(alpha: 0.6), width: 3)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(
+                text: '$tag  ',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: scheme.tertiary,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.6,
+                ),
+              ),
+              TextSpan(text: text),
+            ]),
+            style: (heading ? theme.textTheme.titleSmall : theme.textTheme.bodyMedium)
+                ?.copyWith(color: scheme.onSurfaceVariant, height: 1.45),
+          ),
+        ),
+      ),
     );
   }
 }

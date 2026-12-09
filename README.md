@@ -4,9 +4,11 @@ Illustrated topics, question-style search, bookmarks and quizzes. Flutter app
 on Riverpod 3 + Firebase, with `dev` and `prod` flavors. Browsing works as a
 guest; accounts are for parents/adults and only add synced bookmarks.
 
-This is an independent project: the writing in `tool/seed/content.json` is
-original sample content, and no third-party encyclopedia text, artwork or
-branding is used.
+This is an independent project: the writing in `tool/seed/content.json` and
+`tool/content_package/example/` is original sample content, and no third-party
+encyclopedia text, artwork or branding is included in this repository.
+Licensed content from a publisher arrives as a **content package** that the
+publisher supplies, and is imported with its own credit line (see below).
 
 ## What's in v1
 
@@ -18,10 +20,27 @@ branding is used.
 | Bookmarks | `features/bookmarks` | One Firestore listener, per-article selectors, optimistic toggle with rollback, swipe-to-remove + undo |
 | Quizzes | `features/quizzes` | Instant feedback, explanations, link back to the article, score screen |
 | Today | `features/today` | Finite daily picks on Explore: curiosity of the day, question of the day, continue reading; hide/customise per device |
-| Reading levels | `reading_providers.dart`, `glossary_text.dart` | Younger/Older text switch, read-aloud (device TTS), tap-to-define glossary words |
+| Reading levels | `reading_providers.dart`, `glossary_text.dart` | Younger/Older text switch, read-along with word highlighting in the content language (device TTS), listen from any section, tap-to-define glossary words |
+| Reading appearance | `core/theme/appearance.dart`, `appearance_sheet.dart` | System / Light / Sepia / Dark themes, article text size on top of the phone's setting, dimmed pictures in dark (device setting) |
+| Picture viewer | `picture_viewer.dart` | Full-screen picture: pinch or double-tap zoom, tappable labels, caption, swipe down to close |
+| Surprise me | `surprise_providers.dart` | Random published article from Explore and the end of each article; never repeats the last five |
+| Speed & offline | `core/widgets/skeleton.dart`, `core/riverpod/cache_for.dart`, `bootstrap.dart` | Skeleton loading, 5-minute article cache, preview prefetch, display-size image decoding, reading progress bar, 100 MB Firestore offline cache |
+| Readers | `features/profiles` | Up to 5 readers per device (1 free), each with a name, picture and reading level; "Who's reading?" switcher on Explore |
+| Premium | `features/premium`, `functions/src/purchases.js` | Family yearly (7-day trial) / monthly subscriptions via App Store & Google Play, checked server-side; parental gate before purchases and settings. Setup: `docs/premium-setup.md` |
+| Field guides | `features/field_guides` | Download themed article sets with pictures for offline reading; free and Premium guides; editors manage them in the admin portal |
+| Quick answers | `features/answers`, `search_page.dart` | Editor-written answer card above Search results for questions, in the reader's level |
+| Learning paths | `features/paths` | Ordered trails of articles with per-reader progress and an optional quiz; free and Premium paths |
+| Streaks & reminder | `features/progress` | Per-reader streak with one rest day a week; optional daily local reminder behind the parental gate |
+| Fact cards | `features/sharing` | Share an article's key facts as branded square pictures (behind the parental gate) |
+| Explore by picture | `features/pictures` | Grid of labelled pictures and a "find it" tapping game |
+| Side-by-side reading | `bilingual_providers.dart`, `article_page.dart` | English under Vietnamese (or the reverse), paragraph by paragraph |
+| Family report | `features/progress/presentation/pages/family_report_page.dart` | Each reader's week for parents, with a question to talk about |
+| Web sign-up | `web_onboarding/`, `functions/src/paypal.js` | Parents sign up and subscribe with PayPal on the web; Premium follows the account into the app. Setup: `docs/web-onboarding.md` |
 | Link previews & contents | `article_preview_sheet.dart`, `article_page.dart` | Peek at related topics before leaving; jump-to-section sheet |
 | Auth | `features/auth` | Email/password; guest mode everywhere; `/account` requires sign-in |
-| L10n | `lib/l10n/*.arb` | English + Vietnamese UI (content is English for now) |
+| L10n | `lib/l10n/*.arb`, `core/firestore/localized_json.dart` | English + Vietnamese UI; content shows `i18n.vi` on Vietnamese devices with per-string English fallback |
+| Admin portal | `admin/`, `functions/` | Flutter web portal for editors and admins: bilingual editors, publishing workflow, Today calendar, packages, roles. See `docs/admin-portal.md` |
+| Credits | `features/about`, `article_page.dart` | Credit line under each article; About lists every content source and the open-source licences |
 
 ## Architecture
 
@@ -122,7 +141,35 @@ The script refuses project ids that don't look like dev/demo/staging unless
 fact-check each article and set it, and the app shows “Not yet editorially
 reviewed” until then.
 
-### 3. Run
+### 3. Import a content package (optional)
+
+Articles, pictures, captions, labels, categories and quizzes from a publisher
+(or your own team) come as a folder in the format described in
+`docs/content-package.md`. The importer validates it, uploads pictures to
+Cloud Storage and writes Firestore, stamping every document with the
+package's source and credit line.
+
+```bash
+cd tool/content_package && npm install
+node validate.mjs ./example
+node import.mjs ./example --project pocketencyclopedia-dev --dry-run
+node import.mjs ./example --project pocketencyclopedia-dev --publish
+node import.mjs --remove-package example-2026-12 --project pocketencyclopedia-dev
+```
+
+Turn on Storage in the console first if the package has pictures.
+
+### 4. Admin portal
+
+```bash
+./tool/admin_setup.sh                                           # web app config, Hosting site, functions, rules (both projects)
+./tool/admin_setup.sh --only dev --grant-admin you@example.com  # first admin
+./tool/admin_setup.sh --only dev --deploy                       # https://pocketencyclopedia-dev-admin.web.app
+```
+
+Details, roles and local emulator use are in `docs/admin-portal.md`.
+
+### 5. Run
 
 ```bash
 flutter run --flavor dev
@@ -137,8 +184,13 @@ after editing it.
 
 ```bash
 flutter analyze
-flutter test                            # 66 tests: unit, datasource (fake Firestore), widget, seed-content
-cd firebase/rules-test && npm install && npm test   # 9 security-rules tests on the emulator
+flutter test                            # 86 tests: unit, datasource (fake Firestore), widget, content
+cd firebase/rules-test && npm install && npm test   # 20 Firestore + Storage rules tests, incl. staff roles
+cd tool/content_package && npm test     # content-package validator and Firestore mapping
+cd functions && npm install && npm test # admin Cloud Functions on the emulators
+cd web_onboarding && npm ci && npm test  # web sign-up page helpers and translations
+cd admin && fvm flutter test            # admin portal: workflow + page tests
+cd admin/contract_test && fvm flutter test   # portal writes read correctly in the app (EN + VI)
 ```
 
 `test/content/seed_content_test.dart` loads the real `content.json` and checks

@@ -8,10 +8,17 @@ import '../../../../core/widgets/app_logo.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../auth/presentation/widgets/account_button.dart';
+import '../../../field_guides/presentation/providers/field_guides_providers.dart';
+import '../../../field_guides/presentation/widgets/field_guides_section.dart';
+import '../../../paths/presentation/providers/paths_providers.dart';
+import '../../../paths/presentation/widgets/paths_section.dart';
+import '../../../profiles/presentation/widgets/profile_switcher.dart';
+import '../../../progress/presentation/widgets/streak_widgets.dart';
 import '../../../today/presentation/providers/today_providers.dart';
 import '../../../today/presentation/widgets/today_section.dart';
 import '../providers/encyclopedia_providers.dart';
 import '../widgets/category_card.dart';
+import 'article_page.dart' show openSurprise;
 
 class ExplorePage extends ConsumerWidget {
   const ExplorePage({super.key});
@@ -25,6 +32,8 @@ class ExplorePage extends ConsumerWidget {
       await Future.wait([
         ref.read(categoriesProvider.future),
         ref.read(dailyPickProvider.future),
+        ref.refresh(fieldGuidesProvider.future),
+        ref.refresh(pathsProvider.future),
       ]);
     } catch (_) {
       // Errors are shown inline by each section.
@@ -47,7 +56,20 @@ class ExplorePage extends ConsumerWidget {
             Flexible(child: Text(l10n.appTitle, overflow: TextOverflow.ellipsis)),
           ],
         ),
-        actions: const [AccountButton()],
+        actions: [
+          IconButton(
+            tooltip: l10n.surpriseMe,
+            icon: const Icon(Icons.casino_outlined),
+            onPressed: () => openSurprise(context, ref),
+          ),
+          IconButton(
+            tooltip: context.l10n.aboutTitle,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(Routes.about),
+          ),
+          const AccountButton(),
+          const ProfileButton(),
+        ],
       ),
       body: RefreshIndicator(
         onRefresh: () => _refresh(ref),
@@ -68,6 +90,7 @@ class ExplorePage extends ConsumerWidget {
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
+                    const StreakChip(),
                   ],
                 ),
               ),
@@ -75,6 +98,33 @@ class ExplorePage extends ConsumerWidget {
             const SliverPadding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
               sliver: SliverToBoxAdapter(child: TodaySection()),
+            ),
+            const SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              sliver: SliverToBoxAdapter(child: PathsSection()),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+              sliver: SliverToBoxAdapter(
+                child: Card.filled(
+                  margin: EdgeInsets.zero,
+                  color: theme.colorScheme.tertiaryContainer,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    leading: Icon(Icons.image_search, color: theme.colorScheme.onTertiaryContainer, size: 32),
+                    title: Text(l10n.picturesTitle,
+                        style: TextStyle(color: theme.colorScheme.onTertiaryContainer, fontWeight: FontWeight.w700)),
+                    subtitle: Text(l10n.picturesSubtitle,
+                        style: TextStyle(color: theme.colorScheme.onTertiaryContainer)),
+                    trailing: Icon(Icons.chevron_right, color: theme.colorScheme.onTertiaryContainer),
+                    onTap: () => context.push(Routes.pictures),
+                  ),
+                ),
+              ),
+            ),
+            const SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              sliver: SliverToBoxAdapter(child: FieldGuidesSection()),
             ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),

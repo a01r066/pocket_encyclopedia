@@ -703,6 +703,1068 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many attempts. Please wait a moment and try again.'**
   String get errorAuthTooMany;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick, illustrated answers to big questions.'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutContentCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Content credits'**
+  String get aboutContentCredits;
+
+  /// No description provided for @aboutNoSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles and pictures are written and made by the Pocket Encyclopedia team.'**
+  String get aboutNoSources;
+
+  /// No description provided for @aboutSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'Software'**
+  String get aboutSoftware;
+
+  /// No description provided for @aboutLicences.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get aboutLicences;
+
+  /// No description provided for @articleCreditSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit: {credit}. Opens About.'**
+  String articleCreditSemantics(String credit);
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading appearance'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appearanceTheme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeSepia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sepia'**
+  String get themeSepia;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @appearanceTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get appearanceTextSize;
+
+  /// No description provided for @textSizeSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller'**
+  String get textSizeSmaller;
+
+  /// No description provided for @textSizeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get textSizeDefault;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get textSizeLarger;
+
+  /// No description provided for @textSizeLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest'**
+  String get textSizeLargest;
+
+  /// No description provided for @appearanceSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Volcanoes form where melted rock rises up through cracks in the Earth\'s crust.'**
+  String get appearanceSample;
+
+  /// No description provided for @appearanceDimImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Dim pictures in dark theme'**
+  String get appearanceDimImages;
+
+  /// No description provided for @readAlongListenFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen from here'**
+  String get readAlongListenFromHere;
+
+  /// No description provided for @pictureViewerOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View picture full screen'**
+  String get pictureViewerOpen;
+
+  /// No description provided for @pictureViewerClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close picture'**
+  String get pictureViewerClose;
+
+  /// No description provided for @pictureViewerShowLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Show labels'**
+  String get pictureViewerShowLabels;
+
+  /// No description provided for @pictureViewerHideLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide labels'**
+  String get pictureViewerHideLabels;
+
+  /// No description provided for @surpriseMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise me'**
+  String get surpriseMe;
+
+  /// No description provided for @surpriseMeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s nothing to show yet. Check back soon!'**
+  String get surpriseMeEmpty;
+
+  /// No description provided for @loadingArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading article'**
+  String get loadingArticle;
+
+  /// No description provided for @readingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% read'**
+  String readingProgress(int percent);
+
+  /// No description provided for @readingLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading level'**
+  String get readingLevelLabel;
+
+  /// No description provided for @parentalGateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a grown-up'**
+  String get parentalGateTitle;
+
+  /// No description provided for @parentalGateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This part is for parents. To continue, type the answer.'**
+  String get parentalGateBody;
+
+  /// No description provided for @parentalGateQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is {a} times {b}?'**
+  String parentalGateQuestion(int a, int b);
+
+  /// No description provided for @parentalGateAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get parentalGateAnswer;
+
+  /// No description provided for @parentalGateWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. Here\'s a new one.'**
+  String get parentalGateWrong;
+
+  /// No description provided for @parentalGateContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get parentalGateContinue;
+
+  /// No description provided for @profileDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reader'**
+  String get profileDefaultName;
+
+  /// No description provided for @profileSwitchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading as {name}. Switch reader'**
+  String profileSwitchTooltip(String name);
+
+  /// No description provided for @profileWhoIsReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Who\'s reading?'**
+  String get profileWhoIsReading;
+
+  /// No description provided for @profileManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage readers'**
+  String get profileManage;
+
+  /// No description provided for @profileManageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add, rename or remove readers'**
+  String get profileManageHint;
+
+  /// No description provided for @profilesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Readers'**
+  String get profilesTitle;
+
+  /// No description provided for @profilesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each reader gets their own name, picture and reading level. Up to {max} readers on this device with Premium.'**
+  String profilesIntro(int max);
+
+  /// No description provided for @profileAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reader'**
+  String get profileAdd;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reader'**
+  String get profileEdit;
+
+  /// No description provided for @profileRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get profileRemove;
+
+  /// No description provided for @profileRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String profileRemoveTitle(String name);
+
+  /// No description provided for @profileRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name, picture and reading level are removed from this device. Saved articles stay.'**
+  String get profileRemoveBody;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'First name or nickname'**
+  String get profileNameHint;
+
+  /// No description provided for @profilePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get profilePicture;
+
+  /// No description provided for @profilePictureOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture {number}'**
+  String profilePictureOption(int number);
+
+  /// No description provided for @profileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSave;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pocket Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumBadge;
+
+  /// No description provided for @premiumHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'More to explore for the whole family'**
+  String get premiumHeadline;
+
+  /// No description provided for @premiumReasonProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more readers with Premium'**
+  String get premiumReasonProfiles;
+
+  /// No description provided for @premiumReasonGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Download every field guide with Premium'**
+  String get premiumReasonGuides;
+
+  /// No description provided for @premiumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in the free app, plus:'**
+  String get premiumSubtitle;
+
+  /// No description provided for @premiumBenefitProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 readers'**
+  String get premiumBenefitProfiles;
+
+  /// No description provided for @premiumBenefitProfilesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each child gets their own name, picture and reading level.'**
+  String get premiumBenefitProfilesBody;
+
+  /// No description provided for @premiumBenefitOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'All offline field guides'**
+  String get premiumBenefitOffline;
+
+  /// No description provided for @premiumBenefitOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Download themed guides for trips, classrooms and days outdoors.'**
+  String get premiumBenefitOfflineBody;
+
+  /// No description provided for @premiumBenefitSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads, ever'**
+  String get premiumBenefitSupport;
+
+  /// No description provided for @premiumBenefitSupportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription pays for new articles and pictures.'**
+  String get premiumBenefitSupportBody;
+
+  /// No description provided for @premiumPlanFamilyAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Family, yearly'**
+  String get premiumPlanFamilyAnnual;
+
+  /// No description provided for @premiumPlanMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Family, monthly'**
+  String get premiumPlanMonthly;
+
+  /// No description provided for @premiumYear.
+  ///
+  /// In en, this message translates to:
+  /// **'per year'**
+  String get premiumYear;
+
+  /// No description provided for @premiumMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'per month'**
+  String get premiumMonth;
+
+  /// No description provided for @premiumSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String premiumSave(int percent);
+
+  /// No description provided for @premiumTrialDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day free} other{{days} days free}}'**
+  String premiumTrialDays(int days);
+
+  /// No description provided for @premiumPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/month'**
+  String premiumPerMonth(String price);
+
+  /// No description provided for @premiumPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/year'**
+  String premiumPerYear(String price);
+
+  /// No description provided for @premiumTrialThen.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day free, then {price}} other{{days} days free, then {price}}}'**
+  String premiumTrialThen(int days, String price);
+
+  /// No description provided for @premiumStartTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Start 1-day free trial} other{Start {days}-day free trial}}'**
+  String premiumStartTrial(int days);
+
+  /// No description provided for @premiumSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get premiumSubscribe;
+
+  /// No description provided for @premiumAutoRenewTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically until you cancel. Cancel at least 24 hours before the period ends in your App Store or Google Play settings. Payment is taken from your store account.'**
+  String get premiumAutoRenewTerms;
+
+  /// No description provided for @premiumRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get premiumRestore;
+
+  /// No description provided for @premiumTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get premiumTerms;
+
+  /// No description provided for @premiumPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get premiumPrivacy;
+
+  /// No description provided for @premiumStoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The store isn\'t available right now. Check your connection and try again.'**
+  String get premiumStoreUnavailable;
+
+  /// No description provided for @premiumOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is on'**
+  String get premiumOn;
+
+  /// No description provided for @premiumOnShort.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get premiumOnShort;
+
+  /// No description provided for @premiumTileUpsell.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 readers and offline field guides'**
+  String get premiumTileUpsell;
+
+  /// No description provided for @premiumOnTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial'**
+  String get premiumOnTrial;
+
+  /// No description provided for @premiumFamilyShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with you through Family Sharing'**
+  String get premiumFamilyShared;
+
+  /// No description provided for @premiumRenewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String premiumRenewsOn(String date);
+
+  /// No description provided for @premiumEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String premiumEndsOn(String date);
+
+  /// No description provided for @premiumOnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Included with your family account'**
+  String get premiumOnAccount;
+
+  /// No description provided for @premiumManagedElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is managed where it was set up, not in the app store.'**
+  String get premiumManagedElsewhere;
+
+  /// No description provided for @premiumManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get premiumManage;
+
+  /// No description provided for @premiumNoticePurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Premium!'**
+  String get premiumNoticePurchased;
+
+  /// No description provided for @premiumNoticeRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium restored.'**
+  String get premiumNoticeRestored;
+
+  /// No description provided for @premiumNoticeNothingToRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription found for this store account.'**
+  String get premiumNoticeNothingToRestore;
+
+  /// No description provided for @premiumNoticePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval. Premium turns on once it\'s approved.'**
+  String get premiumNoticePending;
+
+  /// No description provided for @premiumNoticeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase didn\'t go through. You haven\'t been charged.'**
+  String get premiumNoticeFailed;
+
+  /// No description provided for @premiumNoticeCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t confirm the purchase yet. We\'ll check again when you\'re online.'**
+  String get premiumNoticeCheckFailed;
+
+  /// No description provided for @guidesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Field guides'**
+  String get guidesTitle;
+
+  /// No description provided for @guidesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a guide and read it without internet.'**
+  String get guidesSubtitle;
+
+  /// No description provided for @guidesSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get guidesSeeAll;
+
+  /// No description provided for @guidesOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. These guides are saved on this device.'**
+  String get guidesOffline;
+
+  /// No description provided for @guideArticleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 article} other{{count} articles}}'**
+  String guideArticleCount(int count);
+
+  /// No description provided for @guideFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get guideFree;
+
+  /// No description provided for @guideSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get guideSaved;
+
+  /// No description provided for @guideUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get guideUpdateAvailable;
+
+  /// No description provided for @guideDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get guideDownloading;
+
+  /// No description provided for @guideDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download for offline'**
+  String get guideDownload;
+
+  /// No description provided for @guideUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Premium'**
+  String get guideUnlock;
+
+  /// No description provided for @guideUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get guideUpdate;
+
+  /// No description provided for @guideRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove download'**
+  String get guideRemove;
+
+  /// No description provided for @guideSavedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device.'**
+  String get guideSavedHint;
+
+  /// No description provided for @guideInThisGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'In this guide'**
+  String get guideInThisGuide;
+
+  /// No description provided for @guideDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The download didn\'t finish. Check your connection and try again.'**
+  String get guideDownloadFailed;
+
+  /// No description provided for @answerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick answer'**
+  String get answerLabel;
+
+  /// No description provided for @answerReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the article'**
+  String get answerReadMore;
+
+  /// No description provided for @pathsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning paths'**
+  String get pathsTitle;
+
+  /// No description provided for @pathsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A few articles in a row, from first steps to the big picture.'**
+  String get pathsSubtitle;
+
+  /// No description provided for @pathProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} read'**
+  String pathProgress(int done, int total);
+
+  /// No description provided for @pathComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished!'**
+  String get pathComplete;
+
+  /// No description provided for @pathCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished this path!'**
+  String get pathCompleteTitle;
+
+  /// No description provided for @pathCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every article read. Try the quiz, or pick another path.'**
+  String get pathCompleteBody;
+
+  /// No description provided for @pathStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the path'**
+  String get pathStart;
+
+  /// No description provided for @pathContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String pathContinue(String title);
+
+  /// No description provided for @pathUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Premium'**
+  String get pathUnlock;
+
+  /// No description provided for @pathQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Test yourself'**
+  String get pathQuiz;
+
+  /// No description provided for @pathStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get pathStepDone;
+
+  /// No description provided for @premiumReasonPaths.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow every learning path with Premium'**
+  String get premiumReasonPaths;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1-day streak} other{{days}-day streak}}'**
+  String streakDays(int days);
+
+  /// No description provided for @streakDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve read something today. See you tomorrow!'**
+  String get streakDoneToday;
+
+  /// No description provided for @streakReadToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Read one article today to keep it going.'**
+  String get streakReadToday;
+
+  /// No description provided for @streakHowItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish an article or a quiz on a day to count it. Missed a day? One rest day a week won\'t break your streak.'**
+  String get streakHowItWorks;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get reminderOff;
+
+  /// No description provided for @reminderAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day at {time}'**
+  String reminderAt(String time);
+
+  /// No description provided for @reminderChangeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Change time'**
+  String get reminderChangeTime;
+
+  /// No description provided for @reminderPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind at'**
+  String get reminderPickTime;
+
+  /// No description provided for @reminderNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for this app. Turn them on in your phone\'s settings.'**
+  String get reminderNotAllowed;
+
+  /// No description provided for @reminderNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something new to discover'**
+  String get reminderNotificationTitle;
+
+  /// No description provided for @reminderNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s curiosity is waiting in Pocket Encyclopedia.'**
+  String get reminderNotificationBody;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a fact'**
+  String get shareTitle;
+
+  /// No description provided for @shareButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareButton;
+
+  /// No description provided for @shareDidYouKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you know?'**
+  String get shareDidYouKnow;
+
+  /// No description provided for @shareFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From: {title}'**
+  String shareFrom(String title);
+
+  /// No description provided for @shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}. From \"{title}\" in Pocket Encyclopedia.'**
+  String shareText(String label, String value, String title);
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share right now. Please try again.'**
+  String get shareFailed;
+
+  /// No description provided for @bilingualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Side-by-side reading'**
+  String get bilingualTitle;
+
+  /// No description provided for @bilingualShowEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Show English under each paragraph'**
+  String get bilingualShowEnglish;
+
+  /// No description provided for @bilingualShowVietnamese.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Vietnamese under each paragraph'**
+  String get bilingualShowVietnamese;
+
+  /// No description provided for @picturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore by picture'**
+  String get picturesTitle;
+
+  /// No description provided for @picturesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the labels in our pictures and play \"find it\".'**
+  String get picturesSubtitle;
+
+  /// No description provided for @picturesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No labelled pictures yet. Check back soon.'**
+  String get picturesEmpty;
+
+  /// No description provided for @picturesLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 label} other{{count} labels}}'**
+  String picturesLabels(int count);
+
+  /// No description provided for @picturesLabelsAndGame.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 label · find it} other{{count} labels · find it}}'**
+  String picturesLabelsAndGame(int count);
+
+  /// No description provided for @picturesTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a label to find out more.'**
+  String get picturesTapHint;
+
+  /// No description provided for @findItTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find it'**
+  String get findItTitle;
+
+  /// No description provided for @findItPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play \"find it\"'**
+  String get findItPlay;
+
+  /// No description provided for @findItProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String findItProgress(int current, int total);
+
+  /// No description provided for @findItPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Find: {label}'**
+  String findItPrompt(String label);
+
+  /// No description provided for @findItTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the spot in the picture.'**
+  String get findItTap;
+
+  /// No description provided for @findItTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Not there. Try again!'**
+  String get findItTryAgain;
+
+  /// No description provided for @findItHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s a clue: look inside the circle.'**
+  String get findItHint;
+
+  /// No description provided for @findItDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All found!'**
+  String get findItDoneTitle;
+
+  /// No description provided for @findItDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You found {firstTry} of {total} on the first try.'**
+  String findItDoneBody(int firstTry, int total);
+
+  /// No description provided for @findItAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get findItAgain;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family report'**
+  String get reportTitle;
+
+  /// No description provided for @reportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What each reader explored this week'**
+  String get reportHint;
+
+  /// No description provided for @reportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The last seven days, for each reader on this phone. It stays on this device.'**
+  String get reportIntro;
+
+  /// No description provided for @reportActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No reading days yet} =1{Read on 1 day} other{Read on {count} days}}'**
+  String reportActiveDays(int count);
+
+  /// No description provided for @reportArticlesRead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No articles finished} =1{1 article finished} other{{count} articles finished}}'**
+  String reportArticlesRead(int count);
+
+  /// No description provided for @reportAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String reportAndMore(int count);
+
+  /// No description provided for @reportQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 quiz finished} other{{count} quizzes finished}}'**
+  String reportQuizzes(int count);
+
+  /// No description provided for @reportNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn\'t finished anything this week yet.'**
+  String reportNothingYet(String name);
+
+  /// No description provided for @reportTalkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about it'**
+  String get reportTalkTitle;
+
+  /// No description provided for @reportTalkQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name}: \"{fact}?\" (from {title})'**
+  String reportTalkQuestion(String name, String fact, String title);
+
+  /// No description provided for @reportTalkAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer: {answer}'**
+  String reportTalkAnswer(String answer);
+
+  /// No description provided for @reportShowAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the answer'**
+  String get reportShowAnswer;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,9 @@ import '../../../../core/error/failure_message.dart';
 import '../../../../core/routing/route_names.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../l10n/l10n.dart';
+import '../../../answers/domain/answer.dart';
+import '../../../answers/presentation/providers/answers_providers.dart';
+import '../../../answers/presentation/widgets/answer_card.dart';
 import '../../../encyclopedia/domain/entities/article.dart';
 import '../../../encyclopedia/presentation/widgets/article_tile.dart';
 import '../providers/search_providers.dart';
@@ -44,6 +47,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final results = ref.watch(searchResultsProvider);
+    final answer = ref.watch(searchAnswerProvider).value;
     final text = ref.watch(searchTextProvider);
 
     // Session cleanup can clear the query from outside this widget.
@@ -89,6 +93,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
               AsyncValue(:final value) when value != null => _Results(
                   query: text,
                   articles: value,
+                  answer: answer,
+                  onOpenAnswer: _remember,
                   onOpen: (a) {
                     _remember();
                     context.push(Routes.article(a.id));
@@ -113,14 +119,44 @@ class _Results extends StatelessWidget {
     required this.query,
     required this.articles,
     required this.onOpen,
+    this.answer,
+    this.onOpenAnswer,
   });
 
   final String query;
   final List<Article> articles;
   final ValueChanged<Article> onOpen;
 
+  /// A short answer shown above the articles, for questions.
+  final Answer? answer;
+  final VoidCallback? onOpenAnswer;
+
   @override
   Widget build(BuildContext context) {
+    final answer = this.answer;
+    if (answer != null) {
+      // The answer's own article comes first in the list below it.
+      final sorted = [
+        ...articles.where((a) => a.id == answer.articleId),
+        ...articles.where((a) => a.id != answer.articleId),
+      ];
+      return ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.only(bottom: 8),
+        children: [
+          AnswerCard(answer: answer, onOpen: onOpenAnswer),
+          for (final (i, a) in sorted.indexed) ...[
+            if (i > 0) const Divider(indent: 82, height: 1),
+            ArticleTile(
+              title: a.title,
+              subtitle: a.summary,
+              categoryId: a.categoryId,
+              onTap: () => onOpen(a),
+            ),
+          ],
+        ],
+      );
+    }
     if (articles.isEmpty) {
       return MessageView(
         icon: Icons.travel_explore,

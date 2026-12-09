@@ -1,0 +1,170 @@
+{
+  "id": "rainbows",
+  "categoryId": "weather",
+  "status": "published",
+  "readingMinutes": 2,
+  "title": {
+    "en": "Rainbows",
+    "vi": "Cầu vồng"
+  },
+  "summary": {
+    "en": "A rainbow appears when sunlight shines through raindrops and splits into a band of colours.",
+    "vi": "Cầu vồng xuất hiện khi ánh nắng chiếu qua những giọt mưa và tách thành một dải nhiều màu sắc."
+  },
+  "juniorSummary": {
+    "en": "When sunshine and rain meet, the sky can paint a stripe of colours called a rainbow.",
+    "vi": "Khi nắng và mưa gặp nhau, bầu trời có thể vẽ nên một dải màu gọi là cầu vồng."
+  },
+  "hero": {
+    "image": "images/rainbow.png",
+    "altText": {
+      "en": "A rainbow arching over two white clouds with rain falling on the right",
+      "vi": "Cầu vồng uốn cong phía trên hai đám mây trắng, bên phải có mưa rơi"
+    },
+    "credit": {
+      "en": "Illustration: Pocket Encyclopedia",
+      "vi": "Minh họa: Bách khoa bỏ túi"
+    },
+    "labels": [
+      {
+        "text": {
+          "en": "Outer band (red)",
+          "vi": "Dải ngoài cùng (đỏ)"
+        },
+        "x": 0.5,
+        "y": 0.35,
+        "detail": {
+          "en": "Red light bends the least, so it sits on the outside of the bow.",
+          "vi": "Ánh sáng đỏ bị bẻ cong ít nhất nên nằm ở phía ngoài cùng."
+        }
+      },
+      {
+        "text": {
+          "en": "Inner band (violet)",
+          "vi": "Dải trong cùng (tím)"
+        },
+        "x": 0.5,
+        "y": 0.6,
+        "detail": {
+          "en": "Violet light bends the most, so it sits on the inside.",
+          "vi": "Ánh sáng tím bị bẻ cong nhiều nhất nên nằm ở phía trong cùng."
+        }
+      },
+      {
+        "text": {
+          "en": "Rain",
+          "vi": "Mưa"
+        },
+        "x": 0.86,
+        "y": 0.96,
+        "detail": {
+          "en": "You need raindrops in the air in front of you to see a rainbow.",
+          "vi": "Phải có giọt mưa trong không khí phía trước mặt thì bạn mới thấy được cầu vồng."
+        }
+      }
+    ]
+  },
+  "sections": [
+    {
+      "heading": {
+        "en": "How a rainbow forms",
+        "vi": "Cầu vồng hình thành như thế nào"
+      },
+      "body": {
+        "en": "Sunlight looks white, but it is really a mix of colours. When light enters a raindrop it bends, bounces off the back of the drop and bends again on the way out. Each colour bends by a slightly different amount, so the colours spread apart.",
+        "vi": "Ánh nắng trông có màu trắng nhưng thật ra là hỗn hợp của nhiều màu. Khi đi vào một giọt mưa, ánh sáng bị bẻ cong, phản xạ ở mặt sau giọt nước rồi lại bị bẻ cong khi đi ra. Mỗi màu bị bẻ cong một chút khác nhau, nên các màu tách xa nhau."
+      },
+      "juniorBody": {
+        "en": "Sunlight is made of many colours mixed together. Each raindrop bends the light and spreads the colours out, like a fan.",
+        "vi": "Ánh nắng được tạo từ nhiều màu trộn lẫn. Mỗi giọt mưa bẻ cong ánh sáng và xòe các màu ra như một chiếc quạt."
+      }
+    },
+    {
+      "heading": {
+        "en": "Where to look",
+        "vi": "Nhìn về đâu"
+      },
+      "body": {
+        "en": "To see a rainbow, stand with the Sun behind you and rain in front of you. A rainbow is really a full circle, but the ground usually hides the bottom part. From an aeroplane you can sometimes see the whole ring.",
+        "vi": "Muốn thấy cầu vồng, hãy đứng quay lưng về phía Mặt Trời và nhìn về phía có mưa. Cầu vồng thật ra là một vòng tròn trọn vẹn, nhưng mặt đất thường che mất phần dưới. Từ trên máy bay, đôi khi ta có thể thấy cả vòng tròn."
+      }
+    },
+    {
+      "heading": {
+        "en": "Double rainbows",
+        "vi": "Cầu vồng đôi"
+      },
+      "body": {
+        "en": "Sometimes a second, fainter rainbow appears outside the first. To make it, light bounces twice inside each raindrop, which flips the order of the colours.",
+        "vi": "Đôi khi một cầu vồng thứ hai, mờ hơn, xuất hiện phía ngoài cầu vồng thứ nhất. Để tạo ra nó, ánh sáng phản xạ hai lần bên trong mỗi giọt mưa, nên thứ tự các màu bị đảo ngược."
+      }
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "en": "Colours (traditional names)",
+        "vi": "Các màu (theo cách gọi truyền thống)"
+      },
+      "value": {
+        "en": "Red, orange, yellow, green, blue, indigo, violet",
+        "vi": "Đỏ, cam, vàng, lục, lam, chàm, tím"
+      }
+    },
+    {
+      "label": {
+        "en": "Where the Sun must be",
+        "vi": "Vị trí Mặt Trời"
+      },
+      "value": {
+        "en": "Behind you",
+        "vi": "Sau lưng bạn"
+      }
+    },
+    {
+      "label": {
+        "en": "Shape",
+        "vi": "Hình dạng"
+      },
+      "value": {
+        "en": "A full circle, usually seen as an arch",
+        "vi": "Một vòng tròn, thường chỉ thấy hình vòm"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": {
+        "en": "raindrop",
+        "vi": "giọt mưa"
+      },
+      "definition": {
+        "en": "A tiny drop of water falling from a cloud.",
+        "vi": "Một giọt nước nhỏ rơi từ đám mây xuống."
+      }
+    }
+  ],
+  "relatedIds": [
+    "clouds"
+  ],
+  "sources": [
+    {
+      "title": "Pocket Encyclopedia editorial team (original)"
+    }
+  ],
+  "keywords": {
+    "en": [
+      "light",
+      "rain",
+      "colour",
+      "color",
+      "weather"
+    ],
+    "vi": [
+      "ánh sáng",
+      "mưa",
+      "màu sắc",
+      "thời tiết"
+    ]
+  }
+}

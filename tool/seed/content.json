@@ -988,5 +988,280 @@
       "quizId": "earth-and-space",
       "questionIndex": 3
     }
+  ],
+  "fieldGuides": [
+    {
+      "id": "planet-earth",
+      "title": "Planet Earth",
+      "description": "Volcanoes, the layers under your feet and the pull of magnets. Download it once and read it anywhere.",
+      "articleIds": [
+        "volcanoes",
+        "earths-layers",
+        "magnets"
+      ],
+      "free": true,
+      "status": "published",
+      "order": 1,
+      "version": 1,
+      "i18n": {
+        "vi": {
+          "title": "Trái Đất của chúng ta",
+          "description": "Núi lửa, các lớp bên dưới chân em và lực hút của nam châm. Tải về một lần, đọc ở bất cứ đâu."
+        }
+      }
+    },
+    {
+      "id": "living-things",
+      "title": "Living things",
+      "description": "Busy honeybees and the hard-working human heart, ready for trips, classrooms and days outdoors.",
+      "articleIds": [
+        "honeybees",
+        "heart"
+      ],
+      "free": false,
+      "status": "published",
+      "order": 2,
+      "version": 1,
+      "i18n": {
+        "vi": {
+          "title": "Thế giới sống",
+          "description": "Những chú ong mật chăm chỉ và trái tim không ngừng làm việc, sẵn sàng cho chuyến đi, lớp học và những ngày ngoài trời."
+        }
+      }
+    }
+  ],
+  "answers": [
+    {
+      "id": "why-volcanoes-erupt",
+      "question": "Why do volcanoes erupt?",
+      "answer": "Deep underground, rock melts into magma. Magma is lighter than the solid rock around it and full of gas, so it rises. When the pressure gets too great, it bursts out through Earth's crust as lava, ash and gas.",
+      "juniorAnswer": "Hot melted rock called magma pushes up from deep inside the Earth. When it can't stay in any longer, it bursts out of the volcano!",
+      "articleId": "volcanoes",
+      "status": "published",
+      "order": 1,
+      "searchTerms": [
+        "volcano",
+        "erupt",
+        "eruption",
+        "magma",
+        "lava"
+      ],
+      "i18n": {
+        "vi": {
+          "question": "Vì sao núi lửa phun trào?",
+          "answer": "Sâu dưới lòng đất, đá tan chảy thành mắc-ma. Mắc-ma nhẹ hơn lớp đá rắn xung quanh và chứa nhiều khí nên nó dâng lên. Khi áp suất quá lớn, nó phun qua vỏ Trái Đất thành dung nham, tro và khí.",
+          "juniorAnswer": "Đá nóng chảy gọi là mắc-ma đẩy lên từ sâu trong lòng Trái Đất. Khi không thể ở yên được nữa, nó phun trào ra khỏi núi lửa!"
+        }
+      }
+    },
+    {
+      "id": "what-is-inside-the-earth",
+      "question": "What is inside the Earth?",
+      "answer": "Earth is built in layers: a thin rocky crust that we live on, a thick, slowly flowing mantle, a liquid outer core of iron and nickel, and a solid inner core about as hot as the surface of the Sun.",
+      "juniorAnswer": "Earth is like a peach: a thin skin of rock, a thick hot middle, and a metal ball right in the centre.",
+      "articleId": "earths-layers",
+      "status": "published",
+      "order": 2,
+      "searchTerms": [
+        "inside",
+        "earth",
+        "layer",
+        "core",
+        "mantle",
+        "crust"
+      ],
+      "i18n": {
+        "vi": {
+          "question": "Bên trong Trái Đất có gì?",
+          "answer": "Trái Đất được cấu tạo thành nhiều lớp: lớp vỏ đá mỏng nơi chúng ta sống, lớp manti dày chuyển động rất chậm, lõi ngoài lỏng bằng sắt và niken, và lõi trong rắn nóng gần bằng bề mặt Mặt Trời.",
+          "juniorAnswer": "Trái Đất giống quả đào: lớp vỏ đá mỏng, phần giữa dày và nóng, và một quả cầu kim loại ở chính giữa."
+        }
+      }
+    },
+    {
+      "id": "why-does-saturn-have-rings",
+      "question": "Why does Saturn have rings?",
+      "answer": "Saturn's rings are made of billions of pieces of ice and rock, from specks of dust to chunks as big as houses. Scientists think they may be what is left of moons or comets that Saturn's strong gravity pulled apart.",
+      "juniorAnswer": "Saturn's rings are made of lots and lots of ice and rock pieces, all circling the planet together.",
+      "articleId": "saturn",
+      "status": "published",
+      "order": 3,
+      "searchTerms": [
+        "saturn",
+        "ring",
+        "ice"
+      ],
+      "i18n": {
+        "vi": {
+          "question": "Vì sao sao Thổ có vành đai?",
+          "answer": "Vành đai của sao Thổ gồm hàng tỉ mảnh băng và đá, từ hạt bụi nhỏ đến những khối to bằng ngôi nhà. Các nhà khoa học cho rằng đó có thể là phần còn lại của những mặt trăng hoặc sao chổi bị lực hấp dẫn mạnh của sao Thổ xé vụn.",
+          "juniorAnswer": "Vành đai sao Thổ được tạo từ rất nhiều mảnh băng và đá, cùng nhau bay vòng quanh hành tinh."
+        }
+      }
+    },
+    {
+      "id": "how-do-bees-make-honey",
+      "question": "How do bees make honey?",
+      "answer": "Worker bees drink nectar from flowers and carry it back to the hive. There they pass it from bee to bee and fan it with their wings until most of the water dries out. The thick, sweet liquid left behind is honey, stored in wax cells.",
+      "juniorAnswer": "Bees sip sweet nectar from flowers, bring it home and fan it with their wings until it turns thick and sticky. That's honey!",
+      "articleId": "honeybees",
+      "status": "published",
+      "order": 4,
+      "searchTerms": [
+        "bee",
+        "honey",
+        "nectar"
+      ],
+      "i18n": {
+        "vi": {
+          "question": "Ong làm mật như thế nào?",
+          "answer": "Ong thợ hút mật hoa rồi mang về tổ. Ở đó, chúng truyền mật cho nhau và dùng cánh quạt cho đến khi phần lớn nước bay hơi. Chất lỏng ngọt và sánh còn lại chính là mật ong, được cất trong các ô sáp.",
+          "juniorAnswer": "Ong hút mật hoa ngọt, mang về tổ và quạt cánh cho đến khi mật đặc và dính lại. Đó là mật ong!"
+        }
+      }
+    },
+    {
+      "id": "how-does-the-heart-pump-blood",
+      "question": "How does the heart pump blood?",
+      "answer": "Your heart is two pumps side by side. The right side sends blood to the lungs to pick up oxygen, and the left side pushes that fresh blood all around your body. Valves snap shut after each squeeze so blood only flows one way.",
+      "juniorAnswer": "Your heart squeezes like a fist, again and again. Each squeeze pushes blood out to your whole body.",
+      "articleId": "heart",
+      "status": "published",
+      "order": 5,
+      "searchTerms": [
+        "heart",
+        "pump",
+        "blood",
+        "beat"
+      ],
+      "i18n": {
+        "vi": {
+          "question": "Tim bơm máu như thế nào?",
+          "answer": "Tim của em là hai chiếc bơm nằm cạnh nhau. Bên phải đưa máu lên phổi để nhận ô-xy, bên trái đẩy máu giàu ô-xy đi khắp cơ thể. Sau mỗi lần co bóp, các van đóng lại để máu chỉ chảy một chiều.",
+          "juniorAnswer": "Tim co bóp giống như nắm tay, hết lần này đến lần khác. Mỗi lần co bóp đẩy máu đi khắp cơ thể."
+        }
+      }
+    },
+    {
+      "id": "why-do-magnets-stick-to-the-fridge",
+      "question": "Why do magnets stick to the fridge?",
+      "answer": "Most fridge doors are made of steel, which contains iron. A magnet's pull lines up tiny regions inside the iron so they act like little magnets too, and they pull back towards the magnet. That's why it holds on without any glue.",
+      "juniorAnswer": "Fridge doors have iron inside them, and magnets pull on iron. So the magnet holds on tight, no glue needed!",
+      "articleId": "magnets",
+      "status": "published",
+      "order": 6,
+      "searchTerms": [
+        "magnet",
+        "stick",
+        "fridge",
+        "iron"
+      ],
+      "i18n": {
+        "vi": {
+          "question": "Vì sao nam châm dính vào tủ lạnh?",
+          "answer": "Hầu hết cửa tủ lạnh làm bằng thép, trong thép có sắt. Lực hút của nam châm làm các vùng rất nhỏ trong sắt xếp thẳng hàng và cũng hoạt động như nam châm nhỏ, rồi hút ngược lại nam châm. Vì vậy nó dính chặt mà không cần keo.",
+          "juniorAnswer": "Cửa tủ lạnh có sắt bên trong, mà nam châm thì hút sắt. Vì thế nam châm bám chặt, chẳng cần keo!"
+        }
+      }
+    },
+    {
+      "id": "how-was-the-great-pyramid-built",
+      "question": "How was the Great Pyramid built?",
+      "answer": "Thousands of skilled workers cut huge blocks of limestone with copper tools, moved them on sledges, probably up long ramps, and fitted them carefully into place. The work took around 20 years.",
+      "juniorAnswer": "Lots of workers cut giant stone blocks and slid them up ramps, one by one, for about 20 years.",
+      "articleId": "great-pyramid",
+      "status": "published",
+      "order": 7,
+      "searchTerms": [
+        "great",
+        "pyramid",
+        "built",
+        "egypt"
+      ],
+      "i18n": {
+        "vi": {
+          "question": "Kim tự tháp Lớn được xây như thế nào?",
+          "answer": "Hàng nghìn người thợ lành nghề dùng dụng cụ bằng đồng cắt những khối đá vôi khổng lồ, kéo chúng trên xe trượt, có lẽ theo những con dốc dài, rồi xếp khéo léo vào đúng chỗ. Công việc kéo dài khoảng 20 năm.",
+          "juniorAnswer": "Rất nhiều người thợ cắt những khối đá khổng lồ và kéo chúng lên dốc, từng khối một, trong khoảng 20 năm."
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "restless-planet",
+      "title": "Our restless planet",
+      "description": "Dig down through the layers, watch rock burst out, and find the giant magnet hidden inside the Earth.",
+      "categoryId": "earth",
+      "free": true,
+      "status": "published",
+      "order": 1,
+      "quizId": "earth-and-space",
+      "steps": [
+        {
+          "articleId": "earths-layers",
+          "note": "Start beneath your feet: what the Earth is made of."
+        },
+        {
+          "articleId": "volcanoes",
+          "note": "See what happens when melted rock breaks through."
+        },
+        {
+          "articleId": "magnets",
+          "note": "Discover the magnet the size of a planet."
+        }
+      ],
+      "i18n": {
+        "vi": {
+          "title": "Hành tinh không ngừng chuyển động",
+          "description": "Đi xuyên qua các lớp đất đá, xem đá nóng chảy phun trào, và tìm ra cục nam châm khổng lồ ẩn trong lòng Trái Đất.",
+          "steps": [
+            {
+              "note": "Bắt đầu từ dưới chân em: Trái Đất được làm từ gì."
+            },
+            {
+              "note": "Xem điều gì xảy ra khi đá nóng chảy phá vỡ mặt đất."
+            },
+            {
+              "note": "Khám phá cục nam châm to bằng cả hành tinh."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "living-machines",
+      "title": "Amazing living machines",
+      "description": "A hive that works like a city and a heart that never takes a break.",
+      "categoryId": "living-world",
+      "free": false,
+      "status": "published",
+      "order": 2,
+      "quizId": "bodies-and-bees",
+      "steps": [
+        {
+          "articleId": "honeybees",
+          "note": "Thousands of bees working as one."
+        },
+        {
+          "articleId": "heart",
+          "note": "The pump inside you that never stops."
+        }
+      ],
+      "i18n": {
+        "vi": {
+          "title": "Những cỗ máy sống kỳ diệu",
+          "description": "Một tổ ong vận hành như cả thành phố và một trái tim không bao giờ nghỉ.",
+          "steps": [
+            {
+              "note": "Hàng nghìn con ong cùng làm việc như một."
+            },
+            {
+              "note": "Chiếc bơm trong cơ thể em không bao giờ dừng."
+            }
+          ]
+        }
+      }
+    }
   ]
 }

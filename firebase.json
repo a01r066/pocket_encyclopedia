@@ -1,1 +1,221 @@
-{"firestore":{"rules":"firebase/firestore.rules","indexes":"firebase/firestore.indexes.json"},"emulators":{"auth":{"port":9099},"firestore":{"port":8080},"ui":{"enabled":true}},"flutter":{"platforms":{"android":{"buildConfigurations":{"src/dev":{"projectId":"pocketencyclopedia-dev","appId":"1:754999400034:android:ce3d61ad62c39a4dad233b","fileOutput":"android/app/src/dev/google-services.json"},"src/prod":{"projectId":"pocketencyclopedia-b7757","appId":"1:76223949451:android:89a77d7cfb88f1287b828e","fileOutput":"android/app/src/prod/google-services.json"}}},"ios":{"buildConfigurations":{"Debug-dev":{"projectId":"pocketencyclopedia-dev","appId":"1:754999400034:ios:8f772c3ed5d2900cad233b","uploadDebugSymbols":true,"fileOutput":"ios/flavors/dev/GoogleService-Info.plist"},"Profile-dev":{"projectId":"pocketencyclopedia-dev","appId":"1:754999400034:ios:8f772c3ed5d2900cad233b","uploadDebugSymbols":true,"fileOutput":"ios/flavors/dev/GoogleService-Info.plist"},"Release-dev":{"projectId":"pocketencyclopedia-dev","appId":"1:754999400034:ios:8f772c3ed5d2900cad233b","uploadDebugSymbols":true,"fileOutput":"ios/flavors/dev/GoogleService-Info.plist"},"Debug-prod":{"projectId":"pocketencyclopedia-b7757","appId":"1:76223949451:ios:a35361fae3390e777b828e","uploadDebugSymbols":true,"fileOutput":"ios/flavors/prod/GoogleService-Info.plist"},"Profile-prod":{"projectId":"pocketencyclopedia-b7757","appId":"1:76223949451:ios:a35361fae3390e777b828e","uploadDebugSymbols":true,"fileOutput":"ios/flavors/prod/GoogleService-Info.plist"},"Release-prod":{"projectId":"pocketencyclopedia-b7757","appId":"1:76223949451:ios:a35361fae3390e777b828e","uploadDebugSymbols":true,"fileOutput":"ios/flavors/prod/GoogleService-Info.plist"}}},"dart":{"lib/firebase_options_dev.dart":{"projectId":"pocketencyclopedia-dev","configurations":{"android":"1:754999400034:android:ce3d61ad62c39a4dad233b","ios":"1:754999400034:ios:8f772c3ed5d2900cad233b"}},"lib/firebase_options_prod.dart":{"projectId":"pocketencyclopedia-b7757","configurations":{"android":"1:76223949451:android:89a77d7cfb88f1287b828e","ios":"1:76223949451:ios:a35361fae3390e777b828e"}}}}}}
+{
+  "firestore": {
+    "rules": "firebase/firestore.rules",
+    "indexes": "firebase/firestore.indexes.json"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "test",
+        "scripts",
+        "*.log"
+      ]
+    }
+  ],
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true
+    },
+    "storage": {
+      "port": 9199
+    },
+    "functions": {
+      "port": 5001
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "buildConfigurations": {
+          "src/dev": {
+            "projectId": "pocketencyclopedia-dev",
+            "appId": "1:754999400034:android:ce3d61ad62c39a4dad233b",
+            "fileOutput": "android/app/src/dev/google-services.json"
+          },
+          "src/prod": {
+            "projectId": "pocketencyclopedia-b7757",
+            "appId": "1:76223949451:android:89a77d7cfb88f1287b828e",
+            "fileOutput": "android/app/src/prod/google-services.json"
+          }
+        }
+      },
+      "ios": {
+        "buildConfigurations": {
+          "Debug-dev": {
+            "projectId": "pocketencyclopedia-dev",
+            "appId": "1:754999400034:ios:8f772c3ed5d2900cad233b",
+            "uploadDebugSymbols": true,
+            "fileOutput": "ios/flavors/dev/GoogleService-Info.plist"
+          },
+          "Profile-dev": {
+            "projectId": "pocketencyclopedia-dev",
+            "appId": "1:754999400034:ios:8f772c3ed5d2900cad233b",
+            "uploadDebugSymbols": true,
+            "fileOutput": "ios/flavors/dev/GoogleService-Info.plist"
+          },
+          "Release-dev": {
+            "projectId": "pocketencyclopedia-dev",
+            "appId": "1:754999400034:ios:8f772c3ed5d2900cad233b",
+            "uploadDebugSymbols": true,
+            "fileOutput": "ios/flavors/dev/GoogleService-Info.plist"
+          },
+          "Debug-prod": {
+            "projectId": "pocketencyclopedia-b7757",
+            "appId": "1:76223949451:ios:a35361fae3390e777b828e",
+            "uploadDebugSymbols": true,
+            "fileOutput": "ios/flavors/prod/GoogleService-Info.plist"
+          },
+          "Profile-prod": {
+            "projectId": "pocketencyclopedia-b7757",
+            "appId": "1:76223949451:ios:a35361fae3390e777b828e",
+            "uploadDebugSymbols": true,
+            "fileOutput": "ios/flavors/prod/GoogleService-Info.plist"
+          },
+          "Release-prod": {
+            "projectId": "pocketencyclopedia-b7757",
+            "appId": "1:76223949451:ios:a35361fae3390e777b828e",
+            "uploadDebugSymbols": true,
+            "fileOutput": "ios/flavors/prod/GoogleService-Info.plist"
+          }
+        }
+      },
+      "dart": {
+        "lib/firebase_options_dev.dart": {
+          "projectId": "pocketencyclopedia-dev",
+          "configurations": {
+            "android": "1:754999400034:android:ce3d61ad62c39a4dad233b",
+            "ios": "1:754999400034:ios:8f772c3ed5d2900cad233b"
+          }
+        },
+        "lib/firebase_options_prod.dart": {
+          "projectId": "pocketencyclopedia-b7757",
+          "configurations": {
+            "android": "1:76223949451:android:89a77d7cfb88f1287b828e",
+            "ios": "1:76223949451:ios:a35361fae3390e777b828e"
+          }
+        }
+      }
+    }
+  },
+  "storage": {
+    "rules": "firebase/storage.rules"
+  },
+  "hosting": [
+    {
+      "target": "admin",
+      "public": "admin/build/web",
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "/index.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/flutter_service_worker.js",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "web",
+      "public": "web_onboarding/public",
+      "predeploy": [
+        "npm --prefix web_onboarding ci",
+        "node web_onboarding/build.mjs --project $GCLOUD_PROJECT"
+      ],
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
+      "cleanUrls": true,
+      "headers": [
+        {
+          "source": "/",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/@(index.html|config.js|app.js|styles.css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

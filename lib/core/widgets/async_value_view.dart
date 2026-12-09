@@ -11,16 +11,20 @@ class AsyncValueView<T> extends StatelessWidget {
     required this.value,
     required this.data,
     this.onRetry,
+    this.loading,
   });
 
   final AsyncValue<T> value;
   final Widget Function(T data) data;
   final VoidCallback? onRetry;
 
+  /// Shown while loading, e.g. a skeleton of the page; a spinner otherwise.
+  final Widget Function()? loading;
+
   @override
   Widget build(BuildContext context) => value.when(
         data: data,
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: loading ?? () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => MessageView(
           icon: Icons.cloud_off_outlined,
           message: errorMessageFor(error, context.l10n),

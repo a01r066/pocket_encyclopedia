@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/routing/route_names.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../l10n/l10n.dart';
+import '../../../progress/presentation/providers/activity_providers.dart';
 import '../../domain/entities/quiz.dart';
 import '../providers/quiz_providers.dart';
 import '../providers/quiz_session_state.dart';
@@ -37,6 +38,10 @@ class QuizSessionView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(quizSessionProvider(quiz));
     final notifier = ref.read(quizSessionProvider(quiz).notifier);
+    // A finished quiz counts towards the reader's day (streaks).
+    ref.listen(quizSessionProvider(quiz).select((s) => s.finished), (was, now) {
+      if (now && was != true) ref.read(activityProvider.notifier).recordActivity();
+    });
     if (state.finished) {
       return _ResultView(state: state, onRestart: notifier.restart);
     }

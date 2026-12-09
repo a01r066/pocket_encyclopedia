@@ -1,0 +1,94 @@
+{
+  "id": "weather-basics",
+  "categoryId": "weather",
+  "status": "published",
+  "order": 10,
+  "title": {
+    "en": "Weather basics",
+    "vi": "Thời tiết cơ bản"
+  },
+  "description": {
+    "en": "Rainbows and clouds.",
+    "vi": "Cầu vồng và mây."
+  },
+  "questions": [
+    {
+      "prompt": {
+        "en": "Where should the Sun be when you look for a rainbow?",
+        "vi": "Mặt Trời nên ở đâu khi bạn tìm cầu vồng?"
+      },
+      "options": [
+        {
+          "en": "Behind you",
+          "vi": "Sau lưng bạn"
+        },
+        {
+          "en": "In front of you",
+          "vi": "Trước mặt bạn"
+        },
+        {
+          "en": "Directly overhead",
+          "vi": "Ngay trên đầu"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "The Sun must be behind you, with rain in front of you.",
+        "vi": "Mặt Trời phải ở sau lưng bạn và mưa ở trước mặt."
+      },
+      "articleId": "rainbows"
+    },
+    {
+      "prompt": {
+        "en": "What are clouds made of?",
+        "vi": "Mây được tạo thành từ gì?"
+      },
+      "options": [
+        {
+          "en": "Smoke",
+          "vi": "Khói"
+        },
+        {
+          "en": "Tiny water droplets or ice crystals",
+          "vi": "Giọt nước li ti hoặc tinh thể băng"
+        },
+        {
+          "en": "Cotton",
+          "vi": "Bông"
+        }
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "en": "Billions of tiny droplets or ice crystals float together as a cloud.",
+        "vi": "Hàng tỉ giọt nước li ti hoặc tinh thể băng lơ lửng cùng nhau thành đám mây."
+      },
+      "articleId": "clouds"
+    },
+    {
+      "prompt": {
+        "en": "Which clouds are thin, wispy and made of ice?",
+        "vi": "Loại mây nào mỏng như sợi tơ và được tạo thành từ băng?"
+      },
+      "options": [
+        {
+          "en": "Cumulus",
+          "vi": "Mây tích"
+        },
+        {
+          "en": "Stratus",
+          "vi": "Mây tầng"
+        },
+        {
+          "en": "Cirrus",
+          "vi": "Mây ti"
+        }
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "en": "Cirrus clouds float so high that they are made of ice.",
+        "vi": "Mây ti trôi rất cao nên được tạo thành từ băng."
+      },
+      "articleId": "clouds"
+    }
+  ]
+}

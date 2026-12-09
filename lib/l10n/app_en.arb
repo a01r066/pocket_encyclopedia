@@ -170,5 +170,447 @@
   "errorAuthEmailInUse": "An account with this email already exists.",
   "errorAuthWeakPassword": "Choose a stronger password.",
   "errorAuthInvalidEmail": "That email address doesn't look right.",
-  "errorAuthTooMany": "Too many attempts. Please wait a moment and try again."
+  "errorAuthTooMany": "Too many attempts. Please wait a moment and try again.",
+  "aboutTitle": "About",
+  "aboutTagline": "Quick, illustrated answers to big questions.",
+  "aboutContentCredits": "Content credits",
+  "aboutNoSources": "Articles and pictures are written and made by the Pocket Encyclopedia team.",
+  "aboutSoftware": "Software",
+  "aboutLicences": "Open-source licences",
+  "articleCreditSemantics": "Credit: {credit}. Opens About.",
+  "@articleCreditSemantics": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceTitle": "Reading appearance",
+  "appearanceTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeSepia": "Sepia",
+  "themeDark": "Dark",
+  "appearanceTextSize": "Text size",
+  "textSizeSmaller": "Smaller",
+  "textSizeDefault": "Default",
+  "textSizeLarge": "Large",
+  "textSizeLarger": "Larger",
+  "textSizeLargest": "Largest",
+  "appearanceSample": "Volcanoes form where melted rock rises up through cracks in the Earth's crust.",
+  "appearanceDimImages": "Dim pictures in dark theme",
+  "readAlongListenFromHere": "Listen from here",
+  "pictureViewerOpen": "View picture full screen",
+  "pictureViewerClose": "Close picture",
+  "pictureViewerShowLabels": "Show labels",
+  "pictureViewerHideLabels": "Hide labels",
+  "surpriseMe": "Surprise me",
+  "surpriseMeEmpty": "There's nothing to show yet. Check back soon!",
+  "loadingArticle": "Loading article",
+  "readingProgress": "{percent}% read",
+  "@readingProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "readingLevelLabel": "Reading level",
+  "parentalGateTitle": "Ask a grown-up",
+  "parentalGateBody": "This part is for parents. To continue, type the answer.",
+  "parentalGateQuestion": "What is {a} times {b}?",
+  "@parentalGateQuestion": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "parentalGateAnswer": "Answer",
+  "parentalGateWrong": "Not quite. Here's a new one.",
+  "parentalGateContinue": "Continue",
+  "profileDefaultName": "Reader",
+  "profileSwitchTooltip": "Reading as {name}. Switch reader",
+  "@profileSwitchTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileWhoIsReading": "Who's reading?",
+  "profileManage": "Manage readers",
+  "profileManageHint": "Add, rename or remove readers",
+  "profilesTitle": "Readers",
+  "profilesIntro": "Each reader gets their own name, picture and reading level. Up to {max} readers on this device with Premium.",
+  "@profilesIntro": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profileAdd": "Add a reader",
+  "profileEdit": "Edit reader",
+  "profileRemove": "Remove",
+  "profileRemoveTitle": "Remove {name}?",
+  "@profileRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRemoveBody": "Their name, picture and reading level are removed from this device. Saved articles stay.",
+  "profileNameLabel": "Name",
+  "profileNameHint": "First name or nickname",
+  "profilePicture": "Picture",
+  "profilePictureOption": "Picture {number}",
+  "@profilePictureOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSave": "Save",
+  "premiumTitle": "Pocket Premium",
+  "premiumBadge": "Premium",
+  "premiumHeadline": "More to explore for the whole family",
+  "premiumReasonProfiles": "Add more readers with Premium",
+  "premiumReasonGuides": "Download every field guide with Premium",
+  "premiumSubtitle": "Everything in the free app, plus:",
+  "premiumBenefitProfiles": "Up to 5 readers",
+  "premiumBenefitProfilesBody": "Each child gets their own name, picture and reading level.",
+  "premiumBenefitOffline": "All offline field guides",
+  "premiumBenefitOfflineBody": "Download themed guides for trips, classrooms and days outdoors.",
+  "premiumBenefitSupport": "No ads, ever",
+  "premiumBenefitSupportBody": "Your subscription pays for new articles and pictures.",
+  "premiumPlanFamilyAnnual": "Family, yearly",
+  "premiumPlanMonthly": "Family, monthly",
+  "premiumYear": "per year",
+  "premiumMonth": "per month",
+  "premiumSave": "Save {percent}%",
+  "@premiumSave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumTrialDays": "{days, plural, =1{1 day free} other{{days} days free}}",
+  "@premiumTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumPerMonth": "{price}/month",
+  "@premiumPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumPerYear": "{price}/year",
+  "@premiumPerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumTrialThen": "{days, plural, =1{1 day free, then {price}} other{{days} days free, then {price}}}",
+  "@premiumTrialThen": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumStartTrial": "{days, plural, =1{Start 1-day free trial} other{Start {days}-day free trial}}",
+  "@premiumStartTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumSubscribe": "Subscribe",
+  "premiumAutoRenewTerms": "Renews automatically until you cancel. Cancel at least 24 hours before the period ends in your App Store or Google Play settings. Payment is taken from your store account.",
+  "premiumRestore": "Restore purchases",
+  "premiumTerms": "Terms of use",
+  "premiumPrivacy": "Privacy policy",
+  "premiumStoreUnavailable": "The store isn't available right now. Check your connection and try again.",
+  "premiumOn": "Premium is on",
+  "premiumOnShort": "On",
+  "premiumTileUpsell": "Up to 5 readers and offline field guides",
+  "premiumOnTrial": "Free trial",
+  "premiumFamilyShared": "Shared with you through Family Sharing",
+  "premiumRenewsOn": "Renews {date}",
+  "@premiumRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumEndsOn": "Ends {date}",
+  "@premiumEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumOnAccount": "Included with your family account",
+  "premiumManagedElsewhere": "This plan is managed where it was set up, not in the app store.",
+  "premiumManage": "Manage subscription",
+  "premiumNoticePurchased": "Welcome to Premium!",
+  "premiumNoticeRestored": "Premium restored.",
+  "premiumNoticeNothingToRestore": "No active subscription found for this store account.",
+  "premiumNoticePending": "Waiting for approval. Premium turns on once it's approved.",
+  "premiumNoticeFailed": "The purchase didn't go through. You haven't been charged.",
+  "premiumNoticeCheckFailed": "Couldn't confirm the purchase yet. We'll check again when you're online.",
+  "guidesTitle": "Field guides",
+  "guidesSubtitle": "Download a guide and read it without internet.",
+  "guidesSeeAll": "See all",
+  "guidesOffline": "You're offline. These guides are saved on this device.",
+  "guideArticleCount": "{count, plural, =1{1 article} other{{count} articles}}",
+  "@guideArticleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideFree": "Free",
+  "guideSaved": "Saved",
+  "guideUpdateAvailable": "Update available",
+  "guideDownloading": "Downloading…",
+  "guideDownload": "Download for offline",
+  "guideUnlock": "Unlock with Premium",
+  "guideUpdate": "Update",
+  "guideRemove": "Remove download",
+  "guideSavedHint": "Saved on this device.",
+  "guideInThisGuide": "In this guide",
+  "guideDownloadFailed": "The download didn't finish. Check your connection and try again.",
+  "answerLabel": "Quick answer",
+  "answerReadMore": "Read the article",
+  "pathsTitle": "Learning paths",
+  "pathsSubtitle": "A few articles in a row, from first steps to the big picture.",
+  "pathProgress": "{done} of {total} read",
+  "@pathProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pathComplete": "Finished!",
+  "pathCompleteTitle": "You finished this path!",
+  "pathCompleteBody": "Every article read. Try the quiz, or pick another path.",
+  "pathStart": "Start the path",
+  "pathContinue": "Next: {title}",
+  "@pathContinue": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "pathUnlock": "Unlock with Premium",
+  "pathQuiz": "Test yourself",
+  "pathStepDone": "Read",
+  "premiumReasonPaths": "Follow every learning path with Premium",
+  "streakDays": "{days, plural, =1{1-day streak} other{{days}-day streak}}",
+  "@streakDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "streakDoneToday": "You've read something today. See you tomorrow!",
+  "streakReadToday": "Read one article today to keep it going.",
+  "streakHowItWorks": "Finish an article or a quiz on a day to count it. Missed a day? One rest day a week won't break your streak.",
+  "reminderTitle": "Daily reminder",
+  "reminderOff": "Off",
+  "reminderAt": "Every day at {time}",
+  "@reminderAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderChangeTime": "Change time",
+  "reminderPickTime": "Remind at",
+  "reminderNotAllowed": "Notifications are turned off for this app. Turn them on in your phone's settings.",
+  "reminderNotificationTitle": "Something new to discover",
+  "reminderNotificationBody": "Today's curiosity is waiting in Pocket Encyclopedia.",
+  "shareTitle": "Share a fact",
+  "shareButton": "Share",
+  "shareDidYouKnow": "Did you know?",
+  "shareFrom": "From: {title}",
+  "@shareFrom": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shareText": "{label}: {value}. From \"{title}\" in Pocket Encyclopedia.",
+  "@shareText": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shareFailed": "Couldn't share right now. Please try again.",
+  "bilingualTitle": "Side-by-side reading",
+  "bilingualShowEnglish": "Show English under each paragraph",
+  "bilingualShowVietnamese": "Show Vietnamese under each paragraph",
+  "picturesTitle": "Explore by picture",
+  "picturesSubtitle": "Tap the labels in our pictures and play \"find it\".",
+  "picturesEmpty": "No labelled pictures yet. Check back soon.",
+  "picturesLabels": "{count, plural, =1{1 label} other{{count} labels}}",
+  "@picturesLabels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "picturesLabelsAndGame": "{count, plural, =1{1 label · find it} other{{count} labels · find it}}",
+  "@picturesLabelsAndGame": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "picturesTapHint": "Tap a label to find out more.",
+  "findItTitle": "Find it",
+  "findItPlay": "Play \"find it\"",
+  "findItProgress": "{current} of {total}",
+  "@findItProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "findItPrompt": "Find: {label}",
+  "@findItPrompt": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "findItTap": "Tap the spot in the picture.",
+  "findItTryAgain": "Not there. Try again!",
+  "findItHint": "Here's a clue: look inside the circle.",
+  "findItDoneTitle": "All found!",
+  "findItDoneBody": "You found {firstTry} of {total} on the first try.",
+  "@findItDoneBody": {
+    "placeholders": {
+      "firstTry": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "findItAgain": "Play again",
+  "reportTitle": "Family report",
+  "reportHint": "What each reader explored this week",
+  "reportIntro": "The last seven days, for each reader on this phone. It stays on this device.",
+  "reportActiveDays": "{count, plural, =0{No reading days yet} =1{Read on 1 day} other{Read on {count} days}}",
+  "@reportActiveDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportArticlesRead": "{count, plural, =0{No articles finished} =1{1 article finished} other{{count} articles finished}}",
+  "@reportArticlesRead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportAndMore": "and {count} more",
+  "@reportAndMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportQuizzes": "{count, plural, =1{1 quiz finished} other{{count} quizzes finished}}",
+  "@reportQuizzes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportNothingYet": "{name} hasn't finished anything this week yet.",
+  "@reportNothingYet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTalkTitle": "Talk about it",
+  "reportTalkQuestion": "Ask {name}: \"{fact}?\" (from {title})",
+  "@reportTalkQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "fact": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTalkAnswer": "Answer: {answer}",
+  "@reportTalkAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "reportShowAnswer": "Show the answer"
 }
