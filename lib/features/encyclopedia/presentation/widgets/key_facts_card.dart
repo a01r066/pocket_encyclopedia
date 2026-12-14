@@ -39,7 +39,6 @@ class KeyFactsCard extends StatelessWidget {
               if (onShare != null)
                 IconButton(
                   tooltip: context.l10n.shareTitle,
-                  visualDensity: VisualDensity.compact,
                   icon: Icon(Icons.ios_share, color: accent, size: 20),
                   onPressed: onShare,
                 ),

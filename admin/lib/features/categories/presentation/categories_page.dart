@@ -89,6 +89,8 @@ class CategoriesPage extends ConsumerWidget {
                           ),
                           subtitle: Text(
                             [
+                              if (c.parentId != null)
+                                'under ${list.where((p) => p.id == c.parentId).firstOrNull?.title.en ?? c.parentId}',
                               if (c.description.en.isNotEmpty) c.description.en,
                               c.id,
                               if (c.packageId != null) 'from ${c.packageId}',
@@ -110,14 +112,16 @@ class CategoriesPage extends ConsumerWidget {
         context: context,
         builder: (_) => _CategoryDialog(
           existing: existing,
+          all: all,
           nextOrder: all.isEmpty ? 10 : all.map((c) => c.order).reduce((a, b) => a > b ? a : b) + 10,
         ),
       );
 }
 
 class _CategoryDialog extends ConsumerStatefulWidget {
-  const _CategoryDialog({required this.existing, required this.nextOrder});
+  const _CategoryDialog({required this.existing, required this.all, required this.nextOrder});
   final CategoryDraft? existing;
+  final List<CategoryDraft> all;
   final int nextOrder;
 
   @override
@@ -140,6 +144,10 @@ class _CategoryDialogState extends ConsumerState<_CategoryDialog> {
       showError(context, 'Accent colour must look like #2F7FC1.');
       return;
     }
+    if (parentProblem(_c, widget.all) case final problem?) {
+      showError(context, problem);
+      return;
+    }
     setState(() => _busy = true);
     try {
       await ref.read(categoriesRepositoryProvider).save(_c, ref.read(currentStaffProvider), create: _isNew);
@@ -157,6 +165,10 @@ class _CategoryDialogState extends ConsumerState<_CategoryDialog> {
     if (!mounted) return;
     if (count > 0) {
       showError(context, '$count article(s) still use this category. Move them first.');
+      return;
+    }
+    if (widget.all.any((x) => x.parentId == _c.id)) {
+      showError(context, 'Sub-subjects sit under this category. Move or delete them first.');
       return;
     }
     if (!await confirm(context, title: 'Delete "${_c.title.en}"?', message: 'No articles use it.')) return;
@@ -204,6 +216,29 @@ class _CategoryDialogState extends ConsumerState<_CategoryDialog> {
               maxLines: 3,
               onChanged: (v) => setState(() => _c = _c.copyWith(description: v)),
             ),
+            const SizedBox(height: 12),
+            Builder(builder: (context) {
+              final hasChildren = widget.all.any((x) => x.parentId == _c.id && !_isNew);
+              final parents = [
+                for (final p in widget.all)
+                  if (p.parentId == null && p.id != _c.id) p,
+              ];
+              return DropdownButtonFormField<String?>(
+                isExpanded: true,
+                initialValue: parents.any((p) => p.id == _c.parentId) ? _c.parentId : null,
+                decoration: InputDecoration(
+                  labelText: 'Sits under',
+                  helperText: hasChildren
+                      ? 'Has sub-subjects, so it stays at the top level.'
+                      : 'Sub-subjects show as chips on their subject\'s page; its list includes their articles.',
+                ),
+                items: [
+                  const DropdownMenuItem<String?>(value: null, child: Text('Top level (Explore grid)')),
+                  for (final p in parents) DropdownMenuItem<String?>(value: p.id, child: Text(p.title.en)),
+                ],
+                onChanged: hasChildren ? null : (v) => setState(() => _c = _c.copyWith(parentId: v)),
+              );
+            }),
             const SizedBox(height: 12),
             Row(
               children: [

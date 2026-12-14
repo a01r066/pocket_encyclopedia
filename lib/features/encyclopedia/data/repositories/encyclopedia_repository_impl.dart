@@ -6,6 +6,7 @@ import '../../../../core/typedefs/typedefs.dart';
 import '../../domain/entities/article.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/repositories/encyclopedia_repository.dart';
+import '../models/article_model.dart';
 import '../datasources/encyclopedia_remote_datasource.dart';
 import '../datasources/offline_article_source.dart';
 
@@ -30,6 +31,34 @@ class EncyclopediaRepositoryImpl implements EncyclopediaRepository {
   ResultFuture<List<Article>> getArticlesByCategory(String categoryId) async {
     try {
       final models = await _remote.getArticlesByCategory(categoryId);
+      return Right([for (final m in models) m.toEntity()]);
+    } catch (e, st) {
+      return Left(mapToFailure(e, st));
+    }
+  }
+
+  @override
+  ResultFuture<List<Article>> getArticlesByCategories(List<String> categoryIds) async {
+    try {
+      final models = await _remote.getArticlesByCategories(categoryIds);
+      return Right([for (final m in models) m.toEntity()]);
+    } catch (e, st) {
+      return Left(mapToFailure(e, st));
+    }
+  }
+
+  @override
+  ResultFuture<List<Article>> getDatedArticles() => _list(_remote.getDatedArticles);
+
+  @override
+  ResultFuture<List<Article>> getPlacedArticles() => _list(_remote.getPlacedArticles);
+
+  @override
+  ResultFuture<List<Article>> getArticlesConnectedTo(String id) => _list(() => _remote.getArticlesConnectedTo(id));
+
+  ResultFuture<List<Article>> _list(Future<List<ArticleModel>> Function() load) async {
+    try {
+      final models = await load();
       return Right([for (final m in models) m.toEntity()]);
     } catch (e, st) {
       return Left(mapToFailure(e, st));
@@ -66,6 +95,16 @@ class EncyclopediaRepositoryImpl implements EncyclopediaRepository {
   ResultFuture<List<Article>> getPublishedArticles({int limit = 200}) async {
     try {
       final models = await _remote.getPublishedArticles(limit: limit);
+      return Right([for (final m in models) m.toEntity()]);
+    } catch (e, st) {
+      return Left(mapToFailure(e, st));
+    }
+  }
+
+  @override
+  ResultFuture<List<Article>> getRecentlyUpdated({int limit = 12}) async {
+    try {
+      final models = await _remote.getRecentlyUpdated(limit: limit);
       return Right([for (final m in models) m.toEntity()]);
     } catch (e, st) {
       return Left(mapToFailure(e, st));

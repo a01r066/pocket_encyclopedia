@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/widgets/app_logo.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../l10n/l10n.dart';
@@ -20,7 +21,10 @@ class AboutPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.aboutTitle)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        padding: EdgeInsets.fromLTRB(
+          // A calm column on wide screens.
+          _side(context), 8, _side(context), 32,
+        ),
         children: [
           const SizedBox(height: 8),
           Center(child: AppLogo(height: 72, semanticLabel: l10n.appTitle)),
@@ -68,6 +72,11 @@ class AboutPage extends ConsumerWidget {
       ),
     );
   }
+}
+
+double _side(BuildContext context) {
+  final width = MediaQuery.sizeOf(context).width;
+  return width > Layout.formColumn + 40 ? (width - Layout.formColumn) / 2 : 20;
 }
 
 class _SourceCard extends StatelessWidget {

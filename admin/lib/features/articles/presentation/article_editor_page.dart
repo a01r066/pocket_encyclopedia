@@ -1,9 +1,12 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/auth/staff.dart';
+import '../../../app/theme.dart';
+import '../../../core/model/content_status.dart';
 import '../../../core/model/localized_text.dart';
 import '../../../core/model/search_terms.dart';
 import '../../../core/model/slug.dart';
@@ -17,6 +20,7 @@ import '../data/articles_repository.dart';
 import '../domain/article_checks.dart';
 import '../domain/article_draft.dart';
 import 'widgets/article_picker.dart';
+import 'widgets/blocks_editor.dart';
 import 'widgets/hero_editor.dart';
 
 /// Creates ([id] null) or edits an article, English and Vietnamese side by side.
@@ -57,7 +61,9 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
     try {
       final a = await ref.read(articlesRepositoryProvider).get(widget.id!);
       if (a == null) throw StateError('No article "${widget.id}".');
-      final titles = await ref.read(articlesRepositoryProvider).titles(a.relatedIds);
+      final titles = await ref
+          .read(articlesRepositoryProvider)
+          .titles({...a.relatedIds, for (final c in a.connections) c.articleId}.toList());
       setState(() {
         _original = a;
         _draft = a;
@@ -97,10 +103,41 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
             action: 'Archive')) {
       return;
     }
+    String? note;
+    if (!mounted) return;
+    if (action.needsNote) {
+      note = await askForNote(
+        context,
+        title: action == WorkflowAction.reject ? 'Reject this article?' : 'What should change?',
+        hint: action == WorkflowAction.reject
+            ? 'Why it won\'t be published (the author sees this)'
+            : 'Notes for the author',
+        action: action.label,
+      );
+      if (note == null) return;
+    }
+    DateTime? scheduledAt;
+    if (action == WorkflowAction.schedule) {
+      if (!checks.canPublish) {
+        if (mounted) showError(context, 'Fix the items marked "Before publishing" first.');
+        return;
+      }
+      if (!mounted) return;
+      scheduledAt = await pickFutureDateTime(context);
+      if (scheduledAt == null) return;
+    }
+    if (!mounted) return;
     setState(() => _saving = true);
     try {
       final repo = ref.read(articlesRepositoryProvider);
-      await repo.save(edited: _draft, original: _original, staff: staff, action: action);
+      await repo.save(
+        edited: _draft,
+        original: _original,
+        staff: staff,
+        action: action,
+        note: note,
+        scheduledAt: scheduledAt,
+      );
       final saved = await repo.get(_draft.id);
       ref.read(unsavedChangesProvider.notifier).set(false);
       if (!mounted) return;
@@ -118,6 +155,20 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  /// Loads an older version into the editor; saving makes it current.
+  void _restore(Revision r) {
+    _update(r.draft.copyWith(
+      status: _draft.status,
+      publishedAt: _draft.publishedAt,
+      reviewedAt: _draft.reviewedAt,
+      reviewedBy: _draft.reviewedBy,
+      updatedAt: _draft.updatedAt,
+      updatedBy: _draft.updatedBy,
+      passthrough: _draft.passthrough,
+    ));
+    showDone(context, 'Loaded the version from ${formatDateTime(r.at)}. Save to keep it.');
   }
 
   Future<void> _delete() async {
@@ -146,7 +197,7 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
       return Center(child: Text(errorMessage(_loadError!)));
     }
     final staff = ref.watch(currentStaffProvider);
-    final actions = allowedActions(staff, _original?.status);
+    final actions = allowedActions(staff, _original?.status, schedulable: true);
     final editable = actions.contains(WorkflowAction.save);
     final checks = checkArticle(_draft, isNew: _isNew,
         categoryIds: ref.watch(categoriesProvider).value?.map((c) => c.id).toSet());
@@ -191,6 +242,13 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
                 enabled: editable,
                 helper: 'Optional simpler version for the "Younger" reading level.',
                 onChanged: (v) => update(s.copyWith(juniorBody: v)),
+              ),
+              const SizedBox(height: 12),
+              BlocksEditor(
+                blocks: s.blocks,
+                enabled: editable,
+                idPrefix: 's${i + 1}',
+                onChanged: (v) => update(s.copyWith(blocks: v)),
               ),
             ],
           ),
@@ -237,7 +295,8 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
       ),
       SectionCard(
         title: 'Sources',
-        subtitle: 'Shown as text under the article (no links, until there is a parental gate).',
+        subtitle: 'Shown as numbered text under the article (no links). Give a source an id to cite it in '
+            'the text as [^id]; readers see a number that jumps to the source.',
         child: ListEditor<SourceRef>(
           items: _draft.sources,
           enabled: editable,
@@ -255,6 +314,12 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
                 child: SyncedTextField(label: 'Web address (optional)', value: s.url, enabled: editable,
                     onChanged: (v) => update(s.copyWith(url: v))),
               ),
+              const SizedBox(width: 12),
+              SizedBox(
+                width: 140,
+                child: SyncedTextField(label: 'Id for citations', value: s.id, enabled: editable,
+                    onChanged: (v) => update(s.copyWith(id: v.trim()))),
+              ),
             ],
           ),
         ),
@@ -264,7 +329,10 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
     final side = [
       _statusCard(staff, actions, checks),
       _checksCard(checks),
+      if (!_isNew) _HistoryCard(articleId: _draft.id, onRestore: _restore),
       _detailsCard(editable),
+      _whenWhereCard(editable),
+      _connectionsCard(editable),
       _relatedCard(editable),
       _searchCard(editable),
       _creditCard(editable),
@@ -356,6 +424,38 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
             else
               Text('Id: ${_draft.id}', style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 12),
+            Row(
+              children: [
+                SizedBox(
+                  width: 260,
+                  child: DropdownButtonFormField<String>(
+                    isExpanded: true,
+                    initialValue: contentTypes.containsKey(_draft.contentType) ? _draft.contentType : 'article',
+                    decoration: const InputDecoration(labelText: 'Kind of article'),
+                    items: [
+                      for (final MapEntry(:key, :value) in contentTypes.entries)
+                        DropdownMenuItem(value: key, child: Text(value)),
+                    ],
+                    onChanged: editable ? (v) => _update(_draft.copyWith(contentType: v ?? 'article')) : null,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                const Expanded(
+                  child: Text(
+                    'People, places and events get a badge and can be filtered in search.',
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            LocalizedField(
+              label: 'Subtitle (optional)',
+              value: _draft.subtitle,
+              enabled: editable,
+              helper: 'One line under the title, e.g. "Built about 4,500 years ago in Egypt".',
+              onChanged: (v) => _update(_draft.copyWith(subtitle: v)),
+            ),
+            const SizedBox(height: 12),
             LocalizedField(
               label: 'Summary',
               value: _draft.summary,
@@ -389,6 +489,24 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
             const Text('Not saved yet. New articles start as drafts.')
           else ...[
             Row(children: [StatusChip(o.status)]),
+            if (o.passthrough['scheduledAt'] case final Timestamp at when o.status == ContentStatus.scheduled)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text('Publishes itself ${formatDateTime(at.toDate())}.'),
+              ),
+            if (o.passthrough['reviewNote'] case final Map note)
+              Container(
+                margin: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AdminColors.warningSoft,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  '${note['action'] == 'reject' ? 'Rejected' : 'Changes requested'}: ${note['text'] ?? ''}',
+                  style: const TextStyle(color: AdminColors.warning),
+                ),
+              ),
             const SizedBox(height: 8),
             Text(o.isReviewed
                 ? 'Reviewed ${formatDate(o.reviewedAt!.toDate())}${o.reviewedBy == staff.uid ? ' by you' : ''}'
@@ -502,6 +620,151 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
       ),
     );
   }
+
+  /// Timeline and Map (app Explore → More ways in).
+  Widget _whenWhereCard(bool editable) {
+    int? year(String v) => int.tryParse(v.trim().replaceAll(' ', ''));
+    double? degrees(String v) => double.tryParse(v.trim().replaceAll(',', '.'));
+    return SectionCard(
+      title: 'Timeline and map',
+      subtitle: 'Optional. A date puts the article on the Timeline; a place puts it on the Map.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: SyncedTextField(
+                  label: 'Start year',
+                  helper: 'Negative for BCE: -2560 is 2560 BCE.',
+                  value: _draft.whenStart?.toString() ?? '',
+                  enabled: editable,
+                  keyboardType: const TextInputType.numberWithOptions(signed: true),
+                  onChanged: (v) => _update(_draft.copyWith(whenStart: year(v))),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: SyncedTextField(
+                  label: 'End year (optional)',
+                  helper: 'For a span: a reign, a life, a war.',
+                  value: _draft.whenEnd?.toString() ?? '',
+                  enabled: editable,
+                  keyboardType: const TextInputType.numberWithOptions(signed: true),
+                  onChanged: (v) => _update(_draft.copyWith(whenEnd: year(v))),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          LocalizedField(
+            label: 'How to show the date (optional)',
+            value: _draft.whenLabel,
+            enabled: editable,
+            helper: 'e.g. "About 2560 BCE". Without it the years are shown.',
+            onChanged: (v) => _update(_draft.copyWith(whenLabel: v)),
+          ),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              Expanded(
+                child: SyncedTextField(
+                  label: 'Latitude',
+                  helper: '-90 (south) to 90 (north)',
+                  value: _draft.lat?.toString() ?? '',
+                  enabled: editable,
+                  keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
+                  onChanged: (v) => _update(_draft.copyWith(lat: degrees(v))),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: SyncedTextField(
+                  label: 'Longitude',
+                  helper: '-180 (west) to 180 (east)',
+                  value: _draft.lng?.toString() ?? '',
+                  enabled: editable,
+                  keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
+                  onChanged: (v) => _update(_draft.copyWith(lng: degrees(v))),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          LocalizedField(
+            label: 'Place name',
+            value: _draft.placeLabel,
+            enabled: editable,
+            helper: 'e.g. "Giza, Egypt". Shown on the map card and in the article.',
+            onChanged: (v) => _update(_draft.copyWith(placeLabel: v)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Typed links (app: How it connects, and the connections explorer).
+  Widget _connectionsCard(bool editable) => SectionCard(
+        title: 'How it connects',
+        subtitle: 'Typed links to other articles. The other article shows the opposite link '
+            '(Part of ↔ Includes), so add each link once, on either article.',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, c) in _draft.connections.indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 180,
+                      child: DropdownButtonFormField<String>(
+                        isExpanded: true,
+                        initialValue: connectionTypes.containsKey(c.type) ? c.type : null,
+                        decoration: const InputDecoration(isDense: true),
+                        items: [
+                          for (final MapEntry(:key, :value) in connectionTypes.entries)
+                            DropdownMenuItem(value: key, child: Text(value)),
+                        ],
+                        onChanged: editable
+                            ? (v) => _update(_draft.copyWith(
+                                  connections: [..._draft.connections]..[i] = c.copyWith(type: v ?? c.type),
+                                ))
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(_relatedTitles[c.articleId] ?? '${c.articleId} (not found)')),
+                    IconButton(
+                      tooltip: 'Remove link',
+                      onPressed: editable
+                          ? () => _update(_draft.copyWith(connections: [..._draft.connections]..removeAt(i)))
+                          : null,
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                onPressed: editable
+                    ? () async {
+                        final a = await pickArticle(context, title: 'Link to an article', exclude: {_draft.id});
+                        if (a == null) return;
+                        _relatedTitles = {..._relatedTitles, a.id: a.title.en};
+                        _update(_draft.copyWith(
+                          connections: [..._draft.connections, ConnectionDraft(type: 'relatedTo', articleId: a.id)],
+                        ));
+                      }
+                    : null,
+                icon: const Icon(Icons.add_link),
+                label: const Text('Add link'),
+              ),
+            ),
+          ],
+        ),
+      );
 
   Widget _relatedCard(bool editable) => SectionCard(
         title: 'Keep exploring',
@@ -629,3 +892,53 @@ class _Banner extends StatelessWidget {
         child: Padding(padding: const EdgeInsets.all(12), child: Text(text)),
       );
 }
+
+/// The last saves of this article, each loadable into the editor.
+class _HistoryCard extends ConsumerWidget {
+  const _HistoryCard({required this.articleId, required this.onRestore});
+  final String articleId;
+  final ValueChanged<Revision> onRestore;
+
+  static const _labels = {
+    'save': 'Saved',
+    'submitForReview': 'Sent for review',
+    'backToDraft': 'Back to draft',
+    'publish': 'Published',
+    'unpublish': 'Unpublished',
+    'archive': 'Archived',
+    'markReviewed': 'Marked reviewed',
+    'requestChanges': 'Changes requested',
+    'reject': 'Rejected',
+    'schedule': 'Scheduled',
+  };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final revisions = ref.watch(_revisionsProvider(articleId));
+    return SectionCard(
+      title: 'History',
+      subtitle: 'The last 20 saves. Load one to see or restore it; nothing changes until you save.',
+      child: switch (revisions) {
+        AsyncData(:final value) when value.isEmpty => const Text('No saved versions yet.'),
+        AsyncData(:final value) => Column(
+          children: [
+            for (final r in value)
+              ListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                title: Text('${_labels[r.action] ?? r.action} · ${formatDateTime(r.at)}'),
+                subtitle: Text(r.draft.title.en),
+                trailing: TextButton(onPressed: () => onRestore(r), child: const Text('Load')),
+              ),
+          ],
+        ),
+        AsyncError(:final error) => Text(errorMessage(error)),
+        _ => const LinearProgressIndicator(),
+      },
+    );
+  }
+}
+
+final _revisionsProvider = StreamProvider.autoDispose.family<List<Revision>, String>(
+  (ref, id) => ref.watch(articlesRepositoryProvider).watchRevisions(id),
+);

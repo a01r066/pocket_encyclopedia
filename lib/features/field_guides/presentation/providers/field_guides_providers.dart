@@ -26,10 +26,15 @@ final fieldGuidesRemoteProvider = Provider(
   ),
 );
 
+/// Whether guides can be saved for offline reading here (not on the web).
+const canSaveGuides = !kIsWeb;
+
 final guideStoreProvider = Provider<GuideStore>(
-  (ref) => FileGuideStore(
-    () async => Directory('${(await getApplicationSupportDirectory()).path}/field_guides'),
-  ),
+  (ref) => canSaveGuides
+      ? FileGuideStore(
+          () async => Directory('${(await getApplicationSupportDirectory()).path}/field_guides'),
+        )
+      : const NoGuideStore(),
 );
 
 final guideImagesProvider = Provider<GuideImages>((ref) => CacheManagerGuideImages());
@@ -169,6 +174,93 @@ class GuideDownloadsNotifier extends Notifier<GuideDownloadsState> {
     if (ref.mounted) state = state.copyWith(saved: rest);
   }
 
+  /// Saves one article (and its picture) for reading offline. Kept in a
+  /// reserved free guide, [offlineArticlesGuideId], so it uses the same
+  /// storage and offline reading as field guides. At most
+  /// [maxOfflineArticles]. Returns whether it worked.
+  Future<bool> saveArticle(String articleId) async {
+    final current = state.saved[offlineArticlesGuideId];
+    final ids = [...?current?.articleIds];
+    if (ids.contains(articleId)) return true;
+    if (ids.length >= maxOfflineArticles || state.progress.containsKey(offlineArticlesGuideId)) return false;
+    _progress(offlineArticlesGuideId, 0.1, clearFailed: true);
+    try {
+      final fresh = await ref.read(encyclopediaDataSourceProvider).getRawArticlesByIds([articleId]);
+      if (fresh.isEmpty) throw StateError('$articleId is not published');
+      final kept = [
+        for (final id in ids)
+          ?await _store.article(offlineArticlesGuideId, id),
+      ];
+      final url = _heroUrl(fresh.single);
+      if (url != null) {
+        try {
+          await _images.fetch(url);
+        } catch (_) {}
+      }
+      final articles = [...kept, ...fresh];
+      final saved = SavedGuide(
+        id: offlineArticlesGuideId,
+        title: '',
+        version: 1,
+        free: true,
+        articleIds: [for (final a in articles) a['id'] as String],
+        imageUrls: {...?current?.imageUrls, ?url}.toList(),
+        savedAt: ref.read(clockProvider)(),
+      );
+      await _store.put(saved, articles);
+      if (!ref.mounted) return true;
+      state = state.copyWith(
+        saved: {...state.saved, offlineArticlesGuideId: saved},
+        progress: {...state.progress}..remove(offlineArticlesGuideId),
+      );
+      return true;
+    } catch (_) {
+      if (ref.mounted) {
+        state = state.copyWith(
+          progress: {...state.progress}..remove(offlineArticlesGuideId),
+          failedId: offlineArticlesGuideId,
+        );
+      }
+      return false;
+    }
+  }
+
+  /// Removes one offline article; its picture goes unless a guide uses it.
+  Future<void> removeArticle(String articleId) async {
+    final current = state.saved[offlineArticlesGuideId];
+    if (current == null || !current.articleIds.contains(articleId)) return;
+    final ids = [...current.articleIds]..remove(articleId);
+    if (ids.isEmpty) return remove(offlineArticlesGuideId);
+    final kept = [
+      for (final id in ids)
+        ?await _store.article(offlineArticlesGuideId, id),
+    ];
+    final keptUrls = {for (final a in kept) ?_heroUrl(a)};
+    final saved = SavedGuide(
+      id: offlineArticlesGuideId,
+      title: '',
+      version: 1,
+      free: true,
+      articleIds: ids,
+      imageUrls: keptUrls.toList(),
+      savedAt: current.savedAt,
+    );
+    await _store.put(saved, kept);
+    final stillUsed = {
+      for (final g in state.saved.values)
+        if (g.id != offlineArticlesGuideId) ...g.imageUrls,
+      ...keptUrls,
+    };
+    for (final url in current.imageUrls) {
+      if (!stillUsed.contains(url)) {
+        try {
+          await _images.evict(url);
+        } catch (_) {}
+      }
+    }
+    if (ref.mounted) state = state.copyWith(saved: {...state.saved, offlineArticlesGuideId: saved});
+  }
+
   void clearFailure() {
     if (state.failedId != null) state = state.copyWith(clearFailed: true);
   }
@@ -187,6 +279,31 @@ class GuideDownloadsNotifier extends Notifier<GuideDownloadsState> {
     return url is String && url.isNotEmpty ? url : null;
   }
 }
+
+/// The reserved saved "guide" holding single articles saved for offline
+/// reading (not shown in the guides list).
+const offlineArticlesGuideId = '_offline-articles';
+
+/// How many single articles can be saved for offline reading.
+const maxOfflineArticles = 50;
+
+/// Ids of single articles saved for offline reading, newest last.
+final offlineArticleIdsProvider = Provider<List<String>>(
+  (ref) => ref.watch(guideDownloadsProvider.select((s) => s.saved[offlineArticlesGuideId]?.articleIds ?? const [])),
+);
+
+/// The saved copies, in the content language, newest first (Saved tab).
+final offlineArticlesProvider = FutureProvider.autoDispose<List<Article>>((ref) async {
+  final ids = ref.watch(offlineArticleIdsProvider);
+  final store = ref.watch(guideStoreProvider);
+  final source = ref.watch(encyclopediaDataSourceProvider);
+  final out = <Article>[];
+  for (final id in ids.reversed) {
+    final raw = await store.article(offlineArticlesGuideId, id);
+    if (raw != null) out.add(source.articleFromRaw(raw).toEntity());
+  }
+  return out;
+});
 
 final guideDownloadsProvider =
     NotifierProvider<GuideDownloadsNotifier, GuideDownloadsState>(GuideDownloadsNotifier.new);

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Replaced by `flutter build web --base-href` when not served from "/". -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pocket Encyclopedia: illustrated, carefully reviewed articles for curious kids and the grown-ups who read with them. In English and Vietnamese.">
+  <meta name="theme-color" content="#F8F7F3">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pocket Encyclopedia">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Pocket Encyclopedia</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* Paper background and a quiet loading line until Flutter paints. */
+    html, body { margin: 0; background: #F8F7F3; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; font: 16px system-ui, sans-serif; color: #5E6A73; }
+    #loading img { width: 72px; height: 72px; border-radius: 16px; display: block; margin: 0 auto 12px; }
+  </style>
+</head>
+<body>
+  <div id="loading" aria-live="polite">
+    <div><img src="icons/Icon-192.png" alt=""><span>Pocket Encyclopedia</span></div>
+  </div>
+  <noscript>Please turn on JavaScript to read Pocket Encyclopedia.</noscript>
+  <script>
+    // Remove the loading screen once Flutter has drawn its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (el) el.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

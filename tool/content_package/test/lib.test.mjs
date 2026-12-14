@@ -115,3 +115,84 @@ test('builds the package registry entry the admin portal lists', () => {
   assert.equal(entry.data.sourceId, 'pocket-original');
   assert.equal(entry.data.published, true);
 });
+
+describe('v2.2 fields', () => {
+  test('blocks, kinds, subtitles, links and picture rights reach Firestore', () => {
+    const docs = toFirestoreDocs(loadPackage(EXAMPLE), { imageUrls: { 'images/rainbow.png': 'https://img/r.png' } });
+    const rainbows = docs.articles.find((a) => a.id === 'rainbows').data;
+    assert.equal(rainbows.contentType, 'concept');
+    assert.equal(rainbows.subtitle, 'Sunlight, raindrops and a band of colours');
+    assert.equal(rainbows.i18n.vi.subtitle, 'Ánh nắng, giọt mưa và một dải màu sắc');
+    assert.deepEqual(rainbows.sections[1].blocks, [
+      { id: 'look-tip', type: 'callout', tone: 'tip', title: 'Try it', text: 'Stand with the sun behind you and look towards the rain.' },
+    ]);
+    assert.deepEqual(rainbows.i18n.vi.sections[1].blocks, [{ title: 'Thử xem', text: 'Đứng quay lưng về phía mặt trời và nhìn về phía cơn mưa.' }]);
+    assert.deepEqual(rainbows.connections, [{ type: 'relatedTo', articleId: 'clouds' }]);
+    assert.deepEqual(rainbows.connectionIds, ['clouds']);
+    const clouds = docs.articles.find((a) => a.id === 'clouds').data;
+    assert.deepEqual(clouds.sections[1].blocks[0].items.length, 3);
+    assert.equal(clouds.i18n.vi.sections[1].blocks[0].items[0], 'Mây tích: bồng bềnh như bông');
+    assert.equal('ordered' in clouds.i18n.vi.sections[1].blocks[0], false);
+    assert.equal(docs.media.length, 1);
+    assert.equal(docs.media[0].data.licence, 'original');
+    assert.equal(docs.media[0].data.url, 'https://img/r.png');
+    assert.match(docs.media[0].data.path, /^content\/example-2026-12\/images\/rainbow\.png$/);
+    assert.ok(docs.media[0].data.bytes > 0);
+  });
+
+  test('tables, timelines, dates, places and sub-subjects', () => {
+    const pkg = variant('articles/clouds.json', (a) => {
+      a.when = { start: -350, end: -340, label: { en: 'About 350 BCE', vi: 'Khoảng năm 350 TCN' } };
+      a.place = { lat: 37.97, lng: 23.72, label: { en: 'Athens', vi: 'Athens' } };
+      a.sections[0].blocks = [
+        { type: 'table', columns: [{ en: 'Cloud' }, { en: 'Height' }], rows: [[{ en: 'Cirrus' }, { en: 'High' }]] },
+        { type: 'timeline', items: [{ date: { en: '1803' }, title: { en: 'Cloud names' } }] },
+      ];
+    });
+    assert.deepEqual(validatePackage(pkg).errors, []);
+    const clouds = toFirestoreDocs(pkg).articles.find((a) => a.id === 'clouds').data;
+    assert.deepEqual(clouds.when, { start: -350, end: -340, label: 'About 350 BCE' });
+    assert.equal(clouds.i18n.vi.when.label, 'Khoảng năm 350 TCN');
+    assert.deepEqual(clouds.place, { lat: 37.97, lng: 23.72, label: 'Athens' });
+    assert.deepEqual(clouds.sections[0].blocks[0], { id: 'b1', type: 'table', columns: ['Cloud', 'Height'], rows: [{ cells: ['Cirrus', 'High'] }] });
+    assert.deepEqual(clouds.sections[0].blocks[1].items, [{ date: '1803', title: 'Cloud names' }]);
+
+    const withChild = variant('categories.json', (cats) => {
+      cats.push({ id: 'storms', parentId: cats[0].id, title: { en: 'Storms' }, icon: 'earth', accent: '#336699' });
+    });
+    assert.deepEqual(validatePackage(withChild).errors, []);
+    assert.equal(toFirestoreDocs(withChild).categories.find((c) => c.id === 'storms').data.parentId, withChild.categories[0].id);
+  });
+
+  test('new mistakes get clear messages', () => {
+    const cases = [
+      ['articles/rainbows.json', (a) => { a.hero.licence = 'found-online'; }, /hero\.licence: one of/],
+      ['articles/rainbows.json', (a) => { a.hero.licence = 'cc-by'; delete a.hero.credit; }, /credit: required for licence "cc-by"/],
+      ['articles/rainbows.json', (a) => { a.hero.sourceUrl = 'http://x'; }, /sourceUrl: must start with https/],
+      ['articles/rainbows.json', (a) => { a.contentType = 'robot'; }, /contentType: one of/],
+      ['articles/rainbows.json', (a) => { a.sections[0].body.en += ' [^nasa]'; }, /cites "nasa", which no source has/],
+      ['articles/rainbows.json', (a) => { a.sections[0].blocks = [{ type: 'poem', text: { en: 'x' } }]; }, /blocks\[0\]\.type: one of/],
+      ['articles/rainbows.json', (a) => { a.sections[0].blocks = [{ type: 'table', columns: [{ en: 'A' }], rows: [[{ en: '1' }, { en: '2' }]] }]; }, /one cell per column/],
+      ['articles/rainbows.json', (a) => { a.when = { start: 1900.5 }; }, /when\.start: a whole year/],
+      ['articles/rainbows.json', (a) => { a.place = { lat: 100, lng: 0 }; }, /place: lat -90/],
+      ['articles/rainbows.json', (a) => { a.connections = [{ type: 'likes', articleId: 'clouds' }]; }, /connections\[0\]\.type: one of/],
+      ['articles/rainbows.json', (a) => { a.connections = [{ type: 'partOf', articleId: 'rainbows' }]; }, /links to itself/],
+      ['categories.json', (c) => { c[0].parentId = c[0].id; }, /can't be itself/],
+      ['categories.json', (c) => { c[0].parentId = 'ghost'; }, /unknown subject "ghost"/],
+    ];
+    for (const [file, edit, pattern] of cases) {
+      assert.match(errorsOf(variant(file, edit)), pattern, `${file}: ${pattern}`);
+    }
+  });
+
+  test('cited sources pass; uncited ones only warn', () => {
+    const pkg = variant('articles/rainbows.json', (a) => {
+      a.sources = [{ id: 'met', title: 'Met Office' }, { id: 'spare', title: 'Spare' }];
+      a.sections[0].body.en += ' [^met]';
+    });
+    const { errors, warnings } = validatePackage(pkg);
+    assert.deepEqual(errors, []);
+    assert.ok(warnings.some((w) => /"spare" is never cited/.test(w)));
+    assert.deepEqual(toFirestoreDocs(pkg).articles.find((a) => a.id === 'rainbows').data.sources[0], { id: 'met', title: 'Met Office' });
+  });
+});

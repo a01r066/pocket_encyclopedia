@@ -1,4 +1,5 @@
 import '../../../core/model/slug.dart';
+import '../data/block_codec.dart';
 import 'article_draft.dart';
 
 enum CheckLevel {
@@ -40,6 +41,27 @@ List<Check> checkArticle(ArticleDraft a, {required bool isNew, Set<String>? cate
     add(CheckLevel.error, 'Category "${a.categoryId}" doesn\'t exist.');
   }
 
+  if (a.whenStart == null && (a.whenEnd != null || a.whenLabel.enValue.isNotEmpty)) {
+    add(CheckLevel.error, 'Timeline: give a start year (negative for BCE), or clear the date.');
+  }
+  if (a.whenStart != null && a.whenEnd != null && a.whenEnd! < a.whenStart!) {
+    add(CheckLevel.error, 'Timeline: the end year comes before the start year.');
+  }
+  if ((a.lat == null) != (a.lng == null)) {
+    add(CheckLevel.error, 'Map: give both latitude and longitude, or neither.');
+  } else if (a.lat != null && (a.lat!.abs() > 90 || a.lng!.abs() > 180)) {
+    add(CheckLevel.error, 'Map: latitude is -90 to 90 and longitude -180 to 180.');
+  }
+  if (a.lat != null && a.placeLabel.enValue.isEmpty) {
+    add(CheckLevel.warning, 'Map: name the place (e.g. "Giza, Egypt") so the map card and list read well.');
+  }
+
+  final links = <(String, String)>{};
+  for (final c in a.connections) {
+    if (c.articleId == a.id) add(CheckLevel.warning, 'How it connects: an article can\'t link to itself (it is skipped).');
+    if (!links.add((c.type, c.articleId))) add(CheckLevel.warning, 'How it connects: the same link is there twice (saved once).');
+  }
+
   if (a.summary.enValue.isEmpty) add(CheckLevel.blocksPublish, 'Add an English summary.');
   if (a.sections.isEmpty) add(CheckLevel.blocksPublish, 'Add at least one section.');
   for (final (i, s) in a.sections.indexed) {
@@ -77,9 +99,54 @@ List<Check> checkArticle(ArticleDraft a, {required bool isNew, Set<String>? cate
     }
   }
 
+  // Citations: `[^id]` markers must name a source with that id.
+  final sourceIds = <String>{};
+  for (final (i, src) in a.sources.indexed) {
+    final id = src.id.trim();
+    if (id.isEmpty) continue;
+    if (!_sourceId.hasMatch(id)) {
+      add(CheckLevel.error, 'Source ${i + 1}: id may use letters, digits, - and _ (up to 40).');
+    } else if (!sourceIds.add(id)) {
+      add(CheckLevel.error, 'Two sources share the id "$id".');
+    }
+  }
+  final cited = <String>{};
+  for (final lang in ['en', 'vi']) {
+    for (final m in _citation.allMatches(textIn(lang))) {
+      final id = m.group(1)!;
+      cited.add(id);
+      if (!sourceIds.contains(id)) {
+        add(CheckLevel.blocksPublish, 'Citation [^$id] in the ${lang == 'en' ? 'English' : 'Vietnamese'} text names no source.');
+      }
+    }
+  }
+  for (final id in sourceIds.difference(cited)) {
+    add(CheckLevel.warning, 'Source "$id" is never cited in the text.');
+  }
+
+  // Blocks must be complete to show in the app.
+  for (final (i, s) in a.sections.indexed) {
+    for (final (j, b) in s.blocks.indexed) {
+      final name = 'Section ${i + 1}, block ${j + 1} (${blockTypes[b.type] ?? b.type})';
+      for (final p in BlockCodec.problems(b, 'en')) {
+        add(CheckLevel.blocksPublish, '$name $p.');
+      }
+      if (!BlockCodec.missingVi(b)) {
+        for (final p in BlockCodec.problems(b, 'vi')) {
+          add(CheckLevel.warning, '$name in Vietnamese $p.');
+        }
+      }
+    }
+  }
+  if (!contentTypes.containsKey(a.contentType)) {
+    add(CheckLevel.error, 'Unknown article type "${a.contentType}".');
+  }
+
   final untranslated = <String>[
     if (a.title.missingVi) 'title',
     if (a.summary.missingVi) 'summary',
+    if (a.subtitle.missingVi) 'subtitle',
+    if (a.sections.any((s) => s.blocks.any(BlockCodec.missingVi))) 'blocks',
     for (final (i, s) in a.sections.indexed)
       if (s.heading.missingVi || s.body.missingVi) 'section ${i + 1}',
     if (a.hero.altText.missingVi) 'picture description',
@@ -90,11 +157,37 @@ List<Check> checkArticle(ArticleDraft a, {required bool isNew, Set<String>? cate
   if (untranslated.isNotEmpty) {
     add(CheckLevel.warning, 'Not translated to Vietnamese: ${untranslated.join(', ')}.');
   }
+  if (!isFullyTranslated(a)) {
+    add(CheckLevel.warning,
+        'Readers using Vietnamese see this article in English (with a note) until its title, summary and every section are translated.');
+  }
   if (a.sourceId != null && a.creditLine.enValue.isEmpty) {
     add(CheckLevel.warning, 'This article has a content source but no credit line.');
   }
   return out;
 }
+
+final _citation = RegExp(r'\[\^([A-Za-z0-9_-]{1,40})\]');
+final _sourceId = RegExp(r'^[A-Za-z0-9_-]{1,40}$');
+
+/// Article types the app knows (ContentType in the app).
+const contentTypes = {
+  'article': 'Article',
+  'person': 'Person',
+  'place': 'Place',
+  'event': 'Event',
+  'concept': 'Idea or concept',
+  'organization': 'Group or organization',
+  'species': 'Living thing (species)',
+};
+
+/// The app's rule for showing an article in Vietnamese (localized_json.dart
+/// `isArticleTranslated`): title, summary and every section's heading and
+/// text are translated. Otherwise Vietnamese readers get the English.
+bool isFullyTranslated(ArticleDraft a) =>
+    a.title.viValue.isNotEmpty &&
+    a.summary.viValue.isNotEmpty &&
+    a.sections.every((s) => s.heading.viValue.isNotEmpty && s.body.viValue.isNotEmpty);
 
 extension ChecksX on List<Check> {
   bool get canSave => !any((c) => c.level == CheckLevel.error);

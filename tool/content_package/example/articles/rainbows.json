@@ -3,9 +3,14 @@
   "categoryId": "weather",
   "status": "published",
   "readingMinutes": 2,
+  "contentType": "concept",
   "title": {
     "en": "Rainbows",
     "vi": "Cầu vồng"
+  },
+  "subtitle": {
+    "en": "Sunlight, raindrops and a band of colours",
+    "vi": "Ánh nắng, giọt mưa và một dải màu sắc"
   },
   "summary": {
     "en": "A rainbow appears when sunlight shines through raindrops and splits into a band of colours.",
@@ -62,7 +67,8 @@
           "vi": "Phải có giọt mưa trong không khí phía trước mặt thì bạn mới thấy được cầu vồng."
         }
       }
-    ]
+    ],
+    "licence": "original"
   },
   "sections": [
     {
@@ -87,7 +93,22 @@
       "body": {
         "en": "To see a rainbow, stand with the Sun behind you and rain in front of you. A rainbow is really a full circle, but the ground usually hides the bottom part. From an aeroplane you can sometimes see the whole ring.",
         "vi": "Muốn thấy cầu vồng, hãy đứng quay lưng về phía Mặt Trời và nhìn về phía có mưa. Cầu vồng thật ra là một vòng tròn trọn vẹn, nhưng mặt đất thường che mất phần dưới. Từ trên máy bay, đôi khi ta có thể thấy cả vòng tròn."
-      }
+      },
+      "blocks": [
+        {
+          "id": "look-tip",
+          "type": "callout",
+          "tone": "tip",
+          "title": {
+            "en": "Try it",
+            "vi": "Thử xem"
+          },
+          "text": {
+            "en": "Stand with the sun behind you and look towards the rain.",
+            "vi": "Đứng quay lưng về phía mặt trời và nhìn về phía cơn mưa."
+          }
+        }
+      ]
     },
     {
       "heading": {
@@ -146,6 +167,12 @@
   ],
   "relatedIds": [
     "clouds"
+  ],
+  "connections": [
+    {
+      "type": "relatedTo",
+      "articleId": "clouds"
+    }
   ],
   "sources": [
     {

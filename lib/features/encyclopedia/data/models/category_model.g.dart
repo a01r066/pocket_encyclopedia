@@ -14,6 +14,7 @@ _CategoryModel _$CategoryModelFromJson(Map<String, dynamic> json) =>
       icon: json['icon'] as String? ?? 'other',
       accent: json['accent'] as String? ?? '#3D6B7D',
       order: (json['order'] as num?)?.toInt() ?? 0,
+      parentId: json['parentId'] as String?,
     );
 
 Map<String, dynamic> _$CategoryModelToJson(_CategoryModel instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$CategoryModelToJson(_CategoryModel instance) =>
       'icon': instance.icon,
       'accent': instance.accent,
       'order': instance.order,
+      'parentId': ?instance.parentId,
     };

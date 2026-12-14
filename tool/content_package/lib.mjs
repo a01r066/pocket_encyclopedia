@@ -9,6 +9,16 @@ export const ICONS = new Set(['space', 'earth', 'living_world', 'human_body', 'h
 export const STATUSES = new Set(['draft', 'published', 'archived']);
 export const IMAGE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+// Same lists as the app (article_blocks.dart, connection.dart) and the
+// portal's media library (media_repository.dart).
+export const CONTENT_TYPES = new Set(['article', 'person', 'place', 'event', 'concept', 'organization', 'species']);
+export const BLOCK_TYPES = new Set(['quote', 'list', 'callout', 'infobox', 'table', 'timeline']);
+export const CALLOUT_TONES = new Set(['info', 'tip', 'warning']);
+export const CONNECTION_TYPES = new Set(['partOf', 'includes', 'causes', 'causedBy', 'influenced', 'influencedBy',
+  'createdBy', 'created', 'locatedIn', 'locationOf', 'relatedTo']);
+export const LICENCES = new Set(['original', 'licensed', 'cc0', 'public-domain', 'cc-by', 'cc-by-sa']);
+export const CREDIT_REQUIRED = new Set(['licensed', 'cc-by', 'cc-by-sa']);
+const CITATION = /\[\^([A-Za-z0-9_-]{1,40})\]/g;
 const ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
 // ---------------------------------------------------------------- loading
@@ -77,6 +87,78 @@ const containsWord = (text, term) => {
  * @returns {{errors: string[], warnings: string[]}}
  * opts.existingCategoryIds: ids already in Firestore (allowed as categoryId).
  */
+function validateBlock(where, b, loc, errors) {
+  if (!BLOCK_TYPES.has(b?.type)) {
+    errors.push(`${where}.type: one of ${[...BLOCK_TYPES].join(', ')}`);
+    return;
+  }
+  switch (b.type) {
+    case 'quote':
+      loc(`${where}.text`, b.text);
+      loc(`${where}.attribution`, b.attribution, { required: false });
+      break;
+    case 'callout':
+      if (b.tone !== undefined && !CALLOUT_TONES.has(b.tone)) errors.push(`${where}.tone: info, tip or warning`);
+      loc(`${where}.title`, b.title, { required: false });
+      loc(`${where}.text`, b.text);
+      break;
+    case 'list':
+      if (!Array.isArray(b.items) || !b.items.length) errors.push(`${where}.items: at least one`);
+      (b.items ?? []).forEach((x, i) => loc(`${where}.items[${i}]`, x));
+      break;
+    case 'infobox':
+      loc(`${where}.title`, b.title, { required: false });
+      if (!Array.isArray(b.items) || !b.items.length) errors.push(`${where}.items: at least one`);
+      (b.items ?? []).forEach((x, i) => { loc(`${where}.items[${i}].label`, x.label); loc(`${where}.items[${i}].value`, x.value); });
+      break;
+    case 'table':
+      loc(`${where}.caption`, b.caption, { required: false });
+      if (!Array.isArray(b.columns) || !b.columns.length) errors.push(`${where}.columns: at least one`);
+      (b.columns ?? []).forEach((x, i) => loc(`${where}.columns[${i}]`, x));
+      if (!Array.isArray(b.rows) || !b.rows.length) errors.push(`${where}.rows: at least one`);
+      (b.rows ?? []).forEach((r, i) => {
+        if (!Array.isArray(r) || r.length !== (b.columns ?? []).length) errors.push(`${where}.rows[${i}]: one cell per column`);
+        else r.forEach((x, j) => loc(`${where}.rows[${i}][${j}]`, x));
+      });
+      break;
+    case 'timeline':
+      if (!Array.isArray(b.items) || !b.items.length) errors.push(`${where}.items: at least one`);
+      (b.items ?? []).forEach((x, i) => {
+        loc(`${where}.items[${i}].date`, x.date);
+        loc(`${where}.items[${i}].title`, x.title);
+        loc(`${where}.items[${i}].text`, x.text, { required: false });
+      });
+      break;
+  }
+}
+
+/**
+ * A block in one language, in the shape the app reads (article_blocks.dart).
+ * English carries everything; other languages only the text (an overlay).
+ */
+export function blockFor(b, lang, index) {
+  const t = (v) => (lang === 'en' ? en(v) : tr(v, lang));
+  const main = lang === 'en';
+  const base = main ? { id: b.id ?? `b${index + 1}`, type: b.type } : {};
+  switch (b.type) {
+    case 'quote':
+      return prune({ ...base, text: t(b.text), attribution: t(b.attribution) });
+    case 'callout':
+      return prune({ ...base, tone: main ? (b.tone ?? 'info') : undefined, title: t(b.title), text: t(b.text) });
+    case 'list':
+      return prune({ ...base, ordered: main ? b.ordered === true : undefined, items: b.items.map(t) });
+    case 'infobox':
+      return prune({ ...base, title: t(b.title), items: b.items.map((x) => prune({ label: t(x.label), value: t(x.value) })) });
+    case 'table':
+      // Rows as maps: Firestore can't store arrays inside arrays.
+      return prune({ ...base, caption: t(b.caption), columns: b.columns.map(t), rows: b.rows.map((r) => ({ cells: r.map(t) })) });
+    case 'timeline':
+      return prune({ ...base, items: b.items.map((x) => prune({ date: t(x.date), title: t(x.title), text: t(x.text) })) });
+    default:
+      return undefined;
+  }
+}
+
 export function validatePackage(pkg, opts = {}) {
   const errors = [];
   const warnings = [];
@@ -123,6 +205,17 @@ export function validatePackage(pkg, opts = {}) {
     loc(`${where}.description`, c.description, { required: false });
     if (!ICONS.has(c.icon)) errors.push(`${where}.icon: one of ${[...ICONS].join(', ')}`);
     if (!/^#[0-9a-f]{6}$/i.test(c.accent ?? '')) errors.push(`${where}.accent: use #RRGGBB`);
+  });
+  pkg.categories.forEach((c, i) => {
+    if (c.parentId === undefined) return;
+    const where = `categories[${i}] (${c.id ?? '?'})`;
+    const parent = pkg.categories.find((p) => p.id === c.parentId);
+    if (c.parentId === c.id) errors.push(`${where}.parentId: can't be itself`);
+    else if (parent?.parentId) errors.push(`${where}.parentId: "${c.parentId}" is itself a sub-subject (one level only)`);
+    else if (!parent) {
+      if (opts.allowExistingCategories) warnings.push(`${where}.parentId: "${c.parentId}" must already exist in Firestore as a top-level subject`);
+      else errors.push(`${where}.parentId: unknown subject "${c.parentId}"`);
+    }
   });
 
   // Articles.
@@ -171,6 +264,66 @@ export function validatePackage(pkg, opts = {}) {
         if (!(l.x >= 0 && l.x <= 1 && l.y >= 0 && l.y <= 1)) errors.push(`${where}.hero.labels[${i}]: x and y must be 0–1`);
       });
     }
+
+    if (a.hero) {
+      if (!LICENCES.has(a.hero.licence)) {
+        errors.push(`${where}.hero.licence: one of ${[...LICENCES].join(', ')} (every picture needs its rights recorded)`);
+      } else if (CREDIT_REQUIRED.has(a.hero.licence) && !en(a.hero.credit)) {
+        errors.push(`${where}.hero.credit: required for licence "${a.hero.licence}"`);
+      }
+      if (a.hero.sourceUrl !== undefined && !/^https:\/\//.test(a.hero.sourceUrl)) {
+        errors.push(`${where}.hero.sourceUrl: must start with https://`);
+      }
+    }
+
+    if (a.contentType !== undefined && !CONTENT_TYPES.has(a.contentType)) {
+      errors.push(`${where}.contentType: one of ${[...CONTENT_TYPES].join(', ')}`);
+    }
+    loc(`${where}.subtitle`, a.subtitle, { required: false });
+
+    // Citations: [^id] in section text must name one of the sources.
+    const sourceIds = new Set((a.sources ?? []).map((s) => s.id).filter(Boolean));
+    const cited = new Set();
+    (a.sections ?? []).forEach((s, i) => {
+      for (const field of ['body', 'juniorBody']) {
+        for (const [lang, text] of Object.entries(s[field] ?? {})) {
+          for (const m of String(text).matchAll(CITATION)) {
+            cited.add(m[1]);
+            if (!sourceIds.has(m[1])) errors.push(`${where}.sections[${i}].${field}.${lang}: cites "${m[1]}", which no source has as its id`);
+          }
+        }
+      }
+      (s.blocks ?? []).forEach((b, j) => validateBlock(`${where}.sections[${i}].blocks[${j}]`, b, loc, errors));
+    });
+    for (const id of sourceIds) {
+      if (!cited.has(id)) warnings.push(`${where}.sources: "${id}" is never cited`);
+    }
+    const seenSourceIds = new Set();
+    (a.sources ?? []).forEach((s, i) => {
+      if (s.id === undefined) return;
+      if (!/^[A-Za-z0-9_-]{1,40}$/.test(s.id)) errors.push(`${where}.sources[${i}].id: letters, digits, - and _ only`);
+      if (seenSourceIds.has(s.id)) errors.push(`${where}.sources[${i}].id: "${s.id}" is used twice`);
+      seenSourceIds.add(s.id);
+    });
+
+    if (a.when !== undefined) {
+      const { start, end } = a.when ?? {};
+      if (!Number.isInteger(start)) errors.push(`${where}.when.start: a whole year (negative for BCE)`);
+      if (end !== undefined && (!Number.isInteger(end) || end < start)) errors.push(`${where}.when.end: a year not before start`);
+      loc(`${where}.when.label`, a.when?.label, { required: false });
+    }
+    if (a.place !== undefined) {
+      const { lat, lng } = a.place ?? {};
+      if (typeof lat !== 'number' || Math.abs(lat) > 90 || typeof lng !== 'number' || Math.abs(lng) > 180) {
+        errors.push(`${where}.place: lat -90…90 and lng -180…180`);
+      }
+      loc(`${where}.place.label`, a.place?.label, { required: false });
+    }
+    (a.connections ?? []).forEach((c, i) => {
+      if (!CONNECTION_TYPES.has(c.type)) errors.push(`${where}.connections[${i}].type: one of ${[...CONNECTION_TYPES].join(', ')}`);
+      if (c.articleId === a.id) errors.push(`${where}.connections[${i}]: links to itself`);
+      else if (!articleIds.has(c.articleId)) warnings.push(`${where}.connections[${i}]: "${c.articleId}" is not in this package (fine if it is already in Firestore)`);
+    });
 
     (a.keyFacts ?? []).forEach((f, i) => {
       loc(`${where}.keyFacts[${i}].label`, f.label);
@@ -276,6 +429,7 @@ export function toFirestoreDocs(pkg, { imageUrls = {}, publish = false } = {}) {
     id: c.id,
     data: prune({
       title: en(c.title), description: en(c.description) ?? '', icon: c.icon, accent: c.accent, order: c.order ?? 0,
+      parentId: c.parentId,
       ...stamp,
       i18n: Object.fromEntries(langs.map((l) => [l, prune({ title: tr(c.title, l), description: tr(c.description, l) })])),
     }),
@@ -291,15 +445,21 @@ export function toFirestoreDocs(pkg, { imageUrls = {}, publish = false } = {}) {
     } : undefined;
     const i18n = Object.fromEntries(langs.map((l) => [l, prune({
       title: tr(a.title, l),
+      subtitle: tr(a.subtitle, l),
       summary: tr(a.summary, l),
       juniorSummary: tr(a.juniorSummary, l),
       creditLine: tr(m.source.creditLine, l),
+      when: a.when?.label ? { label: tr(a.when.label, l) } : undefined,
+      place: a.place?.label ? { label: tr(a.place.label, l) } : undefined,
       hero: a.hero ? {
         altText: tr(a.hero.altText, l),
         credit: tr(a.hero.credit, l),
         labels: (a.hero.labels ?? []).map((x) => ({ text: tr(x.text, l), detail: tr(x.detail, l) })),
       } : undefined,
-      sections: (a.sections ?? []).map((s) => ({ heading: tr(s.heading, l), body: tr(s.body, l), juniorBody: tr(s.juniorBody, l) })),
+      sections: (a.sections ?? []).map((s) => ({
+        heading: tr(s.heading, l), body: tr(s.body, l), juniorBody: tr(s.juniorBody, l),
+        blocks: s.blocks?.length ? s.blocks.map((b, j) => blockFor(b, l, j)) : undefined,
+      })),
       keyFacts: (a.keyFacts ?? []).map((f) => ({ label: tr(f.label, l), value: tr(f.value, l) })),
       glossary: (a.glossary ?? []).map((g) => ({ term: tr(g.term, l), definition: tr(g.definition, l) })),
     })]));
@@ -314,12 +474,26 @@ export function toFirestoreDocs(pkg, { imageUrls = {}, publish = false } = {}) {
         readingMinutes: a.readingMinutes ?? Math.max(1, Math.round((a.sections ?? []).length * 0.8)),
         summary: en(a.summary),
         juniorSummary: en(a.juniorSummary),
+        contentType: a.contentType && a.contentType !== 'article' ? a.contentType : undefined,
+        subtitle: en(a.subtitle),
         hero,
-        sections: (a.sections ?? []).map((s) => ({ heading: en(s.heading), body: en(s.body), juniorBody: en(s.juniorBody) })),
+        sections: (a.sections ?? []).map((s) => ({
+          heading: en(s.heading), body: en(s.body), juniorBody: en(s.juniorBody),
+          blocks: s.blocks?.length ? s.blocks.map((b, j) => blockFor(b, 'en', j)) : undefined,
+        })),
         keyFacts: (a.keyFacts ?? []).map((f) => ({ label: en(f.label), value: en(f.value) })),
         glossary: (a.glossary ?? []).map((g) => ({ term: en(g.term), definition: en(g.definition) })),
         relatedIds: a.relatedIds ?? [],
-        sources: (a.sources ?? []).map((s) => ({ title: s.title, url: s.url })),
+        sources: (a.sources ?? []).map((s) => ({ id: s.id, title: s.title, url: s.url })),
+        when: a.when ? { start: a.when.start, end: a.when.end, label: en(a.when.label) } : undefined,
+        // 4 decimals (about 10 m), as the portal stores them.
+        place: a.place ? { lat: Math.round(a.place.lat * 1e4) / 1e4, lng: Math.round(a.place.lng * 1e4) / 1e4, label: en(a.place.label) } : undefined,
+        connections: a.connections?.length
+          ? a.connections.filter((c) => c.articleId !== a.id).map((c) => ({ type: c.type, articleId: c.articleId }))
+          : undefined,
+        connectionIds: a.connections?.length
+          ? [...new Set(a.connections.filter((c) => c.articleId !== a.id).map((c) => c.articleId))]
+          : undefined,
         searchTerms: searchTerms(
           allLangs.map((l) => tr(a.title, l)),
           allLangs.flatMap((l) => a.keywords?.[l] ?? []),
@@ -356,6 +530,31 @@ export function toFirestoreDocs(pkg, { imageUrls = {}, publish = false } = {}) {
     };
   });
 
+  // Picture rights for the media library (one entry per image file).
+  const media = [];
+  const seenImages = new Set();
+  for (const a of pkg.articles) {
+    const rel = a.hero?.image;
+    if (!rel || seenImages.has(rel)) continue;
+    seenImages.add(rel);
+    const file = imagePath(pkg, rel);
+    media.push({
+      id: `${m.packageId}--${rel.replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '')}`.slice(0, 150),
+      data: prune({
+        url: imageUrls[rel] ?? null,
+        path: storagePathFor(pkg, rel),
+        contentType: IMAGE_TYPES[extname(rel).toLowerCase()],
+        bytes: file && existsSync(file) ? statSync(file).size : 0,
+        title: (en(a.title) ?? rel).slice(0, 200),
+        alt: (en(a.hero.altText) ?? '').slice(0, 500),
+        credit: (en(a.hero.credit) ?? '').slice(0, 300),
+        licence: a.hero.licence,
+        sourceUrl: a.hero.sourceUrl ?? '',
+        packageId: m.packageId,
+      }),
+    });
+  }
+
   // Registry entry the admin portal lists (Sources & packages page).
   const pkgDoc = prune({
     packageId: m.packageId,
@@ -375,7 +574,7 @@ export function toFirestoreDocs(pkg, { imageUrls = {}, publish = false } = {}) {
   return {
     source: { id: m.source.id, data: source },
     package: { id: m.packageId, data: pkgDoc },
-    categories, articles, quizzes,
+    categories, articles, quizzes, media,
   };
 }
 

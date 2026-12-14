@@ -1,15 +1,23 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/encyclopedia/presentation/pages/connections_page.dart';
+import '../../features/atlas/presentation/pages/map_page.dart';
+import '../../features/atlas/presentation/pages/timeline_page.dart';
 import '../../features/about/presentation/pages/about_page.dart';
 import '../../features/auth/presentation/pages/account_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/providers/auth_providers.dart';
 import '../../features/bookmarks/presentation/pages/bookmarks_page.dart';
+import '../../features/collections/presentation/pages/collections_pages.dart';
 import '../../features/encyclopedia/presentation/pages/article_page.dart';
 import '../../features/encyclopedia/presentation/pages/category_page.dart';
+import '../../features/encyclopedia/presentation/pages/discover_page.dart';
 import '../../features/encyclopedia/presentation/pages/explore_page.dart';
+import '../../features/explore/domain/explore_models.dart';
+import '../../features/explore/presentation/pages/explore_section_page.dart';
 import '../../features/field_guides/presentation/pages/field_guide_page.dart';
 import '../../features/field_guides/presentation/pages/field_guides_page.dart';
 import '../../features/paths/presentation/pages/path_page.dart';
@@ -17,6 +25,10 @@ import '../../features/pictures/presentation/pages/find_it_page.dart';
 import '../../features/pictures/presentation/pages/picture_page.dart';
 import '../../features/pictures/presentation/pages/pictures_page.dart';
 import '../../features/premium/presentation/pages/premium_page.dart';
+import '../../features/profile/domain/profile_sections.dart';
+import '../../features/profile/presentation/pages/legal_page.dart';
+import '../../features/profile/presentation/pages/profile_page.dart';
+import '../../features/profile/presentation/pages/settings_pages.dart';
 import '../../features/premium/presentation/widgets/premium_entry.dart';
 import '../../features/profiles/presentation/pages/profiles_page.dart';
 import '../../features/progress/presentation/pages/family_report_page.dart';
@@ -35,7 +47,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   final router = GoRouter(
     navigatorKey: _rootKey,
-    initialLocation: Routes.explore,
+    initialLocation: Routes.discover,
     refreshListenable: authTick,
     redirect: (context, state) {
       final auth = ref.read(authStateChangesProvider);
@@ -56,9 +68,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      // The bare site root (web) lands on Discover.
+      GoRoute(path: '/', redirect: (_, _) => Routes.discover),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => ShellScaffold(shell: shell),
         branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.discover,
+              builder: (_, _) => const DiscoverPage(),
+            ),
+          ]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.explore,
@@ -68,6 +88,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                   path: 'category/:categoryId',
                   builder: (_, state) => CategoryPage(
                     categoryId: state.pathParameters['categoryId']!,
+                  ),
+                ),
+                GoRoute(
+                  path: ':section',
+                  redirect: (_, state) =>
+                      ExploreSection.fromWire(state.pathParameters['section']) == null
+                      ? Routes.explore
+                      : null,
+                  builder: (_, state) => ExploreSectionPage(
+                    section: ExploreSection.fromWire(state.pathParameters['section'])!,
                   ),
                 ),
               ],
@@ -87,8 +117,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
-              path: Routes.quizzes,
-              builder: (_, _) => const QuizzesPage(),
+              path: Routes.profile,
+              builder: (_, _) => const ProfilePage(),
             ),
           ]),
         ],
@@ -99,6 +129,36 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/article/:articleId',
         builder: (_, state) =>
             ArticlePage(articleId: state.pathParameters['articleId']!),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.quizzes,
+        builder: (_, _) => const QuizzesPage(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.settings,
+        builder: (_, _) => const SettingsPage(),
+        routes: [
+          GoRoute(
+            path: ':page',
+            redirect: (_, state) =>
+                SettingsSection.fromWire(state.pathParameters['page']) == null
+                ? Routes.settings
+                : null,
+            builder: (_, state) => SettingsSectionPage(
+              section: SettingsSection.fromWire(state.pathParameters['page'])!,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/legal/:page',
+        redirect: (_, state) =>
+            LegalPage.fromWire(state.pathParameters['page']) == null ? Routes.profile : null,
+        builder: (_, state) =>
+            LegalDocumentPage(page: LegalPage.fromWire(state.pathParameters['page'])!),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
@@ -134,6 +194,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
+        path: '/connections/:articleId',
+        builder: (_, state) => ConnectionsPage(articleId: state.pathParameters['articleId']!),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.timeline,
+        builder: (_, state) => TimelinePage(focusId: state.uri.queryParameters['article']),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.map,
+        builder: (_, state) => MapPage(focusId: state.uri.queryParameters['article']),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
         path: Routes.pictures,
         builder: (_, _) => const PicturesPage(),
         routes: [
@@ -149,6 +224,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      // Web reader only (shareable link for the family plan); the apps
+      // never offer it, so it falls back to Discover there.
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.family,
+        redirect: (_, _) => kIsWeb ? null : Routes.discover,
+        builder: (_, _) => const PremiumPage(),
+      ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.premium,
@@ -160,6 +243,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         path: '/paths/:pathId',
         builder: (_, state) => PathPage(pathId: state.pathParameters['pathId']!),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.collections,
+        builder: (_, _) => const CollectionsPage(),
+        routes: [
+          GoRoute(
+            path: ':collectionId',
+            builder: (_, state) =>
+                CollectionPage(collectionId: state.pathParameters['collectionId']!),
+          ),
+        ],
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,

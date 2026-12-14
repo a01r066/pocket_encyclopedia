@@ -4,6 +4,9 @@
 enum ContentStatus {
   draft('Draft'),
   review('In review'),
+  /// Articles only: publishes itself at `scheduledAt` (publishScheduled
+  /// Cloud Function). Readers don't see it until then.
+  scheduled('Scheduled'),
   published('Published'),
   archived('Archived');
 

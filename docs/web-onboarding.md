@@ -1,13 +1,19 @@
-# Web onboarding with PayPal
+# Family plan on the web with PayPal
 
-Parents can sign up on the web and pay with PayPal. The app unlocks Premium
-when someone signs in with that account. No app update is needed when prices
-or plans change.
+Since v2.0 the sign-up lives in the **web reader** (the Flutter app built
+for browsers, see `docs/web-reader.md`). On the web there is no store, so the
+Premium page shows the PayPal checkout instead: choose a plan, confirm you
+are the paying adult, sign in or create the family account, pay. The app on
+phones unlocks Premium when someone signs in with that account. The old
+stand-alone page (`web_onboarding/`) is retired.
+
+Share `https://<site>/family` (or `/join`, which redirects there) in your
+marketing; it opens the same page.
 
 ```
-web page (Firebase Hosting, target "web")
-  1 parent check → 2 reader (optional, never sent) → 3 plan → 4 account → 5 PayPal
-        │ Firebase Auth (email/password)        │ PayPal JS SDK: subscription with custom_id = uid
+web reader (Firebase Hosting, target "web", build/web)
+  /family or Profile → Premium:  plan → "I'm the paying adult" → sign in / create account → PayPal
+        │ Firebase Auth (the app's own sign-in)  │ PayPal JS SDK: subscription with custom_id = uid
         ▼                                        ▼
   verifyPaypalSubscription (callable) ──► PayPal API: GET /v1/billing/subscriptions/{id}
         │ checks custom_id == caller's uid and the plan id
@@ -22,10 +28,11 @@ web page (Firebase Hosting, target "web")
 
 | Piece | Where |
 |---|---|
-| Page source | `web_onboarding/src/` (`main.js` flow, `logic.js` pure helpers, `i18n.js` EN/VI) |
-| Page shell | `web_onboarding/public/` (`index.html`, `styles.css`, `logo.png`) |
-| Settings per project | `web_onboarding/config/<projectId>.json` (public values only) |
-| Build | `web_onboarding/build.mjs`: writes `public/config.js`, bundles `public/app.js` (both git-ignored) |
+| Checkout | `lib/features/premium/presentation/widgets/web_checkout.dart` (shown by `premium_page.dart` on the web only) |
+| PayPal buttons | `paypal_buttons_web.dart` (JS SDK through `dart:js_interop`); `paypal_buttons_stub.dart` elsewhere |
+| Settings per project | `lib/features/premium/domain/web_checkout.dart` (`_dev`, `_prod`; public values only) |
+| Verify call | `lib/features/premium/data/functions_paypal_verifier.dart` |
+| Build | `tool/build_web.sh <projectId>` (run by the hosting predeploy) |
 | Backend | `functions/src/paypal.js`, exported from `functions/index.js` |
 | PayPal products and plans | `functions/scripts/paypal-setup.mjs` |
 | App | `Entitlement.platform` / `boughtOnWeb` in `premium_models.dart`; status card in `premium_page.dart` |
@@ -83,38 +90,30 @@ daily sync. Repeat with `firebase use prod` and the live secret.
 
 ## 4. Page settings
 
-Edit `web_onboarding/config/<projectId>.json`:
+Edit `_dev` (sandbox) and `_prod` (live) in
+`lib/features/premium/domain/web_checkout.dart`:
 
-- `firebase`: the project's **web app** config (Firebase console → Project
-  settings → Your apps → Web). Dev is filled in. Prod still has `REPLACE_ME`:
-  add a web app to `pocketencyclopedia-b7757` (or run `tool/admin_setup.sh`
-  for prod, which registers one) and copy its values.
-- `paypal`: the client id (sandbox for dev, live for prod) and both plan ids.
-- `prices`: what the page shows. Keep it equal to the PayPal plans and the
-  store prices.
-- `links`: App Store and Google Play pages, privacy policy and terms (shown
-  when filled in).
+- `clientId`: the PayPal app's client id.
+- `planAnnual`, `planMonthly`: the plan ids from step 2.
+- `currency`, `annual`, `monthly`, `trialDays`: what the page shows. Keep
+  them equal to the PayPal plans and the store prices.
 
-These values ship to every browser, which is normal for a Firebase web config
-and a PayPal client id. Never put the PayPal secret here; a test checks for it.
+While any id is `REPLACE_ME` the page says payments are not set up (dev
+builds list what is missing). These values ship to every browser, which is
+normal for a PayPal client id. Never put the PayPal secret in the app.
 
-Build locally (the deploy runs this for you):
+The web reader also needs the project's Firebase **web app** config; dev is
+filled in, prod is `REPLACE_ME` until you register one (see
+`docs/web-reader.md`).
 
-```bash
-cd web_onboarding && npm ci
-node build.mjs --project pocketencyclopedia-dev       # fails while anything is REPLACE_ME
-node build.mjs --project pocketencyclopedia-dev --allow-incomplete   # preview, payments switched off
-npm test
-```
-
-## 5. Deploy the page and the webhook
+## 5. Deploy the web reader and the webhook
 
 ```bash
 firebase use dev
-firebase deploy --only hosting:web
+firebase deploy --only hosting:web     # runs tool/build_web.sh, then uploads build/web
 ```
 
-The page is served from the project's default site,
+The web reader is served from the project's default site,
 `https://pocketencyclopedia-dev.web.app` (prod:
 `https://pocketencyclopedia-b7757.web.app`). The admin portal keeps its own
 `-admin` site. To use your own domain, add it under Hosting and then under
@@ -134,8 +133,8 @@ run), and Premium still updates through the page and the daily sync.
 
 ## 6. Test (sandbox)
 
-1. Open the dev page, go through the steps, create an account and subscribe
-   with the sandbox buyer.
+1. Open the dev site at `/family`, tick the adult box, sign in or create an
+   account, and subscribe with the sandbox buyer.
 2. The page should say "Premium is on!". In Firestore,
    `entitlements/{uid}` has `platform: "paypal"`.
 3. Sign in to the dev app with the same email: Premium is on, and the
@@ -144,9 +143,8 @@ run), and Premium still updates through the page and the daily sync.
    Automatic payments**). The webhook sets `willRenew: false`; Premium stays on
    until the paid period ends.
 
-Local runs: serve `web_onboarding/public` on `localhost` and add `?emulators=1`
-to use the Auth/Firestore/Functions emulators. With `environment: "dev"`,
-`?step=plan` (or `parent`, `child`, `account`) jumps to a step.
+Local runs: `flutter run -d chrome --dart-define=FLAVOR=dev`, then open
+`/family`. PayPal's sandbox works from `localhost`.
 
 ## Store rules (read before launch)
 
@@ -159,8 +157,11 @@ to use the Auth/Firestore/Functions emulators. With `environment: "dev"`,
 - Market the web page outside the app (your website, email, schools).
 - The in-app subscriptions stay available, so app-only users can still buy.
 - Accounts are for adults. The page asks the payer to confirm they are a
-  parent or guardian aged 18+, and the child questions stay in the browser
-  tab (`sessionStorage`) and are never sent.
+  parent or guardian aged 18+ before PayPal appears; in the app, Premium
+  is behind the parental gate. Readers are set up afterwards under
+  Profile → Readers and stay on the device.
+- `/family` exists only in the web build; on phones it falls back to
+  Discover, and the apps' Premium page shows only store plans.
 
 ## How Premium is decided
 

@@ -17,6 +17,7 @@ abstract class CategoryModel with _$CategoryModel {
     /// Hex string like "#1F6F8B" — readable in the console and seed files.
     @Default('#3D6B7D') String accent,
     @Default(0) int order,
+    String? parentId,
   }) = _CategoryModel;
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) =>
@@ -29,6 +30,7 @@ abstract class CategoryModel with _$CategoryModel {
         icon: CategoryIcon.fromWire(icon),
         accentColor: parseHexColor(accent),
         order: order,
+        parentId: parentId == null || parentId!.isEmpty ? null : parentId,
       );
 }
 

@@ -604,7 +604,12 @@
       ],
       "searchTerms": [
         "earthquake"
-      ]
+      ],
+      "place": {
+        "lat": 41.987,
+        "lng": -130.195,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-glaciers",
@@ -678,7 +683,12 @@
         "glacier"
       ],
       "reviewedAt": "2026-11-20T09:00:00Z",
-      "reviewedBy": "Mock reviewer"
+      "reviewedBy": "Mock reviewer",
+      "place": {
+        "lat": -8.204,
+        "lng": -55.293,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-deserts",
@@ -755,7 +765,12 @@
         "desert"
       ],
       "reviewedAt": "2026-11-20T09:00:00Z",
-      "reviewedBy": "Mock reviewer"
+      "reviewedBy": "Mock reviewer",
+      "place": {
+        "lat": 20.266,
+        "lng": -111.608,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-rivers",
@@ -994,7 +1009,12 @@
       ],
       "searchTerms": [
         "cave"
-      ]
+      ],
+      "place": {
+        "lat": -31.111,
+        "lng": 1.133,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-penguins",
@@ -1072,7 +1092,12 @@
       ],
       "searchTerms": [
         "penguin"
-      ]
+      ],
+      "place": {
+        "lat": 40.38,
+        "lng": -52.883,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-rainforests",
@@ -1159,7 +1184,12 @@
         "rainforest"
       ],
       "reviewedAt": "2026-11-20T09:00:00Z",
-      "reviewedBy": "Mock reviewer"
+      "reviewedBy": "Mock reviewer",
+      "place": {
+        "lat": 18.805,
+        "lng": -158.784,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-sharks",
@@ -1222,7 +1252,12 @@
         "shark"
       ],
       "reviewedAt": "2026-11-20T09:00:00Z",
-      "reviewedBy": "Mock reviewer"
+      "reviewedBy": "Mock reviewer",
+      "place": {
+        "lat": 8.061,
+        "lng": -81.12,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-butterflies",
@@ -1300,7 +1335,12 @@
       ],
       "searchTerms": [
         "butterfly"
-      ]
+      ],
+      "place": {
+        "lat": -12.379,
+        "lng": 18.677,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-mushrooms",
@@ -1361,7 +1401,12 @@
       ],
       "searchTerms": [
         "mushroom"
-      ]
+      ],
+      "place": {
+        "lat": -32.702,
+        "lng": 109.756,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-elephants",
@@ -1435,7 +1480,12 @@
       ],
       "searchTerms": [
         "elephant"
-      ]
+      ],
+      "place": {
+        "lat": 28.241,
+        "lng": -82.849,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-coral-reefs",
@@ -1504,7 +1554,12 @@
       "searchTerms": [
         "coral",
         "reef"
-      ]
+      ],
+      "place": {
+        "lat": 30.278,
+        "lng": -2.786,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-octopuses",
@@ -2054,7 +2109,16 @@
       "searchTerms": [
         "ancient",
         "rome"
-      ]
+      ],
+      "when": {
+        "start": 214,
+        "label": "Mock date (214)"
+      },
+      "place": {
+        "lat": -31.482,
+        "lng": 147.421,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-the-silk-road",
@@ -2115,7 +2179,11 @@
         "road"
       ],
       "reviewedAt": "2026-11-20T09:00:00Z",
-      "reviewedBy": "Mock reviewer"
+      "reviewedBy": "Mock reviewer",
+      "when": {
+        "start": -443,
+        "label": "Mock date (443 BCE)"
+      }
     },
     {
       "id": "mock-vikings",
@@ -2200,7 +2268,16 @@
       ],
       "searchTerms": [
         "viking"
-      ]
+      ],
+      "when": {
+        "start": -2972,
+        "label": "Mock date (2972 BCE)"
+      },
+      "place": {
+        "lat": 60.122,
+        "lng": -97.023,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-the-printing-press",
@@ -2279,7 +2356,11 @@
       "searchTerms": [
         "printing",
         "press"
-      ]
+      ],
+      "when": {
+        "start": -2230,
+        "label": "Mock date (2230 BCE)"
+      }
     },
     {
       "id": "mock-ancient-china",
@@ -2355,7 +2436,17 @@
         "china"
       ],
       "reviewedAt": "2026-11-20T09:00:00Z",
-      "reviewedBy": "Mock reviewer"
+      "reviewedBy": "Mock reviewer",
+      "when": {
+        "start": 1646,
+        "end": 1823,
+        "label": "Mock date (1646)"
+      },
+      "place": {
+        "lat": 18.465,
+        "lng": -57.835,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-castles",
@@ -2438,7 +2529,17 @@
       ],
       "searchTerms": [
         "castle"
-      ]
+      ],
+      "when": {
+        "start": 1075,
+        "end": 1112,
+        "label": "Mock date (1075)"
+      },
+      "place": {
+        "lat": 28.548,
+        "lng": 79.625,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-electricity",
@@ -2573,7 +2674,11 @@
         "light"
       ],
       "reviewedAt": "2026-11-20T09:00:00Z",
-      "reviewedBy": "Mock reviewer"
+      "reviewedBy": "Mock reviewer",
+      "when": {
+        "start": 642,
+        "label": "Mock date (642)"
+      }
     },
     {
       "id": "mock-sound",
@@ -2638,7 +2743,12 @@
       ],
       "searchTerms": [
         "sound"
-      ]
+      ],
+      "when": {
+        "start": -280,
+        "end": -238,
+        "label": "Mock date (280 BCE)"
+      }
     },
     {
       "id": "mock-gravity",
@@ -2715,7 +2825,12 @@
       ],
       "searchTerms": [
         "gravity"
-      ]
+      ],
+      "when": {
+        "start": -1742,
+        "end": -1535,
+        "label": "Mock date (1742 BCE)"
+      }
     },
     {
       "id": "mock-robots",
@@ -2780,7 +2895,12 @@
       ],
       "searchTerms": [
         "robot"
-      ]
+      ],
+      "when": {
+        "start": -2374,
+        "end": -2237,
+        "label": "Mock date (2374 BCE)"
+      }
     },
     {
       "id": "mock-very-long-article",
@@ -3016,7 +3136,17 @@
         "across",
         "several",
         "line"
-      ]
+      ],
+      "when": {
+        "start": 1450,
+        "end": 1455,
+        "label": "Mock date range with a long label that should wrap"
+      },
+      "place": {
+        "lat": -54.738,
+        "lng": 63.155,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-vinh-ha-long",
@@ -3102,7 +3232,12 @@
         "ha",
         "bay",
         "vietnam"
-      ]
+      ],
+      "place": {
+        "lat": 20.91,
+        "lng": 107.18,
+        "label": "Quảng Ninh, Vietnam"
+      }
     },
     {
       "id": "mock-broken-image",
@@ -3212,7 +3347,12 @@
         "with",
         "only",
         "basic"
-      ]
+      ],
+      "place": {
+        "lat": -24.546,
+        "lng": 94.892,
+        "label": "Mock place"
+      }
     },
     {
       "id": "mock-draft-article",

@@ -20,17 +20,36 @@ abstract class ArticleDraft with _$ArticleDraft {
     @Default(LocalizedText.empty) LocalizedText title,
     @Default(LocalizedText.empty) LocalizedText summary,
     @Default(LocalizedText.empty) LocalizedText juniorSummary,
+    /// article, person, place, event, concept, organization or species.
+    @Default('article') String contentType,
+    /// One line under the title ("Built about 4,500 years ago in Egypt").
+    @Default(LocalizedText.empty) LocalizedText subtitle,
     @Default(3) int readingMinutes,
     @Default(HeroDraft()) HeroDraft hero,
     @Default([]) List<SectionDraft> sections,
     @Default([]) List<KeyFactDraft> keyFacts,
     @Default([]) List<GlossaryDraft> glossary,
     @Default([]) List<String> relatedIds,
+
+    /// Typed links (app: How it connects). The other article shows the
+    /// inverse, so set each link once.
+    @Default([]) List<ConnectionDraft> connections,
     @Default([]) List<SourceRef> sources,
     /// Extra search words beyond the title (the title's words are added
     /// automatically when saving).
     @Default([]) List<String> keywords,
     @Default(LocalizedText.empty) LocalizedText creditLine,
+
+    /// Timeline: years, negative for BCE; the label is optional wording
+    /// ("About 2560 BCE") shown instead of the years.
+    int? whenStart,
+    int? whenEnd,
+    @Default(LocalizedText.empty) LocalizedText whenLabel,
+
+    /// Map: degrees; the label names the place ("Giza, Egypt").
+    double? lat,
+    double? lng,
+    @Default(LocalizedText.empty) LocalizedText placeLabel,
     String? sourceId,
     /// Set by the content-package importer; re-importing overwrites edits.
     String? packageId,
@@ -92,7 +111,42 @@ abstract class SectionDraft with _$SectionDraft {
     @Default(LocalizedText.empty) LocalizedText body,
     /// Simpler text for younger readers (optional).
     @Default(LocalizedText.empty) LocalizedText juniorBody,
+    /// Quotes, lists, tables … shown after the text (see block_codec.dart).
+    @Default([]) List<BlockDraft> blocks,
   }) = _SectionDraft;
+}
+
+/// Block types the app renders (lib/features/encyclopedia/domain/entities/
+/// article_blocks.dart in the app).
+const blockTypes = {
+  'callout': 'Callout',
+  'quote': 'Quote',
+  'list': 'List',
+  'infobox': 'Infobox',
+  'table': 'Table',
+  'timeline': 'Timeline',
+};
+
+/// One structured block, edited as a few fields. Lists, infoboxes, tables
+/// and timelines are typed one item per line (see block_codec.dart).
+@freezed
+abstract class BlockDraft with _$BlockDraft {
+  const factory BlockDraft({
+    @Default('') String id,
+    @Default('callout') String type,
+    /// Callout tone: info, tip or warning.
+    @Default('info') String tone,
+    /// Numbered list instead of bullets.
+    @Default(false) bool ordered,
+    /// Callout or infobox title, table caption.
+    @Default(LocalizedText.empty) LocalizedText title,
+    /// Quote or callout text.
+    @Default(LocalizedText.empty) LocalizedText text,
+    /// Who said the quote.
+    @Default(LocalizedText.empty) LocalizedText attribution,
+    /// Items, one per line.
+    @Default(LocalizedText.empty) LocalizedText lines,
+  }) = _BlockDraft;
 }
 
 @freezed
@@ -113,5 +167,31 @@ abstract class GlossaryDraft with _$GlossaryDraft {
 
 @freezed
 abstract class SourceRef with _$SourceRef {
-  const factory SourceRef({@Default('') String title, @Default('') String url}) = _SourceRef;
+  const factory SourceRef({
+    @Default('') String title,
+    @Default('') String url,
+    /// What `[^id]` citation markers in the text point to (optional).
+    @Default('') String id,
+  }) = _SourceRef;
+}
+
+/// Kinds of link, with the wording editors see (the app has its own).
+const connectionTypes = {
+  'partOf': 'Part of',
+  'includes': 'Includes',
+  'causes': 'Led to',
+  'causedBy': 'Caused by',
+  'influenced': 'Influenced',
+  'influencedBy': 'Influenced by',
+  'createdBy': 'Made by',
+  'created': 'Made',
+  'locatedIn': 'Found in',
+  'locationOf': 'Home to',
+  'relatedTo': 'Linked to',
+};
+
+/// One typed link to another article.
+@freezed
+abstract class ConnectionDraft with _$ConnectionDraft {
+  const factory ConnectionDraft({required String type, required String articleId}) = _ConnectionDraft;
 }

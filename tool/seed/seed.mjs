@@ -48,9 +48,9 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-const { categories, articles, quizzes, daily = [], fieldGuides = [], answers = [], paths = [] } = content;
+const { categories, articles, quizzes, daily = [], fieldGuides = [], answers = [], paths = [], collections = [], explore = null } = content;
 console.log(
-  `${withMock ? 'content.json + mock_content.json' : 'content.json'} OK: ${categories.length} categories, ` +
+  `${withMock ? 'content.json + mock_content.json' : 'content.json'} OK: ${categories.length} categories, ${collections.length} collections, ` +
     `${articles.length} articles, ${quizzes.length} quizzes, ${daily.length} scheduled days, ` +
     `${fieldGuides.length} field guides, ${answers.length} answers, ${paths.length} paths`,
 );
@@ -80,7 +80,7 @@ const db = getFirestore();
 
 if (cleanMock) {
   let removed = 0;
-  for (const col of ['categories', 'articles', 'quizzes', 'daily', 'fieldGuides', 'answers', 'paths']) {
+  for (const col of ['categories', 'articles', 'quizzes', 'daily', 'fieldGuides', 'answers', 'paths', 'collections']) {
     const snap = await db.collection(col).where('mock', '==', true).get();
     for (let i = 0; i < snap.docs.length; i += 400) {
       const del = db.batch();
@@ -102,6 +102,8 @@ for (const { id, ...data } of articles) {
   batch.set(db.collection('articles').doc(id), {
     ...data,
     publishedAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp(),
+    updatedBy: 'seed',
     // Curated content is reviewed by an editor, never by this script. Only
     // mock docs may carry a (fake) review date, to show the badge in dev.
     reviewedAt: data.mock && data.reviewedAt ? Timestamp.fromDate(new Date(data.reviewedAt)) : null,
@@ -123,6 +125,14 @@ for (const { id, ...data } of [...answers.map((a) => ({ ...a, _col: 'answers' })
     updatedAt: FieldValue.serverTimestamp(),
   });
 }
+for (const { id, ...data } of collections) {
+  batch.set(db.collection('collections').doc(id), {
+    ...data,
+    publishedAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp(),
+    updatedBy: 'seed',
+  });
+}
 for (const { id, ...data } of fieldGuides) {
   batch.set(db.collection('fieldGuides').doc(id), {
     ...data,
@@ -131,10 +141,20 @@ for (const { id, ...data } of fieldGuides) {
   });
 }
 
+// Explore tab: featured article and editors' picks (Admin → Home sections).
+if (explore) {
+  batch.set(db.collection('config').doc('explore'), {
+    featuredId: explore.featuredId ?? null,
+    editorsPickIds: explore.editorsPickIds ?? [],
+    updatedAt: FieldValue.serverTimestamp(),
+    updatedBy: 'seed',
+  });
+}
+
 await batch.commit();
 console.log(`Seeded ${projectId}${usingEmulator ? ' (emulator)' : ''}.`);
 
-function validate({ categories = [], articles = [], quizzes = [], daily = [], fieldGuides = [], answers = [], paths = [] }) {
+function validate({ categories = [], articles = [], quizzes = [], daily = [], fieldGuides = [], answers = [], paths = [], collections = [], explore = null }) {
   const out = [];
   const catIds = new Set(categories.map((c) => c.id));
   const articleIds = new Set(articles.map((a) => a.id));
@@ -143,11 +163,38 @@ function validate({ categories = [], articles = [], quizzes = [], daily = [], fi
   for (const c of categories) {
     if (!icons.has(c.icon)) out.push(`category ${c.id}: unknown icon "${c.icon}"`);
     if (!/^#[0-9a-f]{6}$/i.test(c.accent)) out.push(`category ${c.id}: accent must be #RRGGBB`);
+    if (c.parentId !== undefined) {
+      const parent = categories.find((p) => p.id === c.parentId);
+      if (!parent || c.parentId === c.id) out.push(`category ${c.id}: unknown parent ${c.parentId}`);
+      else if (parent.parentId) out.push(`category ${c.id}: sub-subjects go one level deep (${c.parentId} is itself a sub-subject)`);
+    }
   }
   for (const a of articles) {
     const where = `article ${a.id}`;
     if (!catIds.has(a.categoryId)) out.push(`${where}: unknown category ${a.categoryId}`);
     if (!['draft', 'published', 'archived'].includes(a.status)) out.push(`${where}: bad status`);
+    if (a.when !== undefined) {
+      const { start, end } = a.when ?? {};
+      if (!Number.isInteger(start)) out.push(`${where}: when.start must be a whole year (negative for BCE)`);
+      if (end !== undefined && (!Number.isInteger(end) || end < start)) out.push(`${where}: when.end must be a year after start`);
+    }
+    if (a.connections !== undefined) {
+      const types = ['partOf', 'includes', 'causes', 'causedBy', 'influenced', 'influencedBy', 'createdBy', 'created', 'locatedIn', 'locationOf', 'relatedTo'];
+      for (const c of a.connections) {
+        if (!types.includes(c.type)) out.push(`${where}: unknown connection type ${c.type}`);
+        if (!articleIds.has(c.articleId) || c.articleId === a.id) out.push(`${where}: connection to unknown article ${c.articleId}`);
+      }
+      const ids = [...new Set(a.connections.map((c) => c.articleId))].sort();
+      if (JSON.stringify([...(a.connectionIds ?? [])].sort()) !== JSON.stringify(ids)) {
+        out.push(`${where}: connectionIds must list each connected article once`);
+      }
+    }
+    if (a.place !== undefined) {
+      const { lat, lng } = a.place ?? {};
+      if (typeof lat !== 'number' || Math.abs(lat) > 90 || typeof lng !== 'number' || Math.abs(lng) > 180) {
+        out.push(`${where}: place needs lat (-90…90) and lng (-180…180)`);
+      }
+    }
     for (const r of a.relatedIds ?? []) {
       if (!articleIds.has(r)) out.push(`${where}: related id "${r}" not found`);
       if (r === a.id) out.push(`${where}: relates to itself`);
@@ -172,6 +219,31 @@ function validate({ categories = [], articles = [], quizzes = [], daily = [], fi
       if (!g.definition) out.push(`${where}: glossary term "${g.term}" has no definition`);
     }
     if (a.juniorSummary !== undefined && !a.juniorSummary) out.push(`${where}: empty juniorSummary`);
+
+    // v2.0: kinds, citations and blocks (docs/specs/v2.0-richer-articles.md).
+    const kinds = ['article', 'person', 'place', 'event', 'concept', 'organization', 'species'];
+    if (a.contentType !== undefined && !kinds.includes(a.contentType)) out.push(`${where}: unknown contentType "${a.contentType}"`);
+    const sourceIds = new Set((a.sources ?? []).map((src) => src.id).filter(Boolean));
+    for (const m of text.matchAll(/\[\^([A-Za-z0-9_-]{1,40})\]/g)) {
+      if (!sourceIds.has(m[1])) out.push(`${where}: citation [^${m[1]}] names no source`);
+    }
+    for (const [si, sec] of (a.sections ?? []).entries()) {
+      for (const [bi, blk] of (sec.blocks ?? []).entries()) {
+        const bw = `${where} section ${si + 1} block ${bi + 1}`;
+        const ok = {
+          quote: () => !!blk.text,
+          callout: () => !!blk.text && ['info', 'tip', 'warning'].includes(blk.tone ?? 'info'),
+          list: () => Array.isArray(blk.items) && blk.items.length > 0,
+          infobox: () => Array.isArray(blk.items) && blk.items.every((i) => i.label && i.value),
+          table: () => Array.isArray(blk.columns) && Array.isArray(blk.rows) && blk.rows.length > 0
+            && blk.rows.every((r) => Array.isArray(r.cells) && r.cells.length === blk.columns.length),
+          timeline: () => Array.isArray(blk.items) && blk.items.every((i) => i.date && i.title),
+        }[blk.type];
+        if (!ok) out.push(`${bw}: unknown block type "${blk.type}"`);
+        else if (!ok()) out.push(`${bw}: incomplete ${blk.type}`);
+        if (!blk.id) out.push(`${bw}: no id`);
+      }
+    }
   }
   for (const day of daily) {
     const where = `daily ${day.date}`;
@@ -220,6 +292,22 @@ function validate({ categories = [], articles = [], quizzes = [], daily = [], fi
       }
       if (qq.articleId && !articleIds.has(qq.articleId)) out.push(`${where}: article "${qq.articleId}" not found`);
     });
+  }
+  for (const c of collections) {
+    const where = `collection ${c.id}`;
+    const pub = new Set(articles.filter((a) => a.status === 'published').map((a) => a.id));
+    if (!c.title) out.push(`${where}: no title`);
+    if (!Array.isArray(c.articleIds) || c.articleIds.length === 0) out.push(`${where}: no articles`);
+    if ((c.articleIds ?? []).length > 30) out.push(`${where}: at most 30 articles`);
+    for (const id of c.articleIds ?? []) {
+      if (!pub.has(id)) out.push(`${where}: article "${id}" not found or not published`);
+    }
+  }
+  if (explore) {
+    const pub = new Set(articles.filter((a) => a.status === 'published').map((a) => a.id));
+    for (const id of [explore.featuredId, ...(explore.editorsPickIds ?? [])].filter(Boolean)) {
+      if (!pub.has(id)) out.push(`explore: article "${id}" not found or not published`);
+    }
   }
   return out;
 }

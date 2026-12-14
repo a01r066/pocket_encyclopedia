@@ -39,7 +39,7 @@ class AccountPage extends ConsumerWidget {
                 ? null
                 : () async {
                     await ref.read(authNotifierProvider.notifier).logout();
-                    if (context.mounted) context.go(Routes.explore);
+                    if (context.mounted) context.go(Routes.profile);
                   },
             icon: const Icon(Icons.logout),
             label: Text(l10n.signOut),

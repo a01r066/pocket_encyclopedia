@@ -1,0 +1,143 @@
+# Checks every push and pull request: the Flutter app (mobile and web
+# reader), the admin portal and its contract tests, Firestore/Storage rules,
+# Cloud Functions, the seed data and the content-package tools.
+# Nothing here deploys or needs secrets. See docs/ci.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep in step with .fvmrc (checked below).
+  FLUTTER_VERSION: 3.50.0
+  NODE_VERSION: 22
+
+jobs:
+  app:
+    name: App (analyze, test, web build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flutter version matches .fvmrc
+        run: test "$(jq -r .flutter .fvmrc)" = "$FLUTTER_VERSION"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Translations are generated
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n/gen
+      - run: flutter analyze
+      - run: flutter test
+      - name: Web reader builds (dev)
+        run: flutter build web --release --no-web-resources-cdn --dart-define=FLAVOR=dev
+
+  admin:
+    name: Admin portal (analyze, test, contract)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Portal
+        working-directory: admin
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: Portal ↔ app contract
+        working-directory: admin/contract_test
+        run: |
+          flutter pub get
+          flutter test
+      - name: Portal web build (dev)
+        working-directory: admin
+        run: flutter build web --release --no-web-resources-cdn --dart-define=FLAVOR=dev
+
+  backend:
+    name: Rules, functions, seed, packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            firebase/rules-test/package-lock.json
+            functions/package-lock.json
+            tool/seed/package-lock.json
+            tool/content_package/package-lock.json
+      # The Firebase emulators need Java.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('firebase/rules-test/package-lock.json') }}
+      - name: Security rules
+        working-directory: firebase/rules-test
+        run: |
+          npm ci
+          npm test
+      - name: Cloud Functions
+        working-directory: functions
+        run: |
+          npm ci
+          npm run test:unit
+          PATH="$PWD/../firebase/rules-test/node_modules/.bin:$PATH" npm test
+      - name: Seed data and migrations
+        working-directory: tool/seed
+        run: |
+          npm ci
+          node seed.mjs --dry-run
+          node seed.mjs --dry-run --with-mock
+          npm test                 # data migrations
+          node migrate.mjs --list
+      - name: Content-package tools
+        working-directory: tool/content_package
+        run: |
+          npm ci
+          npm test
+          npm run validate:example
+
+  android:
+    name: Android dev build
+    # Slow, so only after merging to main (or when started by hand).
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --debug --flavor dev

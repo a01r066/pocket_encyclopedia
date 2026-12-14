@@ -32,12 +32,21 @@ const _groups = [
     _Destination(Paths.paths, 'Learning paths', Icons.route_outlined),
     _Destination(Paths.answers, 'Answers', Icons.tips_and_updates_outlined),
     _Destination(Paths.guides, 'Field guides', Icons.download_for_offline_outlined),
+    _Destination(Paths.collections, 'Collections', Icons.collections_bookmark_outlined),
   ]),
   _Group('Publishing', [
+    _Destination(Paths.reviewQueue, 'Review queue', Icons.fact_check_outlined),
+    _Destination(Paths.homeSections, 'Home sections', Icons.view_quilt_outlined),
     _Destination(Paths.today, 'Today', Icons.calendar_today_outlined),
+    _Destination(Paths.translations, 'Translations', Icons.translate_outlined),
+    _Destination(Paths.media, 'Media library', Icons.photo_library_outlined),
+    _Destination(Paths.feedback, 'Reader feedback', Icons.feedback_outlined),
     _Destination(Paths.sources, 'Sources & packages', Icons.inventory_2_outlined),
   ]),
-  _Group('Team', [_Destination(Paths.users, 'Users', Icons.manage_accounts_outlined)], adminOnly: true),
+  _Group('Team', [
+    _Destination(Paths.users, 'Users', Icons.manage_accounts_outlined),
+    _Destination(Paths.audit, 'Audit log', Icons.history_outlined),
+  ], adminOnly: true),
 ];
 
 /// Sidebar, top bar and environment badge around every staff page.

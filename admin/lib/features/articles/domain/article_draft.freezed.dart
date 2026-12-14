@@ -15,9 +15,16 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ArticleDraft {
 
- String get id; String get categoryId; ContentStatus get status; LocalizedText get title; LocalizedText get summary; LocalizedText get juniorSummary; int get readingMinutes; HeroDraft get hero; List<SectionDraft> get sections; List<KeyFactDraft> get keyFacts; List<GlossaryDraft> get glossary; List<String> get relatedIds; List<SourceRef> get sources;/// Extra search words beyond the title (the title's words are added
+ String get id; String get categoryId; ContentStatus get status; LocalizedText get title; LocalizedText get summary; LocalizedText get juniorSummary;/// article, person, place, event, concept, organization or species.
+ String get contentType;/// One line under the title ("Built about 4,500 years ago in Egypt").
+ LocalizedText get subtitle; int get readingMinutes; HeroDraft get hero; List<SectionDraft> get sections; List<KeyFactDraft> get keyFacts; List<GlossaryDraft> get glossary; List<String> get relatedIds;/// Typed links (app: How it connects). The other article shows the
+/// inverse, so set each link once.
+ List<ConnectionDraft> get connections; List<SourceRef> get sources;/// Extra search words beyond the title (the title's words are added
 /// automatically when saving).
- List<String> get keywords; LocalizedText get creditLine; String? get sourceId;/// Set by the content-package importer; re-importing overwrites edits.
+ List<String> get keywords; LocalizedText get creditLine;/// Timeline: years, negative for BCE; the label is optional wording
+/// ("About 2560 BCE") shown instead of the years.
+ int? get whenStart; int? get whenEnd; LocalizedText get whenLabel;/// Map: degrees; the label names the place ("Giza, Egypt").
+ double? get lat; double? get lng; LocalizedText get placeLabel; String? get sourceId;/// Set by the content-package importer; re-importing overwrites edits.
  String? get packageId; Timestamp? get publishedAt; Timestamp? get reviewedAt; String? get reviewedBy; Timestamp? get updatedAt; String? get updatedBy;/// Languages under `i18n` other than Vietnamese, kept unchanged.
  Map<String, dynamic> get otherI18n;/// Fields the portal doesn't edit, kept unchanged.
  Map<String, dynamic> get passthrough;
@@ -32,20 +39,20 @@ $ArticleDraftCopyWith<ArticleDraft> get copyWith => _$ArticleDraftCopyWithImpl<A
 @override
 bool operator ==(Object other) {
   final _this = this as ArticleDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArticleDraft&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.juniorSummary, _this.juniorSummary) || other.juniorSummary == _this.juniorSummary)&&(identical(other.readingMinutes, _this.readingMinutes) || other.readingMinutes == _this.readingMinutes)&&(identical(other.hero, _this.hero) || other.hero == _this.hero)&&const DeepCollectionEquality().equals(other.sections, _this.sections)&&const DeepCollectionEquality().equals(other.keyFacts, _this.keyFacts)&&const DeepCollectionEquality().equals(other.glossary, _this.glossary)&&const DeepCollectionEquality().equals(other.relatedIds, _this.relatedIds)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&const DeepCollectionEquality().equals(other.keywords, _this.keywords)&&(identical(other.creditLine, _this.creditLine) || other.creditLine == _this.creditLine)&&(identical(other.sourceId, _this.sourceId) || other.sourceId == _this.sourceId)&&(identical(other.packageId, _this.packageId) || other.packageId == _this.packageId)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt)&&(identical(other.reviewedAt, _this.reviewedAt) || other.reviewedAt == _this.reviewedAt)&&(identical(other.reviewedBy, _this.reviewedBy) || other.reviewedBy == _this.reviewedBy)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.updatedBy, _this.updatedBy) || other.updatedBy == _this.updatedBy)&&const DeepCollectionEquality().equals(other.otherI18n, _this.otherI18n)&&const DeepCollectionEquality().equals(other.passthrough, _this.passthrough));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArticleDraft&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.juniorSummary, _this.juniorSummary) || other.juniorSummary == _this.juniorSummary)&&(identical(other.contentType, _this.contentType) || other.contentType == _this.contentType)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle)&&(identical(other.readingMinutes, _this.readingMinutes) || other.readingMinutes == _this.readingMinutes)&&(identical(other.hero, _this.hero) || other.hero == _this.hero)&&const DeepCollectionEquality().equals(other.sections, _this.sections)&&const DeepCollectionEquality().equals(other.keyFacts, _this.keyFacts)&&const DeepCollectionEquality().equals(other.glossary, _this.glossary)&&const DeepCollectionEquality().equals(other.relatedIds, _this.relatedIds)&&const DeepCollectionEquality().equals(other.connections, _this.connections)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&const DeepCollectionEquality().equals(other.keywords, _this.keywords)&&(identical(other.creditLine, _this.creditLine) || other.creditLine == _this.creditLine)&&(identical(other.whenStart, _this.whenStart) || other.whenStart == _this.whenStart)&&(identical(other.whenEnd, _this.whenEnd) || other.whenEnd == _this.whenEnd)&&(identical(other.whenLabel, _this.whenLabel) || other.whenLabel == _this.whenLabel)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lng, _this.lng) || other.lng == _this.lng)&&(identical(other.placeLabel, _this.placeLabel) || other.placeLabel == _this.placeLabel)&&(identical(other.sourceId, _this.sourceId) || other.sourceId == _this.sourceId)&&(identical(other.packageId, _this.packageId) || other.packageId == _this.packageId)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt)&&(identical(other.reviewedAt, _this.reviewedAt) || other.reviewedAt == _this.reviewedAt)&&(identical(other.reviewedBy, _this.reviewedBy) || other.reviewedBy == _this.reviewedBy)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.updatedBy, _this.updatedBy) || other.updatedBy == _this.updatedBy)&&const DeepCollectionEquality().equals(other.otherI18n, _this.otherI18n)&&const DeepCollectionEquality().equals(other.passthrough, _this.passthrough));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ArticleDraft;
-  return Object.hashAll([runtimeType,_this.id,_this.categoryId,_this.status,_this.title,_this.summary,_this.juniorSummary,_this.readingMinutes,_this.hero,const DeepCollectionEquality().hash(_this.sections),const DeepCollectionEquality().hash(_this.keyFacts),const DeepCollectionEquality().hash(_this.glossary),const DeepCollectionEquality().hash(_this.relatedIds),const DeepCollectionEquality().hash(_this.sources),const DeepCollectionEquality().hash(_this.keywords),_this.creditLine,_this.sourceId,_this.packageId,_this.publishedAt,_this.reviewedAt,_this.reviewedBy,_this.updatedAt,_this.updatedBy,const DeepCollectionEquality().hash(_this.otherI18n),const DeepCollectionEquality().hash(_this.passthrough)]);
+  return Object.hashAll([runtimeType,_this.id,_this.categoryId,_this.status,_this.title,_this.summary,_this.juniorSummary,_this.contentType,_this.subtitle,_this.readingMinutes,_this.hero,const DeepCollectionEquality().hash(_this.sections),const DeepCollectionEquality().hash(_this.keyFacts),const DeepCollectionEquality().hash(_this.glossary),const DeepCollectionEquality().hash(_this.relatedIds),const DeepCollectionEquality().hash(_this.connections),const DeepCollectionEquality().hash(_this.sources),const DeepCollectionEquality().hash(_this.keywords),_this.creditLine,_this.whenStart,_this.whenEnd,_this.whenLabel,_this.lat,_this.lng,_this.placeLabel,_this.sourceId,_this.packageId,_this.publishedAt,_this.reviewedAt,_this.reviewedBy,_this.updatedAt,_this.updatedBy,const DeepCollectionEquality().hash(_this.otherI18n),const DeepCollectionEquality().hash(_this.passthrough)]);
 }
 
 @override
 String toString() {
   final _this = this as ArticleDraft;
-  return 'ArticleDraft(id: ${_this.id}, categoryId: ${_this.categoryId}, status: ${_this.status}, title: ${_this.title}, summary: ${_this.summary}, juniorSummary: ${_this.juniorSummary}, readingMinutes: ${_this.readingMinutes}, hero: ${_this.hero}, sections: ${_this.sections}, keyFacts: ${_this.keyFacts}, glossary: ${_this.glossary}, relatedIds: ${_this.relatedIds}, sources: ${_this.sources}, keywords: ${_this.keywords}, creditLine: ${_this.creditLine}, sourceId: ${_this.sourceId}, packageId: ${_this.packageId}, publishedAt: ${_this.publishedAt}, reviewedAt: ${_this.reviewedAt}, reviewedBy: ${_this.reviewedBy}, updatedAt: ${_this.updatedAt}, updatedBy: ${_this.updatedBy}, otherI18n: ${_this.otherI18n}, passthrough: ${_this.passthrough})';
+  return 'ArticleDraft(id: ${_this.id}, categoryId: ${_this.categoryId}, status: ${_this.status}, title: ${_this.title}, summary: ${_this.summary}, juniorSummary: ${_this.juniorSummary}, contentType: ${_this.contentType}, subtitle: ${_this.subtitle}, readingMinutes: ${_this.readingMinutes}, hero: ${_this.hero}, sections: ${_this.sections}, keyFacts: ${_this.keyFacts}, glossary: ${_this.glossary}, relatedIds: ${_this.relatedIds}, connections: ${_this.connections}, sources: ${_this.sources}, keywords: ${_this.keywords}, creditLine: ${_this.creditLine}, whenStart: ${_this.whenStart}, whenEnd: ${_this.whenEnd}, whenLabel: ${_this.whenLabel}, lat: ${_this.lat}, lng: ${_this.lng}, placeLabel: ${_this.placeLabel}, sourceId: ${_this.sourceId}, packageId: ${_this.packageId}, publishedAt: ${_this.publishedAt}, reviewedAt: ${_this.reviewedAt}, reviewedBy: ${_this.reviewedBy}, updatedAt: ${_this.updatedAt}, updatedBy: ${_this.updatedBy}, otherI18n: ${_this.otherI18n}, passthrough: ${_this.passthrough})';
 }
 
 
@@ -56,11 +63,11 @@ abstract mixin class $ArticleDraftCopyWith<$Res>  {
   factory $ArticleDraftCopyWith(ArticleDraft value, $Res Function(ArticleDraft) _then) = _$ArticleDraftCopyWithImpl;
 @useResult
 $Res call({
- String id, String categoryId, ContentStatus status, LocalizedText title, LocalizedText summary, LocalizedText juniorSummary, int readingMinutes, HeroDraft hero, List<SectionDraft> sections, List<KeyFactDraft> keyFacts, List<GlossaryDraft> glossary, List<String> relatedIds, List<SourceRef> sources, List<String> keywords, LocalizedText creditLine, String? sourceId, String? packageId, Timestamp? publishedAt, Timestamp? reviewedAt, String? reviewedBy, Timestamp? updatedAt, String? updatedBy, Map<String, dynamic> otherI18n, Map<String, dynamic> passthrough
+ String id, String categoryId, ContentStatus status, LocalizedText title, LocalizedText summary, LocalizedText juniorSummary, String contentType, LocalizedText subtitle, int readingMinutes, HeroDraft hero, List<SectionDraft> sections, List<KeyFactDraft> keyFacts, List<GlossaryDraft> glossary, List<String> relatedIds, List<ConnectionDraft> connections, List<SourceRef> sources, List<String> keywords, LocalizedText creditLine, int? whenStart, int? whenEnd, LocalizedText whenLabel, double? lat, double? lng, LocalizedText placeLabel, String? sourceId, String? packageId, Timestamp? publishedAt, Timestamp? reviewedAt, String? reviewedBy, Timestamp? updatedAt, String? updatedBy, Map<String, dynamic> otherI18n, Map<String, dynamic> passthrough
 });
 
 
-$LocalizedTextCopyWith<$Res> get title;$LocalizedTextCopyWith<$Res> get summary;$LocalizedTextCopyWith<$Res> get juniorSummary;$HeroDraftCopyWith<$Res> get hero;$LocalizedTextCopyWith<$Res> get creditLine;
+$LocalizedTextCopyWith<$Res> get title;$LocalizedTextCopyWith<$Res> get summary;$LocalizedTextCopyWith<$Res> get juniorSummary;$LocalizedTextCopyWith<$Res> get subtitle;$HeroDraftCopyWith<$Res> get hero;$LocalizedTextCopyWith<$Res> get creditLine;$LocalizedTextCopyWith<$Res> get whenLabel;$LocalizedTextCopyWith<$Res> get placeLabel;
 
 }
 /// @nodoc
@@ -73,7 +80,7 @@ class _$ArticleDraftCopyWithImpl<$Res>
 
 /// Create a copy of ArticleDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? status = null,Object? title = null,Object? summary = null,Object? juniorSummary = null,Object? readingMinutes = null,Object? hero = null,Object? sections = null,Object? keyFacts = null,Object? glossary = null,Object? relatedIds = null,Object? sources = null,Object? keywords = null,Object? creditLine = null,Object? sourceId = freezed,Object? packageId = freezed,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? reviewedBy = freezed,Object? updatedAt = freezed,Object? updatedBy = freezed,Object? otherI18n = null,Object? passthrough = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? status = null,Object? title = null,Object? summary = null,Object? juniorSummary = null,Object? contentType = null,Object? subtitle = null,Object? readingMinutes = null,Object? hero = null,Object? sections = null,Object? keyFacts = null,Object? glossary = null,Object? relatedIds = null,Object? connections = null,Object? sources = null,Object? keywords = null,Object? creditLine = null,Object? whenStart = freezed,Object? whenEnd = freezed,Object? whenLabel = null,Object? lat = freezed,Object? lng = freezed,Object? placeLabel = null,Object? sourceId = freezed,Object? packageId = freezed,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? reviewedBy = freezed,Object? updatedAt = freezed,Object? updatedBy = freezed,Object? otherI18n = null,Object? passthrough = null,}) {
   return _then(ArticleDraft(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -81,15 +88,24 @@ as String,status: null == status ? _self.status : status // ignore: cast_nullabl
 as ContentStatus,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as LocalizedText,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as LocalizedText,juniorSummary: null == juniorSummary ? _self.juniorSummary : juniorSummary // ignore: cast_nullable_to_non_nullable
+as LocalizedText,contentType: null == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
+as String,subtitle: null == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
 as LocalizedText,readingMinutes: null == readingMinutes ? _self.readingMinutes : readingMinutes // ignore: cast_nullable_to_non_nullable
 as int,hero: null == hero ? _self.hero : hero // ignore: cast_nullable_to_non_nullable
 as HeroDraft,sections: null == sections ? _self.sections : sections // ignore: cast_nullable_to_non_nullable
 as List<SectionDraft>,keyFacts: null == keyFacts ? _self.keyFacts : keyFacts // ignore: cast_nullable_to_non_nullable
 as List<KeyFactDraft>,glossary: null == glossary ? _self.glossary : glossary // ignore: cast_nullable_to_non_nullable
 as List<GlossaryDraft>,relatedIds: null == relatedIds ? _self.relatedIds : relatedIds // ignore: cast_nullable_to_non_nullable
-as List<String>,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
+as List<String>,connections: null == connections ? _self.connections : connections // ignore: cast_nullable_to_non_nullable
+as List<ConnectionDraft>,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
 as List<SourceRef>,keywords: null == keywords ? _self.keywords : keywords // ignore: cast_nullable_to_non_nullable
 as List<String>,creditLine: null == creditLine ? _self.creditLine : creditLine // ignore: cast_nullable_to_non_nullable
+as LocalizedText,whenStart: freezed == whenStart ? _self.whenStart : whenStart // ignore: cast_nullable_to_non_nullable
+as int?,whenEnd: freezed == whenEnd ? _self.whenEnd : whenEnd // ignore: cast_nullable_to_non_nullable
+as int?,whenLabel: null == whenLabel ? _self.whenLabel : whenLabel // ignore: cast_nullable_to_non_nullable
+as LocalizedText,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
+as double?,lng: freezed == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
+as double?,placeLabel: null == placeLabel ? _self.placeLabel : placeLabel // ignore: cast_nullable_to_non_nullable
 as LocalizedText,sourceId: freezed == sourceId ? _self.sourceId : sourceId // ignore: cast_nullable_to_non_nullable
 as String?,packageId: freezed == packageId ? _self.packageId : packageId // ignore: cast_nullable_to_non_nullable
 as String?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
@@ -133,6 +149,15 @@ $LocalizedTextCopyWith<$Res> get juniorSummary {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get subtitle {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.subtitle, (value) {
+    return _then(_self.copyWith(subtitle: value));
+  });
+}/// Create a copy of ArticleDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
 $HeroDraftCopyWith<$Res> get hero {
   
   return $HeroDraftCopyWith<$Res>(_self.hero, (value) {
@@ -146,6 +171,24 @@ $LocalizedTextCopyWith<$Res> get creditLine {
   
   return $LocalizedTextCopyWith<$Res>(_self.creditLine, (value) {
     return _then(_self.copyWith(creditLine: value));
+  });
+}/// Create a copy of ArticleDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get whenLabel {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.whenLabel, (value) {
+    return _then(_self.copyWith(whenLabel: value));
+  });
+}/// Create a copy of ArticleDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get placeLabel {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.placeLabel, (value) {
+    return _then(_self.copyWith(placeLabel: value));
   });
 }
 }
@@ -229,10 +272,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String categoryId,  ContentStatus status,  LocalizedText title,  LocalizedText summary,  LocalizedText juniorSummary,  int readingMinutes,  HeroDraft hero,  List<SectionDraft> sections,  List<KeyFactDraft> keyFacts,  List<GlossaryDraft> glossary,  List<String> relatedIds,  List<SourceRef> sources,  List<String> keywords,  LocalizedText creditLine,  String? sourceId,  String? packageId,  Timestamp? publishedAt,  Timestamp? reviewedAt,  String? reviewedBy,  Timestamp? updatedAt,  String? updatedBy,  Map<String, dynamic> otherI18n,  Map<String, dynamic> passthrough)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String categoryId,  ContentStatus status,  LocalizedText title,  LocalizedText summary,  LocalizedText juniorSummary,  String contentType,  LocalizedText subtitle,  int readingMinutes,  HeroDraft hero,  List<SectionDraft> sections,  List<KeyFactDraft> keyFacts,  List<GlossaryDraft> glossary,  List<String> relatedIds,  List<ConnectionDraft> connections,  List<SourceRef> sources,  List<String> keywords,  LocalizedText creditLine,  int? whenStart,  int? whenEnd,  LocalizedText whenLabel,  double? lat,  double? lng,  LocalizedText placeLabel,  String? sourceId,  String? packageId,  Timestamp? publishedAt,  Timestamp? reviewedAt,  String? reviewedBy,  Timestamp? updatedAt,  String? updatedBy,  Map<String, dynamic> otherI18n,  Map<String, dynamic> passthrough)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ArticleDraft() when $default != null:
-return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary,_that.juniorSummary,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.glossary,_that.relatedIds,_that.sources,_that.keywords,_that.creditLine,_that.sourceId,_that.packageId,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.updatedAt,_that.updatedBy,_that.otherI18n,_that.passthrough);case _:
+return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.glossary,_that.relatedIds,_that.connections,_that.sources,_that.keywords,_that.creditLine,_that.whenStart,_that.whenEnd,_that.whenLabel,_that.lat,_that.lng,_that.placeLabel,_that.sourceId,_that.packageId,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.updatedAt,_that.updatedBy,_that.otherI18n,_that.passthrough);case _:
   return orElse();
 
 }
@@ -250,10 +293,10 @@ return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String categoryId,  ContentStatus status,  LocalizedText title,  LocalizedText summary,  LocalizedText juniorSummary,  int readingMinutes,  HeroDraft hero,  List<SectionDraft> sections,  List<KeyFactDraft> keyFacts,  List<GlossaryDraft> glossary,  List<String> relatedIds,  List<SourceRef> sources,  List<String> keywords,  LocalizedText creditLine,  String? sourceId,  String? packageId,  Timestamp? publishedAt,  Timestamp? reviewedAt,  String? reviewedBy,  Timestamp? updatedAt,  String? updatedBy,  Map<String, dynamic> otherI18n,  Map<String, dynamic> passthrough)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String categoryId,  ContentStatus status,  LocalizedText title,  LocalizedText summary,  LocalizedText juniorSummary,  String contentType,  LocalizedText subtitle,  int readingMinutes,  HeroDraft hero,  List<SectionDraft> sections,  List<KeyFactDraft> keyFacts,  List<GlossaryDraft> glossary,  List<String> relatedIds,  List<ConnectionDraft> connections,  List<SourceRef> sources,  List<String> keywords,  LocalizedText creditLine,  int? whenStart,  int? whenEnd,  LocalizedText whenLabel,  double? lat,  double? lng,  LocalizedText placeLabel,  String? sourceId,  String? packageId,  Timestamp? publishedAt,  Timestamp? reviewedAt,  String? reviewedBy,  Timestamp? updatedAt,  String? updatedBy,  Map<String, dynamic> otherI18n,  Map<String, dynamic> passthrough)  $default,) {final _that = this;
 switch (_that) {
 case _ArticleDraft():
-return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary,_that.juniorSummary,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.glossary,_that.relatedIds,_that.sources,_that.keywords,_that.creditLine,_that.sourceId,_that.packageId,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.updatedAt,_that.updatedBy,_that.otherI18n,_that.passthrough);case _:
+return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.glossary,_that.relatedIds,_that.connections,_that.sources,_that.keywords,_that.creditLine,_that.whenStart,_that.whenEnd,_that.whenLabel,_that.lat,_that.lng,_that.placeLabel,_that.sourceId,_that.packageId,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.updatedAt,_that.updatedBy,_that.otherI18n,_that.passthrough);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -270,10 +313,10 @@ return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String categoryId,  ContentStatus status,  LocalizedText title,  LocalizedText summary,  LocalizedText juniorSummary,  int readingMinutes,  HeroDraft hero,  List<SectionDraft> sections,  List<KeyFactDraft> keyFacts,  List<GlossaryDraft> glossary,  List<String> relatedIds,  List<SourceRef> sources,  List<String> keywords,  LocalizedText creditLine,  String? sourceId,  String? packageId,  Timestamp? publishedAt,  Timestamp? reviewedAt,  String? reviewedBy,  Timestamp? updatedAt,  String? updatedBy,  Map<String, dynamic> otherI18n,  Map<String, dynamic> passthrough)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String categoryId,  ContentStatus status,  LocalizedText title,  LocalizedText summary,  LocalizedText juniorSummary,  String contentType,  LocalizedText subtitle,  int readingMinutes,  HeroDraft hero,  List<SectionDraft> sections,  List<KeyFactDraft> keyFacts,  List<GlossaryDraft> glossary,  List<String> relatedIds,  List<ConnectionDraft> connections,  List<SourceRef> sources,  List<String> keywords,  LocalizedText creditLine,  int? whenStart,  int? whenEnd,  LocalizedText whenLabel,  double? lat,  double? lng,  LocalizedText placeLabel,  String? sourceId,  String? packageId,  Timestamp? publishedAt,  Timestamp? reviewedAt,  String? reviewedBy,  Timestamp? updatedAt,  String? updatedBy,  Map<String, dynamic> otherI18n,  Map<String, dynamic> passthrough)?  $default,) {final _that = this;
 switch (_that) {
 case _ArticleDraft() when $default != null:
-return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary,_that.juniorSummary,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.glossary,_that.relatedIds,_that.sources,_that.keywords,_that.creditLine,_that.sourceId,_that.packageId,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.updatedAt,_that.updatedBy,_that.otherI18n,_that.passthrough);case _:
+return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.glossary,_that.relatedIds,_that.connections,_that.sources,_that.keywords,_that.creditLine,_that.whenStart,_that.whenEnd,_that.whenLabel,_that.lat,_that.lng,_that.placeLabel,_that.sourceId,_that.packageId,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.updatedAt,_that.updatedBy,_that.otherI18n,_that.passthrough);case _:
   return null;
 
 }
@@ -285,7 +328,7 @@ return $default(_that.id,_that.categoryId,_that.status,_that.title,_that.summary
 
 
 class _ArticleDraft extends ArticleDraft {
-  const _ArticleDraft({required this.id, this.categoryId = '', this.status = ContentStatus.draft, this.title = LocalizedText.empty, this.summary = LocalizedText.empty, this.juniorSummary = LocalizedText.empty, this.readingMinutes = 3, this.hero = const HeroDraft(),  List<SectionDraft> sections = const [],  List<KeyFactDraft> keyFacts = const [],  List<GlossaryDraft> glossary = const [],  List<String> relatedIds = const [],  List<SourceRef> sources = const [],  List<String> keywords = const [], this.creditLine = LocalizedText.empty, this.sourceId, this.packageId, this.publishedAt, this.reviewedAt, this.reviewedBy, this.updatedAt, this.updatedBy,  Map<String, dynamic> otherI18n = const {},  Map<String, dynamic> passthrough = const {}}): _sections = sections,_keyFacts = keyFacts,_glossary = glossary,_relatedIds = relatedIds,_sources = sources,_keywords = keywords,_otherI18n = otherI18n,_passthrough = passthrough,super._();
+  const _ArticleDraft({required this.id, this.categoryId = '', this.status = ContentStatus.draft, this.title = LocalizedText.empty, this.summary = LocalizedText.empty, this.juniorSummary = LocalizedText.empty, this.contentType = 'article', this.subtitle = LocalizedText.empty, this.readingMinutes = 3, this.hero = const HeroDraft(),  List<SectionDraft> sections = const [],  List<KeyFactDraft> keyFacts = const [],  List<GlossaryDraft> glossary = const [],  List<String> relatedIds = const [],  List<ConnectionDraft> connections = const [],  List<SourceRef> sources = const [],  List<String> keywords = const [], this.creditLine = LocalizedText.empty, this.whenStart, this.whenEnd, this.whenLabel = LocalizedText.empty, this.lat, this.lng, this.placeLabel = LocalizedText.empty, this.sourceId, this.packageId, this.publishedAt, this.reviewedAt, this.reviewedBy, this.updatedAt, this.updatedBy,  Map<String, dynamic> otherI18n = const {},  Map<String, dynamic> passthrough = const {}}): _sections = sections,_keyFacts = keyFacts,_glossary = glossary,_relatedIds = relatedIds,_connections = connections,_sources = sources,_keywords = keywords,_otherI18n = otherI18n,_passthrough = passthrough,super._();
   
 
 @override final  String id;
@@ -294,6 +337,10 @@ class _ArticleDraft extends ArticleDraft {
 @override@JsonKey() final  LocalizedText title;
 @override@JsonKey() final  LocalizedText summary;
 @override@JsonKey() final  LocalizedText juniorSummary;
+/// article, person, place, event, concept, organization or species.
+@override@JsonKey() final  String contentType;
+/// One line under the title ("Built about 4,500 years ago in Egypt").
+@override@JsonKey() final  LocalizedText subtitle;
 @override@JsonKey() final  int readingMinutes;
 @override@JsonKey() final  HeroDraft hero;
  final  List<SectionDraft> _sections;
@@ -324,6 +371,17 @@ class _ArticleDraft extends ArticleDraft {
   return EqualUnmodifiableListView(_relatedIds);
 }
 
+/// Typed links (app: How it connects). The other article shows the
+/// inverse, so set each link once.
+ final  List<ConnectionDraft> _connections;
+/// Typed links (app: How it connects). The other article shows the
+/// inverse, so set each link once.
+@override@JsonKey() List<ConnectionDraft> get connections {
+  if (_connections is EqualUnmodifiableListView) return _connections;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_connections);
+}
+
  final  List<SourceRef> _sources;
 @override@JsonKey() List<SourceRef> get sources {
   if (_sources is EqualUnmodifiableListView) return _sources;
@@ -343,6 +401,15 @@ class _ArticleDraft extends ArticleDraft {
 }
 
 @override@JsonKey() final  LocalizedText creditLine;
+/// Timeline: years, negative for BCE; the label is optional wording
+/// ("About 2560 BCE") shown instead of the years.
+@override final  int? whenStart;
+@override final  int? whenEnd;
+@override@JsonKey() final  LocalizedText whenLabel;
+/// Map: degrees; the label names the place ("Giza, Egypt").
+@override final  double? lat;
+@override final  double? lng;
+@override@JsonKey() final  LocalizedText placeLabel;
 @override final  String? sourceId;
 /// Set by the content-package importer; re-importing overwrites edits.
 @override final  String? packageId;
@@ -380,18 +447,18 @@ _$ArticleDraftCopyWith<_ArticleDraft> get copyWith => __$ArticleDraftCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArticleDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.status, status) || other.status == status)&&(identical(other.title, title) || other.title == title)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.juniorSummary, juniorSummary) || other.juniorSummary == juniorSummary)&&(identical(other.readingMinutes, readingMinutes) || other.readingMinutes == readingMinutes)&&(identical(other.hero, hero) || other.hero == hero)&&const DeepCollectionEquality().equals(other.sections, _sections)&&const DeepCollectionEquality().equals(other.keyFacts, _keyFacts)&&const DeepCollectionEquality().equals(other.glossary, _glossary)&&const DeepCollectionEquality().equals(other.relatedIds, _relatedIds)&&const DeepCollectionEquality().equals(other.sources, _sources)&&const DeepCollectionEquality().equals(other.keywords, _keywords)&&(identical(other.creditLine, creditLine) || other.creditLine == creditLine)&&(identical(other.sourceId, sourceId) || other.sourceId == sourceId)&&(identical(other.packageId, packageId) || other.packageId == packageId)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.updatedBy, updatedBy) || other.updatedBy == updatedBy)&&const DeepCollectionEquality().equals(other.otherI18n, _otherI18n)&&const DeepCollectionEquality().equals(other.passthrough, _passthrough));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArticleDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.status, status) || other.status == status)&&(identical(other.title, title) || other.title == title)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.juniorSummary, juniorSummary) || other.juniorSummary == juniorSummary)&&(identical(other.contentType, contentType) || other.contentType == contentType)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.readingMinutes, readingMinutes) || other.readingMinutes == readingMinutes)&&(identical(other.hero, hero) || other.hero == hero)&&const DeepCollectionEquality().equals(other.sections, _sections)&&const DeepCollectionEquality().equals(other.keyFacts, _keyFacts)&&const DeepCollectionEquality().equals(other.glossary, _glossary)&&const DeepCollectionEquality().equals(other.relatedIds, _relatedIds)&&const DeepCollectionEquality().equals(other.connections, _connections)&&const DeepCollectionEquality().equals(other.sources, _sources)&&const DeepCollectionEquality().equals(other.keywords, _keywords)&&(identical(other.creditLine, creditLine) || other.creditLine == creditLine)&&(identical(other.whenStart, whenStart) || other.whenStart == whenStart)&&(identical(other.whenEnd, whenEnd) || other.whenEnd == whenEnd)&&(identical(other.whenLabel, whenLabel) || other.whenLabel == whenLabel)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lng, lng) || other.lng == lng)&&(identical(other.placeLabel, placeLabel) || other.placeLabel == placeLabel)&&(identical(other.sourceId, sourceId) || other.sourceId == sourceId)&&(identical(other.packageId, packageId) || other.packageId == packageId)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.updatedBy, updatedBy) || other.updatedBy == updatedBy)&&const DeepCollectionEquality().equals(other.otherI18n, _otherI18n)&&const DeepCollectionEquality().equals(other.passthrough, _passthrough));
 }
 
 
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,categoryId,status,title,summary,juniorSummary,readingMinutes,hero,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_keyFacts),const DeepCollectionEquality().hash(_glossary),const DeepCollectionEquality().hash(_relatedIds),const DeepCollectionEquality().hash(_sources),const DeepCollectionEquality().hash(_keywords),creditLine,sourceId,packageId,publishedAt,reviewedAt,reviewedBy,updatedAt,updatedBy,const DeepCollectionEquality().hash(_otherI18n),const DeepCollectionEquality().hash(_passthrough)]);
+    return Object.hashAll([runtimeType,id,categoryId,status,title,summary,juniorSummary,contentType,subtitle,readingMinutes,hero,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_keyFacts),const DeepCollectionEquality().hash(_glossary),const DeepCollectionEquality().hash(_relatedIds),const DeepCollectionEquality().hash(_connections),const DeepCollectionEquality().hash(_sources),const DeepCollectionEquality().hash(_keywords),creditLine,whenStart,whenEnd,whenLabel,lat,lng,placeLabel,sourceId,packageId,publishedAt,reviewedAt,reviewedBy,updatedAt,updatedBy,const DeepCollectionEquality().hash(_otherI18n),const DeepCollectionEquality().hash(_passthrough)]);
 }
 
 @override
 String toString() {
-    return 'ArticleDraft(id: $id, categoryId: $categoryId, status: $status, title: $title, summary: $summary, juniorSummary: $juniorSummary, readingMinutes: $readingMinutes, hero: $hero, sections: $sections, keyFacts: $keyFacts, glossary: $glossary, relatedIds: $relatedIds, sources: $sources, keywords: $keywords, creditLine: $creditLine, sourceId: $sourceId, packageId: $packageId, publishedAt: $publishedAt, reviewedAt: $reviewedAt, reviewedBy: $reviewedBy, updatedAt: $updatedAt, updatedBy: $updatedBy, otherI18n: $otherI18n, passthrough: $passthrough)';
+    return 'ArticleDraft(id: $id, categoryId: $categoryId, status: $status, title: $title, summary: $summary, juniorSummary: $juniorSummary, contentType: $contentType, subtitle: $subtitle, readingMinutes: $readingMinutes, hero: $hero, sections: $sections, keyFacts: $keyFacts, glossary: $glossary, relatedIds: $relatedIds, connections: $connections, sources: $sources, keywords: $keywords, creditLine: $creditLine, whenStart: $whenStart, whenEnd: $whenEnd, whenLabel: $whenLabel, lat: $lat, lng: $lng, placeLabel: $placeLabel, sourceId: $sourceId, packageId: $packageId, publishedAt: $publishedAt, reviewedAt: $reviewedAt, reviewedBy: $reviewedBy, updatedAt: $updatedAt, updatedBy: $updatedBy, otherI18n: $otherI18n, passthrough: $passthrough)';
 }
 
 
@@ -402,11 +469,11 @@ abstract mixin class _$ArticleDraftCopyWith<$Res> implements $ArticleDraftCopyWi
   factory _$ArticleDraftCopyWith(_ArticleDraft value, $Res Function(_ArticleDraft) _then) = __$ArticleDraftCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String categoryId, ContentStatus status, LocalizedText title, LocalizedText summary, LocalizedText juniorSummary, int readingMinutes, HeroDraft hero, List<SectionDraft> sections, List<KeyFactDraft> keyFacts, List<GlossaryDraft> glossary, List<String> relatedIds, List<SourceRef> sources, List<String> keywords, LocalizedText creditLine, String? sourceId, String? packageId, Timestamp? publishedAt, Timestamp? reviewedAt, String? reviewedBy, Timestamp? updatedAt, String? updatedBy, Map<String, dynamic> otherI18n, Map<String, dynamic> passthrough
+ String id, String categoryId, ContentStatus status, LocalizedText title, LocalizedText summary, LocalizedText juniorSummary, String contentType, LocalizedText subtitle, int readingMinutes, HeroDraft hero, List<SectionDraft> sections, List<KeyFactDraft> keyFacts, List<GlossaryDraft> glossary, List<String> relatedIds, List<ConnectionDraft> connections, List<SourceRef> sources, List<String> keywords, LocalizedText creditLine, int? whenStart, int? whenEnd, LocalizedText whenLabel, double? lat, double? lng, LocalizedText placeLabel, String? sourceId, String? packageId, Timestamp? publishedAt, Timestamp? reviewedAt, String? reviewedBy, Timestamp? updatedAt, String? updatedBy, Map<String, dynamic> otherI18n, Map<String, dynamic> passthrough
 });
 
 
-@override $LocalizedTextCopyWith<$Res> get title;@override $LocalizedTextCopyWith<$Res> get summary;@override $LocalizedTextCopyWith<$Res> get juniorSummary;@override $HeroDraftCopyWith<$Res> get hero;@override $LocalizedTextCopyWith<$Res> get creditLine;
+@override $LocalizedTextCopyWith<$Res> get title;@override $LocalizedTextCopyWith<$Res> get summary;@override $LocalizedTextCopyWith<$Res> get juniorSummary;@override $LocalizedTextCopyWith<$Res> get subtitle;@override $HeroDraftCopyWith<$Res> get hero;@override $LocalizedTextCopyWith<$Res> get creditLine;@override $LocalizedTextCopyWith<$Res> get whenLabel;@override $LocalizedTextCopyWith<$Res> get placeLabel;
 
 }
 /// @nodoc
@@ -419,7 +486,7 @@ class __$ArticleDraftCopyWithImpl<$Res>
 
 /// Create a copy of ArticleDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? status = null,Object? title = null,Object? summary = null,Object? juniorSummary = null,Object? readingMinutes = null,Object? hero = null,Object? sections = null,Object? keyFacts = null,Object? glossary = null,Object? relatedIds = null,Object? sources = null,Object? keywords = null,Object? creditLine = null,Object? sourceId = freezed,Object? packageId = freezed,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? reviewedBy = freezed,Object? updatedAt = freezed,Object? updatedBy = freezed,Object? otherI18n = null,Object? passthrough = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? status = null,Object? title = null,Object? summary = null,Object? juniorSummary = null,Object? contentType = null,Object? subtitle = null,Object? readingMinutes = null,Object? hero = null,Object? sections = null,Object? keyFacts = null,Object? glossary = null,Object? relatedIds = null,Object? connections = null,Object? sources = null,Object? keywords = null,Object? creditLine = null,Object? whenStart = freezed,Object? whenEnd = freezed,Object? whenLabel = null,Object? lat = freezed,Object? lng = freezed,Object? placeLabel = null,Object? sourceId = freezed,Object? packageId = freezed,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? reviewedBy = freezed,Object? updatedAt = freezed,Object? updatedBy = freezed,Object? otherI18n = null,Object? passthrough = null,}) {
   return _then(_ArticleDraft(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -427,15 +494,24 @@ as String,status: null == status ? _self.status : status // ignore: cast_nullabl
 as ContentStatus,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as LocalizedText,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as LocalizedText,juniorSummary: null == juniorSummary ? _self.juniorSummary : juniorSummary // ignore: cast_nullable_to_non_nullable
+as LocalizedText,contentType: null == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
+as String,subtitle: null == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
 as LocalizedText,readingMinutes: null == readingMinutes ? _self.readingMinutes : readingMinutes // ignore: cast_nullable_to_non_nullable
 as int,hero: null == hero ? _self.hero : hero // ignore: cast_nullable_to_non_nullable
 as HeroDraft,sections: null == sections ? _self._sections : sections // ignore: cast_nullable_to_non_nullable
 as List<SectionDraft>,keyFacts: null == keyFacts ? _self._keyFacts : keyFacts // ignore: cast_nullable_to_non_nullable
 as List<KeyFactDraft>,glossary: null == glossary ? _self._glossary : glossary // ignore: cast_nullable_to_non_nullable
 as List<GlossaryDraft>,relatedIds: null == relatedIds ? _self._relatedIds : relatedIds // ignore: cast_nullable_to_non_nullable
-as List<String>,sources: null == sources ? _self._sources : sources // ignore: cast_nullable_to_non_nullable
+as List<String>,connections: null == connections ? _self._connections : connections // ignore: cast_nullable_to_non_nullable
+as List<ConnectionDraft>,sources: null == sources ? _self._sources : sources // ignore: cast_nullable_to_non_nullable
 as List<SourceRef>,keywords: null == keywords ? _self._keywords : keywords // ignore: cast_nullable_to_non_nullable
 as List<String>,creditLine: null == creditLine ? _self.creditLine : creditLine // ignore: cast_nullable_to_non_nullable
+as LocalizedText,whenStart: freezed == whenStart ? _self.whenStart : whenStart // ignore: cast_nullable_to_non_nullable
+as int?,whenEnd: freezed == whenEnd ? _self.whenEnd : whenEnd // ignore: cast_nullable_to_non_nullable
+as int?,whenLabel: null == whenLabel ? _self.whenLabel : whenLabel // ignore: cast_nullable_to_non_nullable
+as LocalizedText,lat: freezed == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
+as double?,lng: freezed == lng ? _self.lng : lng // ignore: cast_nullable_to_non_nullable
+as double?,placeLabel: null == placeLabel ? _self.placeLabel : placeLabel // ignore: cast_nullable_to_non_nullable
 as LocalizedText,sourceId: freezed == sourceId ? _self.sourceId : sourceId // ignore: cast_nullable_to_non_nullable
 as String?,packageId: freezed == packageId ? _self.packageId : packageId // ignore: cast_nullable_to_non_nullable
 as String?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
@@ -480,6 +556,15 @@ $LocalizedTextCopyWith<$Res> get juniorSummary {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get subtitle {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.subtitle, (value) {
+    return _then(_self.copyWith(subtitle: value));
+  });
+}/// Create a copy of ArticleDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
 $HeroDraftCopyWith<$Res> get hero {
   
   return $HeroDraftCopyWith<$Res>(_self.hero, (value) {
@@ -493,6 +578,24 @@ $LocalizedTextCopyWith<$Res> get creditLine {
   
   return $LocalizedTextCopyWith<$Res>(_self.creditLine, (value) {
     return _then(_self.copyWith(creditLine: value));
+  });
+}/// Create a copy of ArticleDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get whenLabel {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.whenLabel, (value) {
+    return _then(_self.copyWith(whenLabel: value));
+  });
+}/// Create a copy of ArticleDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get placeLabel {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.placeLabel, (value) {
+    return _then(_self.copyWith(placeLabel: value));
   });
 }
 }
@@ -1125,7 +1228,8 @@ $LocalizedTextCopyWith<$Res> get detail {
 mixin _$SectionDraft {
 
  LocalizedText get heading; LocalizedText get body;/// Simpler text for younger readers (optional).
- LocalizedText get juniorBody;
+ LocalizedText get juniorBody;/// Quotes, lists, tables … shown after the text (see block_codec.dart).
+ List<BlockDraft> get blocks;
 /// Create a copy of SectionDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1137,20 +1241,20 @@ $SectionDraftCopyWith<SectionDraft> get copyWith => _$SectionDraftCopyWithImpl<S
 @override
 bool operator ==(Object other) {
   final _this = this as SectionDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SectionDraft&&(identical(other.heading, _this.heading) || other.heading == _this.heading)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.juniorBody, _this.juniorBody) || other.juniorBody == _this.juniorBody));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SectionDraft&&(identical(other.heading, _this.heading) || other.heading == _this.heading)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.juniorBody, _this.juniorBody) || other.juniorBody == _this.juniorBody)&&const DeepCollectionEquality().equals(other.blocks, _this.blocks));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SectionDraft;
-  return Object.hash(runtimeType,_this.heading,_this.body,_this.juniorBody);
+  return Object.hash(runtimeType,_this.heading,_this.body,_this.juniorBody,const DeepCollectionEquality().hash(_this.blocks));
 }
 
 @override
 String toString() {
   final _this = this as SectionDraft;
-  return 'SectionDraft(heading: ${_this.heading}, body: ${_this.body}, juniorBody: ${_this.juniorBody})';
+  return 'SectionDraft(heading: ${_this.heading}, body: ${_this.body}, juniorBody: ${_this.juniorBody}, blocks: ${_this.blocks})';
 }
 
 
@@ -1161,7 +1265,7 @@ abstract mixin class $SectionDraftCopyWith<$Res>  {
   factory $SectionDraftCopyWith(SectionDraft value, $Res Function(SectionDraft) _then) = _$SectionDraftCopyWithImpl;
 @useResult
 $Res call({
- LocalizedText heading, LocalizedText body, LocalizedText juniorBody
+ LocalizedText heading, LocalizedText body, LocalizedText juniorBody, List<BlockDraft> blocks
 });
 
 
@@ -1178,12 +1282,13 @@ class _$SectionDraftCopyWithImpl<$Res>
 
 /// Create a copy of SectionDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? heading = null,Object? body = null,Object? juniorBody = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? heading = null,Object? body = null,Object? juniorBody = null,Object? blocks = null,}) {
   return _then(SectionDraft(
 heading: null == heading ? _self.heading : heading // ignore: cast_nullable_to_non_nullable
 as LocalizedText,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as LocalizedText,juniorBody: null == juniorBody ? _self.juniorBody : juniorBody // ignore: cast_nullable_to_non_nullable
-as LocalizedText,
+as LocalizedText,blocks: null == blocks ? _self.blocks : blocks // ignore: cast_nullable_to_non_nullable
+as List<BlockDraft>,
   ));
 }
 /// Create a copy of SectionDraft
@@ -1295,10 +1400,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LocalizedText heading,  LocalizedText body,  LocalizedText juniorBody)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LocalizedText heading,  LocalizedText body,  LocalizedText juniorBody,  List<BlockDraft> blocks)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SectionDraft() when $default != null:
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.blocks);case _:
   return orElse();
 
 }
@@ -1316,10 +1421,10 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LocalizedText heading,  LocalizedText body,  LocalizedText juniorBody)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LocalizedText heading,  LocalizedText body,  LocalizedText juniorBody,  List<BlockDraft> blocks)  $default,) {final _that = this;
 switch (_that) {
 case _SectionDraft():
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.blocks);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1336,10 +1441,10 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LocalizedText heading,  LocalizedText body,  LocalizedText juniorBody)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LocalizedText heading,  LocalizedText body,  LocalizedText juniorBody,  List<BlockDraft> blocks)?  $default,) {final _that = this;
 switch (_that) {
 case _SectionDraft() when $default != null:
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.blocks);case _:
   return null;
 
 }
@@ -1351,13 +1456,22 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 
 
 class _SectionDraft implements SectionDraft {
-  const _SectionDraft({this.heading = LocalizedText.empty, this.body = LocalizedText.empty, this.juniorBody = LocalizedText.empty});
+  const _SectionDraft({this.heading = LocalizedText.empty, this.body = LocalizedText.empty, this.juniorBody = LocalizedText.empty,  List<BlockDraft> blocks = const []}): _blocks = blocks;
   
 
 @override@JsonKey() final  LocalizedText heading;
 @override@JsonKey() final  LocalizedText body;
 /// Simpler text for younger readers (optional).
 @override@JsonKey() final  LocalizedText juniorBody;
+/// Quotes, lists, tables … shown after the text (see block_codec.dart).
+ final  List<BlockDraft> _blocks;
+/// Quotes, lists, tables … shown after the text (see block_codec.dart).
+@override@JsonKey() List<BlockDraft> get blocks {
+  if (_blocks is EqualUnmodifiableListView) return _blocks;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_blocks);
+}
+
 
 /// Create a copy of SectionDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -1369,18 +1483,18 @@ _$SectionDraftCopyWith<_SectionDraft> get copyWith => __$SectionDraftCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SectionDraft&&(identical(other.heading, heading) || other.heading == heading)&&(identical(other.body, body) || other.body == body)&&(identical(other.juniorBody, juniorBody) || other.juniorBody == juniorBody));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SectionDraft&&(identical(other.heading, heading) || other.heading == heading)&&(identical(other.body, body) || other.body == body)&&(identical(other.juniorBody, juniorBody) || other.juniorBody == juniorBody)&&const DeepCollectionEquality().equals(other.blocks, _blocks));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,heading,body,juniorBody);
+    return Object.hash(runtimeType,heading,body,juniorBody,const DeepCollectionEquality().hash(_blocks));
 }
 
 @override
 String toString() {
-    return 'SectionDraft(heading: $heading, body: $body, juniorBody: $juniorBody)';
+    return 'SectionDraft(heading: $heading, body: $body, juniorBody: $juniorBody, blocks: $blocks)';
 }
 
 
@@ -1391,7 +1505,7 @@ abstract mixin class _$SectionDraftCopyWith<$Res> implements $SectionDraftCopyWi
   factory _$SectionDraftCopyWith(_SectionDraft value, $Res Function(_SectionDraft) _then) = __$SectionDraftCopyWithImpl;
 @override @useResult
 $Res call({
- LocalizedText heading, LocalizedText body, LocalizedText juniorBody
+ LocalizedText heading, LocalizedText body, LocalizedText juniorBody, List<BlockDraft> blocks
 });
 
 
@@ -1408,12 +1522,13 @@ class __$SectionDraftCopyWithImpl<$Res>
 
 /// Create a copy of SectionDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? heading = null,Object? body = null,Object? juniorBody = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? heading = null,Object? body = null,Object? juniorBody = null,Object? blocks = null,}) {
   return _then(_SectionDraft(
 heading: null == heading ? _self.heading : heading // ignore: cast_nullable_to_non_nullable
 as LocalizedText,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as LocalizedText,juniorBody: null == juniorBody ? _self.juniorBody : juniorBody // ignore: cast_nullable_to_non_nullable
-as LocalizedText,
+as LocalizedText,blocks: null == blocks ? _self._blocks : blocks // ignore: cast_nullable_to_non_nullable
+as List<BlockDraft>,
   ));
 }
 
@@ -1443,6 +1558,375 @@ $LocalizedTextCopyWith<$Res> get juniorBody {
   
   return $LocalizedTextCopyWith<$Res>(_self.juniorBody, (value) {
     return _then(_self.copyWith(juniorBody: value));
+  });
+}
+}
+
+/// @nodoc
+mixin _$BlockDraft {
+
+ String get id; String get type;/// Callout tone: info, tip or warning.
+ String get tone;/// Numbered list instead of bullets.
+ bool get ordered;/// Callout or infobox title, table caption.
+ LocalizedText get title;/// Quote or callout text.
+ LocalizedText get text;/// Who said the quote.
+ LocalizedText get attribution;/// Items, one per line.
+ LocalizedText get lines;
+/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BlockDraftCopyWith<BlockDraft> get copyWith => _$BlockDraftCopyWithImpl<BlockDraft>(this as BlockDraft, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BlockDraft;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BlockDraft&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.tone, _this.tone) || other.tone == _this.tone)&&(identical(other.ordered, _this.ordered) || other.ordered == _this.ordered)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.attribution, _this.attribution) || other.attribution == _this.attribution)&&(identical(other.lines, _this.lines) || other.lines == _this.lines));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as BlockDraft;
+  return Object.hash(runtimeType,_this.id,_this.type,_this.tone,_this.ordered,_this.title,_this.text,_this.attribution,_this.lines);
+}
+
+@override
+String toString() {
+  final _this = this as BlockDraft;
+  return 'BlockDraft(id: ${_this.id}, type: ${_this.type}, tone: ${_this.tone}, ordered: ${_this.ordered}, title: ${_this.title}, text: ${_this.text}, attribution: ${_this.attribution}, lines: ${_this.lines})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BlockDraftCopyWith<$Res>  {
+  factory $BlockDraftCopyWith(BlockDraft value, $Res Function(BlockDraft) _then) = _$BlockDraftCopyWithImpl;
+@useResult
+$Res call({
+ String id, String type, String tone, bool ordered, LocalizedText title, LocalizedText text, LocalizedText attribution, LocalizedText lines
+});
+
+
+$LocalizedTextCopyWith<$Res> get title;$LocalizedTextCopyWith<$Res> get text;$LocalizedTextCopyWith<$Res> get attribution;$LocalizedTextCopyWith<$Res> get lines;
+
+}
+/// @nodoc
+class _$BlockDraftCopyWithImpl<$Res>
+    implements $BlockDraftCopyWith<$Res> {
+  _$BlockDraftCopyWithImpl(this._self, this._then);
+
+  final BlockDraft _self;
+  final $Res Function(BlockDraft) _then;
+
+/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? tone = null,Object? ordered = null,Object? title = null,Object? text = null,Object? attribution = null,Object? lines = null,}) {
+  return _then(BlockDraft(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,tone: null == tone ? _self.tone : tone // ignore: cast_nullable_to_non_nullable
+as String,ordered: null == ordered ? _self.ordered : ordered // ignore: cast_nullable_to_non_nullable
+as bool,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as LocalizedText,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as LocalizedText,attribution: null == attribution ? _self.attribution : attribution // ignore: cast_nullable_to_non_nullable
+as LocalizedText,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
+as LocalizedText,
+  ));
+}
+/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get title {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.title, (value) {
+    return _then(_self.copyWith(title: value));
+  });
+}/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get text {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.text, (value) {
+    return _then(_self.copyWith(text: value));
+  });
+}/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get attribution {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.attribution, (value) {
+    return _then(_self.copyWith(attribution: value));
+  });
+}/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get lines {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.lines, (value) {
+    return _then(_self.copyWith(lines: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [BlockDraft].
+extension BlockDraftPatterns on BlockDraft {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BlockDraft value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BlockDraft() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BlockDraft value)  $default,){
+final _that = this;
+switch (_that) {
+case _BlockDraft():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BlockDraft value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BlockDraft() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String type,  String tone,  bool ordered,  LocalizedText title,  LocalizedText text,  LocalizedText attribution,  LocalizedText lines)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BlockDraft() when $default != null:
+return $default(_that.id,_that.type,_that.tone,_that.ordered,_that.title,_that.text,_that.attribution,_that.lines);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String type,  String tone,  bool ordered,  LocalizedText title,  LocalizedText text,  LocalizedText attribution,  LocalizedText lines)  $default,) {final _that = this;
+switch (_that) {
+case _BlockDraft():
+return $default(_that.id,_that.type,_that.tone,_that.ordered,_that.title,_that.text,_that.attribution,_that.lines);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String type,  String tone,  bool ordered,  LocalizedText title,  LocalizedText text,  LocalizedText attribution,  LocalizedText lines)?  $default,) {final _that = this;
+switch (_that) {
+case _BlockDraft() when $default != null:
+return $default(_that.id,_that.type,_that.tone,_that.ordered,_that.title,_that.text,_that.attribution,_that.lines);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _BlockDraft implements BlockDraft {
+  const _BlockDraft({this.id = '', this.type = 'callout', this.tone = 'info', this.ordered = false, this.title = LocalizedText.empty, this.text = LocalizedText.empty, this.attribution = LocalizedText.empty, this.lines = LocalizedText.empty});
+  
+
+@override@JsonKey() final  String id;
+@override@JsonKey() final  String type;
+/// Callout tone: info, tip or warning.
+@override@JsonKey() final  String tone;
+/// Numbered list instead of bullets.
+@override@JsonKey() final  bool ordered;
+/// Callout or infobox title, table caption.
+@override@JsonKey() final  LocalizedText title;
+/// Quote or callout text.
+@override@JsonKey() final  LocalizedText text;
+/// Who said the quote.
+@override@JsonKey() final  LocalizedText attribution;
+/// Items, one per line.
+@override@JsonKey() final  LocalizedText lines;
+
+/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BlockDraftCopyWith<_BlockDraft> get copyWith => __$BlockDraftCopyWithImpl<_BlockDraft>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BlockDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.tone, tone) || other.tone == tone)&&(identical(other.ordered, ordered) || other.ordered == ordered)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&(identical(other.attribution, attribution) || other.attribution == attribution)&&(identical(other.lines, lines) || other.lines == lines));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,type,tone,ordered,title,text,attribution,lines);
+}
+
+@override
+String toString() {
+    return 'BlockDraft(id: $id, type: $type, tone: $tone, ordered: $ordered, title: $title, text: $text, attribution: $attribution, lines: $lines)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BlockDraftCopyWith<$Res> implements $BlockDraftCopyWith<$Res> {
+  factory _$BlockDraftCopyWith(_BlockDraft value, $Res Function(_BlockDraft) _then) = __$BlockDraftCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String type, String tone, bool ordered, LocalizedText title, LocalizedText text, LocalizedText attribution, LocalizedText lines
+});
+
+
+@override $LocalizedTextCopyWith<$Res> get title;@override $LocalizedTextCopyWith<$Res> get text;@override $LocalizedTextCopyWith<$Res> get attribution;@override $LocalizedTextCopyWith<$Res> get lines;
+
+}
+/// @nodoc
+class __$BlockDraftCopyWithImpl<$Res>
+    implements _$BlockDraftCopyWith<$Res> {
+  __$BlockDraftCopyWithImpl(this._self, this._then);
+
+  final _BlockDraft _self;
+  final $Res Function(_BlockDraft) _then;
+
+/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? tone = null,Object? ordered = null,Object? title = null,Object? text = null,Object? attribution = null,Object? lines = null,}) {
+  return _then(_BlockDraft(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,tone: null == tone ? _self.tone : tone // ignore: cast_nullable_to_non_nullable
+as String,ordered: null == ordered ? _self.ordered : ordered // ignore: cast_nullable_to_non_nullable
+as bool,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as LocalizedText,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as LocalizedText,attribution: null == attribution ? _self.attribution : attribution // ignore: cast_nullable_to_non_nullable
+as LocalizedText,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
+as LocalizedText,
+  ));
+}
+
+/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get title {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.title, (value) {
+    return _then(_self.copyWith(title: value));
+  });
+}/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get text {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.text, (value) {
+    return _then(_self.copyWith(text: value));
+  });
+}/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get attribution {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.attribution, (value) {
+    return _then(_self.copyWith(attribution: value));
+  });
+}/// Create a copy of BlockDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedTextCopyWith<$Res> get lines {
+  
+  return $LocalizedTextCopyWith<$Res>(_self.lines, (value) {
+    return _then(_self.copyWith(lines: value));
   });
 }
 }
@@ -2056,7 +2540,8 @@ $LocalizedTextCopyWith<$Res> get definition {
 /// @nodoc
 mixin _$SourceRef {
 
- String get title; String get url;
+ String get title; String get url;/// What `[^id]` citation markers in the text point to (optional).
+ String get id;
 /// Create a copy of SourceRef
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2068,20 +2553,20 @@ $SourceRefCopyWith<SourceRef> get copyWith => _$SourceRefCopyWithImpl<SourceRef>
 @override
 bool operator ==(Object other) {
   final _this = this as SourceRef;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SourceRef&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.url, _this.url) || other.url == _this.url));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SourceRef&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SourceRef;
-  return Object.hash(runtimeType,_this.title,_this.url);
+  return Object.hash(runtimeType,_this.title,_this.url,_this.id);
 }
 
 @override
 String toString() {
   final _this = this as SourceRef;
-  return 'SourceRef(title: ${_this.title}, url: ${_this.url})';
+  return 'SourceRef(title: ${_this.title}, url: ${_this.url}, id: ${_this.id})';
 }
 
 
@@ -2092,7 +2577,7 @@ abstract mixin class $SourceRefCopyWith<$Res>  {
   factory $SourceRefCopyWith(SourceRef value, $Res Function(SourceRef) _then) = _$SourceRefCopyWithImpl;
 @useResult
 $Res call({
- String title, String url
+ String title, String url, String id
 });
 
 
@@ -2109,10 +2594,11 @@ class _$SourceRefCopyWithImpl<$Res>
 
 /// Create a copy of SourceRef
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? url = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? url = null,Object? id = null,}) {
   return _then(SourceRef(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -2198,10 +2684,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String url)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String url,  String id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SourceRef() when $default != null:
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   return orElse();
 
 }
@@ -2219,10 +2705,10 @@ return $default(_that.title,_that.url);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String url)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String url,  String id)  $default,) {final _that = this;
 switch (_that) {
 case _SourceRef():
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2239,10 +2725,10 @@ return $default(_that.title,_that.url);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String url)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String url,  String id)?  $default,) {final _that = this;
 switch (_that) {
 case _SourceRef() when $default != null:
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   return null;
 
 }
@@ -2254,11 +2740,13 @@ return $default(_that.title,_that.url);case _:
 
 
 class _SourceRef implements SourceRef {
-  const _SourceRef({this.title = '', this.url = ''});
+  const _SourceRef({this.title = '', this.url = '', this.id = ''});
   
 
 @override@JsonKey() final  String title;
 @override@JsonKey() final  String url;
+/// What `[^id]` citation markers in the text point to (optional).
+@override@JsonKey() final  String id;
 
 /// Create a copy of SourceRef
 /// with the given fields replaced by the non-null parameter values.
@@ -2270,18 +2758,18 @@ _$SourceRefCopyWith<_SourceRef> get copyWith => __$SourceRefCopyWithImpl<_Source
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SourceRef&&(identical(other.title, title) || other.title == title)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SourceRef&&(identical(other.title, title) || other.title == title)&&(identical(other.url, url) || other.url == url)&&(identical(other.id, id) || other.id == id));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,title,url);
+    return Object.hash(runtimeType,title,url,id);
 }
 
 @override
 String toString() {
-    return 'SourceRef(title: $title, url: $url)';
+    return 'SourceRef(title: $title, url: $url, id: $id)';
 }
 
 
@@ -2292,7 +2780,7 @@ abstract mixin class _$SourceRefCopyWith<$Res> implements $SourceRefCopyWith<$Re
   factory _$SourceRefCopyWith(_SourceRef value, $Res Function(_SourceRef) _then) = __$SourceRefCopyWithImpl;
 @override @useResult
 $Res call({
- String title, String url
+ String title, String url, String id
 });
 
 
@@ -2309,10 +2797,278 @@ class __$SourceRefCopyWithImpl<$Res>
 
 /// Create a copy of SourceRef
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? url = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? url = null,Object? id = null,}) {
   return _then(_SourceRef(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$ConnectionDraft {
+
+ String get type; String get articleId;
+/// Create a copy of ConnectionDraft
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ConnectionDraftCopyWith<ConnectionDraft> get copyWith => _$ConnectionDraftCopyWithImpl<ConnectionDraft>(this as ConnectionDraft, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ConnectionDraft;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConnectionDraft&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.articleId, _this.articleId) || other.articleId == _this.articleId));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ConnectionDraft;
+  return Object.hash(runtimeType,_this.type,_this.articleId);
+}
+
+@override
+String toString() {
+  final _this = this as ConnectionDraft;
+  return 'ConnectionDraft(type: ${_this.type}, articleId: ${_this.articleId})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ConnectionDraftCopyWith<$Res>  {
+  factory $ConnectionDraftCopyWith(ConnectionDraft value, $Res Function(ConnectionDraft) _then) = _$ConnectionDraftCopyWithImpl;
+@useResult
+$Res call({
+ String type, String articleId
+});
+
+
+
+
+}
+/// @nodoc
+class _$ConnectionDraftCopyWithImpl<$Res>
+    implements $ConnectionDraftCopyWith<$Res> {
+  _$ConnectionDraftCopyWithImpl(this._self, this._then);
+
+  final ConnectionDraft _self;
+  final $Res Function(ConnectionDraft) _then;
+
+/// Create a copy of ConnectionDraft
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? articleId = null,}) {
+  return _then(ConnectionDraft(
+type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,articleId: null == articleId ? _self.articleId : articleId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ConnectionDraft].
+extension ConnectionDraftPatterns on ConnectionDraft {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ConnectionDraft value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ConnectionDraft() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ConnectionDraft value)  $default,){
+final _that = this;
+switch (_that) {
+case _ConnectionDraft():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ConnectionDraft value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ConnectionDraft() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String type,  String articleId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ConnectionDraft() when $default != null:
+return $default(_that.type,_that.articleId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String type,  String articleId)  $default,) {final _that = this;
+switch (_that) {
+case _ConnectionDraft():
+return $default(_that.type,_that.articleId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String type,  String articleId)?  $default,) {final _that = this;
+switch (_that) {
+case _ConnectionDraft() when $default != null:
+return $default(_that.type,_that.articleId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ConnectionDraft implements ConnectionDraft {
+  const _ConnectionDraft({required this.type, required this.articleId});
+  
+
+@override final  String type;
+@override final  String articleId;
+
+/// Create a copy of ConnectionDraft
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ConnectionDraftCopyWith<_ConnectionDraft> get copyWith => __$ConnectionDraftCopyWithImpl<_ConnectionDraft>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConnectionDraft&&(identical(other.type, type) || other.type == type)&&(identical(other.articleId, articleId) || other.articleId == articleId));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,type,articleId);
+}
+
+@override
+String toString() {
+    return 'ConnectionDraft(type: $type, articleId: $articleId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ConnectionDraftCopyWith<$Res> implements $ConnectionDraftCopyWith<$Res> {
+  factory _$ConnectionDraftCopyWith(_ConnectionDraft value, $Res Function(_ConnectionDraft) _then) = __$ConnectionDraftCopyWithImpl;
+@override @useResult
+$Res call({
+ String type, String articleId
+});
+
+
+
+
+}
+/// @nodoc
+class __$ConnectionDraftCopyWithImpl<$Res>
+    implements _$ConnectionDraftCopyWith<$Res> {
+  __$ConnectionDraftCopyWithImpl(this._self, this._then);
+
+  final _ConnectionDraft _self;
+  final $Res Function(_ConnectionDraft) _then;
+
+/// Create a copy of ConnectionDraft
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? type = null,Object? articleId = null,}) {
+  return _then(_ConnectionDraft(
+type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,articleId: null == articleId ? _self.articleId : articleId // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

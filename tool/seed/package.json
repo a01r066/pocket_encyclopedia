@@ -9,7 +9,10 @@
     "seed:dev": "node seed.mjs --project pocketencyclopedia-dev",
     "seed:dev:mock": "node seed.mjs --project pocketencyclopedia-dev --with-mock",
     "clean:dev:mock": "node seed.mjs --project pocketencyclopedia-dev --clean-mock",
-    "seed:emulator:mock": "FIRESTORE_EMULATOR_HOST=localhost:8080 node seed.mjs --project demo-encyclopedia --with-mock"
+    "seed:emulator:mock": "FIRESTORE_EMULATOR_HOST=localhost:8080 node seed.mjs --project demo-encyclopedia --with-mock",
+    "test": "node --test test/*.test.mjs",
+    "migrate:list": "node migrate.mjs --list",
+    "migrate:emulator": "FIRESTORE_EMULATOR_HOST=localhost:8080 node migrate.mjs --project demo-encyclopedia"
   },
   "dependencies": {
     "firebase-admin": "^14.5.1"

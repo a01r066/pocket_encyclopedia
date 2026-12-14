@@ -1,7 +1,7 @@
 // Callable functions for the admin portal (admin/). Each one checks the
 // caller's `role` claim; see src/roles.js and firebase/firestore.rules.
 import { setGlobalOptions } from 'firebase-functions';
-import { onCall, onRequest } from 'firebase-functions/https';
+import { HttpsError, onCall, onRequest } from 'firebase-functions/https';
 import { onSchedule } from 'firebase-functions/scheduler';
 import { defineBoolean, defineSecret, defineString } from 'firebase-functions/params';
 import { initializeApp } from 'firebase-admin/app';
@@ -13,6 +13,18 @@ import { requireAdmin, requireString } from './src/roles.js';
 import { listUsers, setUserRole } from './src/users.js';
 import { removePackage } from './src/packages.js';
 import { verifyPurchase as verify } from './src/purchases.js';
+import { deleteAccount } from './src/account.js';
+import { computeTrending, publishScheduled, recordUsage } from './src/stats.js';
+import {
+  FALLBACK_INDEX,
+  articleHead,
+  articleIdFromPath,
+  articleMeta,
+  buildSitemap,
+  injectIntoIndex,
+  originOf,
+  robotsTxt,
+} from './src/seo.js';
 import {
   handleWebhook,
   paypalClient,
@@ -39,6 +51,13 @@ export const adminRemovePackage = onCall({ timeoutSeconds: 300 }, async (request
   const actorUid = requireAdmin(request);
   const packageId = requireString(request.data, 'packageId', { max: 80 });
   return removePackage(getFirestore(), getStorage().bucket(), { actorUid, packageId });
+});
+
+// The signed-in reader deletes their own account (Profile → Privacy).
+export const deleteMyAccount = onCall(async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError('unauthenticated', 'Sign in first.');
+  return deleteAccount(getAuth(), getFirestore(), uid);
 });
 
 // Premium (app). Set per project in functions/.env.<projectId>; the App
@@ -94,7 +113,8 @@ export const verifyPurchase = onCall(
   },
 );
 
-// Premium bought on the web with PayPal (web_onboarding/). Settings in
+// Premium bought on the web reader with PayPal (lib/features/premium/
+// presentation/widgets/web_checkout.dart). Settings in
 // functions/.env.<projectId>; the client secret is a secret. See
 // docs/web-onboarding.md.
 const paypalEnv = defineString('PAYPAL_ENV', { default: 'sandbox' });
@@ -167,3 +187,87 @@ export const paypalDailySync = onSchedule(
     console.log(`PayPal daily sync refreshed ${n} subscription(s).`);
   },
 );
+
+// Anonymous usage counts from the app (Discover → Trending, admin
+// dashboard). No sign-in needed; App Check is enforced in prod.
+export const logUsage = onCall({ enforceAppCheck, maxInstances: 10 }, async (request) =>
+  recordUsage(getFirestore(), request.data),
+);
+
+export const trendingDaily = onSchedule({ schedule: 'every day 03:30', timeZone: 'Asia/Ho_Chi_Minh' }, async () => {
+  await computeTrending(getFirestore());
+});
+
+// Admin → article → Schedule.
+export const publishScheduledArticles = onSchedule({ schedule: 'every 15 minutes', timeZone: 'Asia/Ho_Chi_Minh' }, async () => {
+  await publishScheduled(getFirestore());
+});
+
+// Web reader SEO (functions/src/seo.js). Hosting rewrites /article/**,
+// /sitemap.xml and /robots.txt here; responses are cached by the Hosting CDN.
+const siteIndexable = defineBoolean('SITE_INDEXABLE', { default: false });
+
+let indexCache = { html: null, at: 0, origin: null };
+
+async function appIndex(origin) {
+  const fresh = indexCache.html && indexCache.origin === origin && Date.now() - indexCache.at < 5 * 60 * 1000;
+  if (fresh) return indexCache.html;
+  try {
+    // A static file, so Hosting serves it directly (no loop back here).
+    const res = await fetch(`${origin}/index.html`, { signal: AbortSignal.timeout(4000) });
+    if (!res.ok) throw new Error(`index.html: HTTP ${res.status}`);
+    indexCache = { html: await res.text(), at: Date.now(), origin };
+    return indexCache.html;
+  } catch (e) {
+    console.warn('Using the fallback index.html', e.message);
+    return FALLBACK_INDEX;
+  }
+}
+
+const defaultHost = () => `${process.env.GCLOUD_PROJECT}.web.app`;
+
+export const seoArticle = onRequest({ maxInstances: 10, memory: '256MiB' }, async (req, res) => {
+  const origin = originOf(req, defaultHost());
+  const index = await appIndex(origin);
+  const id = articleIdFromPath(req.path);
+  const snap = id ? await getFirestore().doc(`articles/${id}`).get() : null;
+  if (!snap?.exists || snap.get('status') !== 'published') {
+    // The app shows its own "not found"; search engines get a 404.
+    res.status(404).set('Cache-Control', 'public, max-age=60, s-maxage=300').send(index);
+    return;
+  }
+  const meta = articleMeta(origin, id, snap.data(), String(req.query.lang ?? 'en'));
+  res
+    .status(200)
+    .set('Content-Type', 'text/html; charset=utf-8')
+    .set('Cache-Control', 'public, max-age=300, s-maxage=3600')
+    .set('Content-Language', meta.lang)
+    .send(injectIntoIndex(index, { ...articleHead(meta), lang: meta.lang }));
+});
+
+export const sitemap = onRequest({ maxInstances: 2 }, async (req, res) => {
+  const origin = originOf(req, defaultHost());
+  const db = getFirestore();
+  const [articles, categories, collections] = await Promise.all([
+    db.collection('articles').where('status', '==', 'published').limit(5000).get(),
+    db.collection('categories').select().get(),
+    db.collection('collections').where('status', '==', 'published').select().get(),
+  ]);
+  res
+    .set('Content-Type', 'application/xml; charset=utf-8')
+    .set('Cache-Control', 'public, max-age=3600, s-maxage=21600')
+    .send(
+      buildSitemap(origin, {
+        articles: articles.docs.map((d) => ({ id: d.id, doc: d.data() })),
+        categories: categories.docs.map((d) => d.id),
+        collections: collections.docs.map((d) => d.id),
+      }),
+    );
+});
+
+export const robots = onRequest({ maxInstances: 2 }, (req, res) => {
+  res
+    .set('Content-Type', 'text/plain; charset=utf-8')
+    .set('Cache-Control', 'public, max-age=3600, s-maxage=86400')
+    .send(robotsTxt(originOf(req, defaultHost()), { indexable: siteIndexable.value() }));
+});

@@ -4,16 +4,17 @@
 //     --out=lib/firebase_options_dev.dart \
 //     --ios-bundle-id=com.pocketencyclopedia.app.dev \
 //     --android-package-name=com.pocketencyclopedia.app.dev \
-//     --platforms=android,ios
+//     --platforms=android,ios,web
 //
 // bootstrap.dart refuses to start while these placeholder values are present.
 // ignore_for_file: lines_longer_than_80_chars
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, TargetPlatform;
+    show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
+    if (kIsWeb) return web;
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
@@ -23,6 +24,16 @@ class DefaultFirebaseOptions {
         throw UnsupportedError('Only Android and iOS are configured.');
     }
   }
+
+  /// The project's web app (shared with the admin portal). Public values.
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyAAoWz803J3sWs_Wy-jOsnpw_kTYyAD4Yg',
+    appId: '1:754999400034:web:6e588d23cc195f92ad233b',
+    messagingSenderId: '754999400034',
+    projectId: 'pocketencyclopedia-dev',
+    authDomain: 'pocketencyclopedia-dev.firebaseapp.com',
+    storageBucket: 'pocketencyclopedia-dev.firebasestorage.app',
+  );
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyB7S2hHcfXqpch3X6jbTaMVDeGDSed06Ok',

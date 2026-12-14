@@ -47,7 +47,6 @@ class StreakSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final streak = ref.watch(streakProvider);
-    final reminder = ref.watch(reminderProvider);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
@@ -70,29 +69,50 @@ class StreakSheet extends ConsumerWidget {
               l10n.streakHowItWorks,
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
-            const Divider(height: 32),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              secondary: const Icon(Icons.notifications_outlined),
-              title: Text(l10n.reminderTitle),
-              subtitle: Text(reminder == null
-                  ? l10n.reminderOff
-                  : l10n.reminderAt(_format(context, reminder))),
-              value: reminder != null,
-              onChanged: (on) => _change(context, ref, on: on, current: reminder),
-            ),
-            if (reminder != null)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  icon: const Icon(Icons.schedule),
-                  label: Text(l10n.reminderChangeTime),
-                  onPressed: () => _change(context, ref, on: true, current: reminder, pickTime: true),
-                ),
-              ),
+            if (remindersSupported) ...[
+              const Divider(height: 32),
+              const ReminderControls(),
+            ],
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Daily reminder switch and time, behind the parental gate. Used in the
+/// streak sheet and Settings → Notifications.
+class ReminderControls extends ConsumerWidget {
+  const ReminderControls({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final reminder = ref.watch(reminderProvider);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          secondary: const Icon(Icons.notifications_outlined),
+          title: Text(l10n.reminderTitle),
+          subtitle: Text(reminder == null
+              ? l10n.reminderOff
+              : l10n.reminderAt(_format(context, reminder))),
+          value: reminder != null,
+          onChanged: (on) => _change(context, ref, on: on, current: reminder),
+        ),
+        if (reminder != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.schedule),
+              label: Text(l10n.reminderChangeTime),
+              onPressed: () => _change(context, ref, on: true, current: reminder, pickTime: true),
+            ),
+          ),
+      ],
     );
   }
 

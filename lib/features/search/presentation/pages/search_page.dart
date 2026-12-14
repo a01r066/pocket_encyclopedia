@@ -9,8 +9,12 @@ import '../../../../l10n/l10n.dart';
 import '../../../answers/domain/answer.dart';
 import '../../../answers/presentation/providers/answers_providers.dart';
 import '../../../answers/presentation/widgets/answer_card.dart';
+import '../../../encyclopedia/domain/entities/category.dart';
 import '../../../encyclopedia/domain/entities/article.dart';
+import '../../../encyclopedia/presentation/providers/encyclopedia_providers.dart';
+import '../../../encyclopedia/presentation/widgets/article_block_view.dart' show contentTypeIcon;
 import '../../../encyclopedia/presentation/widgets/article_tile.dart';
+import '../../../encyclopedia/presentation/widgets/content_type_labels.dart';
 import '../providers/search_providers.dart';
 
 class SearchPage extends ConsumerStatefulWidget {
@@ -38,6 +42,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       );
     }
     ref.read(searchTextProvider.notifier).state = text;
+    ref.read(searchCategoryProvider.notifier).state = null;
+    ref.read(searchTypeProvider.notifier).state = null;
+    ref.read(searchVisibleProvider.notifier).state = searchPageSize;
   }
 
   void _remember() =>
@@ -93,6 +100,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
               AsyncValue(:final value) when value != null => _Results(
                   query: text,
                   articles: value,
+                  suggestions: ref.watch(titleSuggestionsProvider),
                   answer: answer,
                   onOpenAnswer: _remember,
                   onOpen: (a) {
@@ -119,12 +127,17 @@ class _Results extends StatelessWidget {
     required this.query,
     required this.articles,
     required this.onOpen,
+    this.suggestions = const [],
     this.answer,
     this.onOpenAnswer,
   });
 
   final String query;
   final List<Article> articles;
+
+  /// Title matches for partly typed words, shown above the results when
+  /// they add something.
+  final List<Article> suggestions;
   final ValueChanged<Article> onOpen;
 
   /// A short answer shown above the articles, for questions.
@@ -132,49 +145,135 @@ class _Results extends StatelessWidget {
   final VoidCallback? onOpenAnswer;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Consumer(builder: (context, ref, _) {
+    final l10n = context.l10n;
     final answer = this.answer;
-    if (answer != null) {
-      // The answer's own article comes first in the list below it.
-      final sorted = [
-        ...articles.where((a) => a.id == answer.articleId),
-        ...articles.where((a) => a.id != answer.articleId),
-      ];
-      return ListView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: const EdgeInsets.only(bottom: 8),
-        children: [
-          AnswerCard(answer: answer, onOpen: onOpenAnswer),
-          for (final (i, a) in sorted.indexed) ...[
-            if (i > 0) const Divider(indent: 82, height: 1),
-            ArticleTile(
-              title: a.title,
-              subtitle: a.summary,
-              categoryId: a.categoryId,
-              onTap: () => onOpen(a),
-            ),
-          ],
-        ],
-      );
-    }
-    if (articles.isEmpty) {
+    final chosen = ref.watch(searchCategoryProvider);
+    final chosenType = ref.watch(searchTypeProvider);
+    final visible = ref.watch(searchVisibleProvider);
+    // The answer's own article comes first.
+    final sorted = answer == null
+        ? articles
+        : [
+            ...articles.where((a) => a.id == answer.articleId),
+            ...articles.where((a) => a.id != answer.articleId),
+          ];
+    // Filters by top-level subject; a sub-subject counts for its parent.
+    final tree = ref.watch(categoriesProvider).value ?? const <Category>[];
+    final categoryIds = <String>{for (final a in sorted) tree.rootOf(a.categoryId)}.toList();
+    final types = <ContentType>{for (final a in sorted) a.contentType}.toList();
+    final shown = [
+      for (final a in sorted)
+        if ((chosen == null || tree.rootOf(a.categoryId) == chosen) &&
+            (chosenType == null || a.contentType == chosenType))
+          a,
+    ];
+    final found = {for (final a in articles) a.id};
+    final extra = [
+      for (final s in suggestions)
+        if (!found.contains(s.id)) s,
+    ];
+    if (articles.isEmpty && answer == null && extra.isEmpty) {
       return MessageView(
         icon: Icons.travel_explore,
-        title: context.l10n.searchNoResults(query.trim()),
-        message: context.l10n.searchNoResultsHint,
+        title: l10n.searchNoResults(query.trim()),
+        message: l10n.searchNoResultsHint,
       );
     }
-    return ListView.separated(
+    Widget tile(Article a, {bool suggestion = false}) => ArticleTile(
+      title: a.title,
+      subtitle: suggestion ? null : a.summary,
+      categoryId: a.categoryId,
+      onTap: () => onOpen(a),
+    );
+    return ListView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      itemCount: articles.length,
-      separatorBuilder: (_, _) => const Divider(indent: 82, height: 1),
-      itemBuilder: (context, i) => ArticleTile(
-        title: articles[i].title,
-        subtitle: articles[i].summary,
-        categoryId: articles[i].categoryId,
-        onTap: () => onOpen(articles[i]),
-      ),
+      padding: const EdgeInsets.only(bottom: 8),
+      children: [
+        if (answer != null) AnswerCard(answer: answer, onOpen: onOpenAnswer),
+        if (extra.isNotEmpty) ...[
+          _Heading(l10n.searchTitleSuggestions),
+          for (final a in extra) tile(a, suggestion: true),
+          if (shown.isNotEmpty) _Heading(l10n.searchResultsHeading),
+        ],
+        if (categoryIds.length > 1)
+          SizedBox(
+            height: 52,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              children: [
+                ChoiceChip(
+                  label: Text(l10n.searchAllSubjects),
+                  selected: chosen == null,
+                  onSelected: (_) => ref.read(searchCategoryProvider.notifier).state = null,
+                ),
+                for (final id in categoryIds)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: ChoiceChip(
+                      label: Text(ref.watch(categoryProvider(id))?.title ?? id),
+                      selected: chosen == id,
+                      onSelected: (_) => ref.read(searchCategoryProvider.notifier).state = id,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        if (types.length > 1)
+          SizedBox(
+            height: 52,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              children: [
+                ChoiceChip(
+                  label: Text(l10n.searchAllTypes),
+                  selected: chosenType == null,
+                  onSelected: (_) => ref.read(searchTypeProvider.notifier).state = null,
+                ),
+                for (final t in types)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: ChoiceChip(
+                      avatar: Icon(contentTypeIcon(t), size: 18),
+                      label: Text(contentTypeLabel(l10n, t)),
+                      selected: chosenType == t,
+                      onSelected: (_) => ref.read(searchTypeProvider.notifier).state = t,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        for (final (i, a) in shown.take(visible).indexed) ...[
+          if (i > 0) const Divider(indent: 82, height: 1),
+          tile(a),
+        ],
+        if (shown.length > visible)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: Center(
+              child: OutlinedButton(
+                onPressed: () => ref.read(searchVisibleProvider.notifier).state = visible + searchPageSize,
+                child: Text(l10n.searchShowMore(shown.length - visible)),
+              ),
+            ),
+          ),
+      ],
+    );
+  });
+}
+
+class _Heading extends StatelessWidget {
+  const _Heading(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+      child: Text(text, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
     );
   }
 }

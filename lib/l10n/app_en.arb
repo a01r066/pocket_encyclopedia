@@ -612,5 +612,396 @@
       }
     }
   },
-  "reportShowAnswer": "Show the answer"
+  "reportShowAnswer": "Show the answer",
+  "tabDiscover": "Discover",
+  "tabProfile": "Profile",
+  "seeAll": "See all",
+  "discoverGreeting": "Hello, {name}",
+  "@discoverGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discoverSubheading": "Here is something new to wonder about today.",
+  "exploreFeatured": "Featured",
+  "exploreTrending": "Trending this week",
+  "exploreRecentlyUpdated": "Recently updated",
+  "exploreEditorsPicks": "Editors' picks",
+  "exploreMoreWays": "More ways to explore",
+  "exploreQuizzesSubtitle": "Test what you know, with an explanation for every answer.",
+  "exploreSectionEmpty": "Nothing here yet. Check back soon.",
+  "profileFamilyGroup": "Family",
+  "profileReportSubtitle": "See what everyone read this week",
+  "settingsTitle": "Settings",
+  "profileAboutGroup": "About and policies",
+  "profileAboutSubtitle": "Sources, credits and licences",
+  "profileVersion": "Version {version}",
+  "@profileVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSignedOutTitle": "Keep reading in step",
+  "profileSignedOutBody": "A grown-up can sign in to save articles, keep reading history and Premium on every device.",
+  "profileFamilyAccount": "Family account",
+  "profileManageAccount": "Manage",
+  "profileReadingNow": "{name} is reading",
+  "@profileReadingNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSwitchReader": "Tap to switch reader",
+  "profilePremiumOn": "Premium is on",
+  "profilePremiumOff": "Extra readers, every field guide and learning path",
+  "profilePremiumWeb": "Get the family plan with PayPal, or sign in to an account that has it",
+  "settingsLanguage": "Language",
+  "settingsReading": "Reading",
+  "settingsNotifications": "Notifications",
+  "settingsPrivacy": "Privacy",
+  "legalEditorialPolicy": "How we write articles",
+  "legalSourcesPolicy": "Where our facts come from",
+  "legalCopyright": "Copyright and credits",
+  "legalPrivacy": "Privacy",
+  "legalTerms": "Terms of use",
+  "legalReadFull": "Read the full version",
+  "languageDevice": "Device language",
+  "languageDeviceHint": "Follows your phone or browser",
+  "languageHint": "The language of the app and its articles.",
+  "languageArticlesNote": "When an article is not written in this language yet, the app says so and offers the version that exists.",
+  "settingsReadingHint": "Reading settings for {name}. Each reader has their own level.",
+  "@settingsReadingHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNotificationsHint": "One gentle reminder a day, only if you turn it on.",
+  "privacyOnDeviceTitle": "On this device",
+  "privacyOnDeviceBody": "Readers, reading levels, streaks, the family report and recent searches stay on this device.",
+  "privacyAccountTitle": "With a family account",
+  "privacyAccountBody": "Saved articles, reading history and Premium are kept with the account so they follow you to other devices.",
+  "privacyNeverTitle": "Never",
+  "privacyNeverBody": "No ads, no ad trackers, no third-party analytics, and no selling of personal information.",
+  "privacyClearSearches": "Clear recent searches",
+  "privacySearchesCleared": "Recent searches cleared",
+  "deleteAccountTitle": "Delete account",
+  "deleteAccountSubtitle": "Removes the account and everything saved with it",
+  "deleteAccountConfirmTitle": "Delete this account?",
+  "deleteAccountConfirmBody": "Saved articles, reading history and the account itself will be deleted. This cannot be undone. Subscriptions are not cancelled: cancel them in the App Store, Google Play or PayPal first.",
+  "deleteAccountConfirm": "Delete",
+  "deleteAccountDone": "Your account has been deleted",
+  "historyContinueAt": "Continue reading · {percent}%",
+  "@historyContinueAt": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionArticleCount": "{count, plural, =1{1 article} other{{count} articles}}",
+  "@collectionArticleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionsTitle": "Collections",
+  "collectionsSubtitle": "Reading lists on a theme, put together by our editors",
+  "collectionNotFound": "This collection is no longer available.",
+  "collectionKicker": "Collection",
+  "collectionProgress": "{done} of {total} read",
+  "@collectionProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionContinue": "Continue",
+  "collectionStart": "Start reading",
+  "collectionSave": "Save collection",
+  "collectionUnsave": "Remove from saved",
+  "collectionSignInToSave": "A grown-up can sign in to save collections.",
+  "collectionsBrowse": "Browse collections",
+  "historyFinished": "Finished",
+  "historyProgress": "{percent}% read",
+  "@historyProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "savedArticlesTab": "Articles",
+  "historyTitle": "History",
+  "savedCollectionsEmpty": "Collections you save show up here.",
+  "historyEmpty": "Articles you read show up here, so you can pick up where you left off.",
+  "historySynced": "Kept in step on every device signed in to this account.",
+  "historyThisDevice": "Kept on this device. Sign in to keep it on every device.",
+  "historyClear": "Clear",
+  "historyClearTitle": "Clear reading history?",
+  "historyClearBody": "This removes the list and where each article was left off, on this device and in the account.",
+  "searchTitleSuggestions": "Titles",
+  "searchResultsHeading": "Results",
+  "searchAllSubjects": "All subjects",
+  "citationLabel": "Source {number}",
+  "@citationLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "typeArticle": "Article",
+  "typePerson": "Person",
+  "typePlace": "Place",
+  "typeEvent": "Event",
+  "typeConcept": "Idea",
+  "typeOrganization": "Group",
+  "typeSpecies": "Living thing",
+  "searchAllTypes": "All kinds",
+  "feedbackReport": "Report a problem",
+  "feedbackThanks": "Thank you. Our editors will take a look.",
+  "feedbackMistake": "Something is wrong",
+  "feedbackUnclear": "Hard to understand",
+  "feedbackPicture": "Problem with a picture",
+  "feedbackOther": "Something else",
+  "feedbackNote": "What should we look at? (optional)",
+  "feedbackNoteHint": "Please don't include names, email addresses or other personal details.",
+  "feedbackSend": "Send",
+  "articleNotInVietnamese": "This article isn't written in Tiếng Việt yet, so you're reading the English version.",
+  "articleNotInLanguage": "This article isn't written in your language yet, so you're reading the English version.",
+  "privacyCountsTitle": "Anonymous counts",
+  "privacyCountsBody": "To see which articles are read and which searches find nothing, the app sends totals without any account, device or reader details: which articles were opened, how many searches were made, single words that found nothing (kept for 30 days), and whether the app ran on iPhone, Android or the web and in which language. Reports you send with “Report a problem” carry no account details either.",
+  "webPayIntro": "Premium belongs to your family account, so it also works in the app on any phone or tablet where you sign in.",
+  "webPayAnnual": "Family, yearly",
+  "webPayMonthly": "Family, monthly",
+  "webPayPerYear": "{price}/year",
+  "@webPayPerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "webPayPerMonth": "{price}/month",
+  "@webPayPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "webPayTrialThen": "{days} days free, then {price}/year",
+  "@webPayTrialThen": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "webPaySave": "Save {percent}%",
+  "@webPaySave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "webPayTrialBadge": "{days} days free",
+  "@webPayTrialBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "webPayAdult": "I'm a parent or guardian, 18 or older, and I will pay for this subscription",
+  "webPaySignInBody": "Sign in or create a family account first. Premium is attached to that account.",
+  "webPaySignIn": "Sign in or create account",
+  "webPaySignedInAs": "Signed in as {email}",
+  "@webPaySignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "webPayBody": "You'll confirm the subscription in PayPal, with your PayPal balance, bank account or card.",
+  "webPayRenew": "Renews automatically until you cancel. Cancel any time in PayPal before the next payment. Premium is for one family account and up to 5 readers.",
+  "webPayChecking": "Confirming with PayPal…",
+  "webPayNotReady": "Payments are not set up on this site yet.",
+  "webPayNotReadyDev": "Missing PayPal settings: {list}. See docs/web-onboarding.md.",
+  "@webPayNotReadyDev": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "webPayLoadFailed": "PayPal couldn't load. Check your connection and try again.",
+  "webPayDoneTitle": "Premium is on!",
+  "webPayDoneBody": "On your child's phone or tablet, open Pocket Encyclopedia, tap the account button and sign in with {email}.",
+  "@webPayDoneBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "webPayDoneTrial": "Your free trial ends in {days} days. PayPal will email you before the first payment.",
+  "@webPayDoneTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "webPayErrPayment": "The payment didn't go through. You haven't been charged.",
+  "webPayErrVerify": "PayPal approved it, but we couldn't confirm yet. Premium will turn on by itself within a few minutes; you won't be charged twice.",
+  "webPayErrOtherAccount": "That subscription belongs to another account.",
+  "webPayManage": "Manage or cancel any time in your PayPal account under Automatic payments.",
+  "webSiteDescription": "Illustrated, carefully reviewed articles for curious kids and the grown-ups who read with them. In English and Vietnamese.",
+  "categoryPartOf": "Part of {subject}",
+  "@categoryPartOf": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "searchShowMore": "Show more ({count} more)",
+  "@searchShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineTitle": "Timeline",
+  "timelineSubtitle": "Events and lives in order",
+  "timelineEmpty": "Nothing on the timeline yet. Articles appear here once an editor adds a date.",
+  "timelineBce": "BCE",
+  "timelineBefore": "Before {year}",
+  "@timelineBefore": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineSince": "{year} to today",
+  "@timelineSince": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "mapTitle": "Map",
+  "mapSubtitle": "Places around the world",
+  "mapEmpty": "No places on the map yet. Articles appear here once an editor adds where they are.",
+  "mapShowList": "Show as a list",
+  "mapShowMap": "Show the map",
+  "mapSemantics": "World map with {count} places. Use the list for each place.",
+  "@mapSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapHere": "{count} articles here",
+  "@mapHere": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapRead": "Read",
+  "mapZoomHint": "Pinch or scroll to zoom. Tap a dot.",
+  "mapCredit": "Map outline: Natural Earth (public domain)",
+  "articleSeeOnTimeline": "On the timeline",
+  "articleSeeOnMap": "On the map",
+  "articleWhen": "When: {value}",
+  "@articleWhen": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "articleWhere": "Where: {value}",
+  "@articleWhere": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineSave": "Read offline",
+  "offlineSaved": "On this device",
+  "offlineSaving": "Saving…",
+  "offlineRemove": "Remove from this device",
+  "offlineFull": "You can keep up to {count} articles on this device. Remove one first.",
+  "@offlineFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineFailed": "Couldn't save it. Check your connection and try again.",
+  "offlineTitle": "On this device",
+  "offlineHint": "Read these without a connection. No account needed.",
+  "becauseYouRead": "Because you read {title}",
+  "@becauseYouRead": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionsTitle": "How it connects",
+  "connectionsExplore": "Explore connections",
+  "connectionsMapLabel": "Connections of {title}: {count} articles. The list below names each one.",
+  "@connectionsMapLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connPartOf": "Part of",
+  "connIncludes": "Includes",
+  "connCauses": "Led to",
+  "connCausedBy": "Caused by",
+  "connInfluenced": "Influenced",
+  "connInfluencedBy": "Influenced by",
+  "connCreatedBy": "Made by",
+  "connCreated": "Made",
+  "connLocatedIn": "Found in",
+  "connLocationOf": "Home to",
+  "connRelatedTo": "Linked to",
+  "connectionsEmpty": "No links for this topic yet. Open the article to read it on its own.",
+  "connectionsOpenArticle": "Open the article"
 }

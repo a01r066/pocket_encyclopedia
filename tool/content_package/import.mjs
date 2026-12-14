@@ -78,7 +78,7 @@ const bucket = getStorage().bucket(bucketName);
 // ------------------------------------------------------------ remove
 if (removeId) {
   let removed = 0;
-  for (const col of ['articles', 'categories', 'quizzes']) {
+  for (const col of ['articles', 'categories', 'quizzes', 'media']) {
     const snap = await db.collection(col).where('packageId', '==', removeId).get();
     for (let i = 0; i < snap.docs.length; i += 400) {
       const b = db.batch();
@@ -142,6 +142,7 @@ const writes = [
     reviewedBy: null,
   }]),
   ...docs.quizzes.map((q) => ['quizzes', q.id, q.data]),
+  ...docs.media.map((x) => ['media', x.id, x.data]),
 ];
 for (let i = 0; i < writes.length; i += 400) {
   const b = db.batch();

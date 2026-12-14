@@ -5,6 +5,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
@@ -32,8 +33,9 @@ Future<void> bootstrap() async {
   };
   if (options.apiKey == 'REPLACE_ME') {
     throw StateError(
-      'Firebase is not configured for the ${F.name} flavor. Run '
-      '`flutterfire configure` (see README) to generate '
+      'Firebase is not configured for the ${F.name} flavor'
+      '${kIsWeb ? ' on the web' : ''}. Run `flutterfire configure` (see '
+      'README and docs/web-reader.md) to fill in '
       'lib/firebase_options_${F.name}.dart.',
     );
   }
@@ -41,14 +43,21 @@ Future<void> bootstrap() async {
   // project. No GoogleService-Info.plist is bundled on iOS.
   await Firebase.initializeApp(options: options);
 
-  await FirebaseAppCheck.instance.activate(
-    providerAndroid: kDebugMode
-        ? const AndroidDebugProvider()
-        : const AndroidPlayIntegrityProvider(),
-    providerApple: kDebugMode
-        ? const AppleDebugProvider()
-        : const AppleAppAttestWithDeviceCheckFallbackProvider(),
-  );
+  // The web reader uses reCAPTCHA Enterprise when a site key is given
+  // (--dart-define=RECAPTCHA_SITE_KEY=…); without one it runs unattested,
+  // which is fine because nothing it calls enforces App Check.
+  const recaptchaKey = String.fromEnvironment('RECAPTCHA_SITE_KEY');
+  if (!kIsWeb || recaptchaKey.isNotEmpty) {
+    await FirebaseAppCheck.instance.activate(
+      providerAndroid: kDebugMode
+          ? const AndroidDebugProvider()
+          : const AndroidPlayIntegrityProvider(),
+      providerApple: kDebugMode
+          ? const AppleDebugProvider()
+          : const AppleAppAttestWithDeviceCheckFallbackProvider(),
+      providerWeb: kIsWeb ? ReCaptchaEnterpriseProvider(recaptchaKey) : null,
+    );
+  }
 
   // On-device cache, so articles opened before stay readable offline and
   // reopen fast. Must be set before the first Firestore read.
@@ -64,15 +73,20 @@ Future<void> bootstrap() async {
     retry: _retryPolicy,
   );
 
-  final crashlytics = FirebaseCrashlytics.instance;
-  await crashlytics.setCrashlyticsCollectionEnabled(F.isProd && !kDebugMode);
-  FlutterError.onError = crashlytics.recordFlutterFatalError;
-  PlatformDispatcher.instance.onError = (error, stack) {
-    crashlytics.recordError(error, stack, fatal: true);
-    return true;
-  };
-  unexpectedErrorReporter = (error, stack) =>
-      crashlytics.recordError(error, stack, reason: 'unmapped failure');
+  // Crashlytics has no web SDK; the web keeps Flutter's default handlers.
+  if (!kIsWeb) {
+    final crashlytics = FirebaseCrashlytics.instance;
+    await crashlytics.setCrashlyticsCollectionEnabled(F.isProd && !kDebugMode);
+    FlutterError.onError = crashlytics.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (error, stack) {
+      crashlytics.recordError(error, stack, fatal: true);
+      return true;
+    };
+    unexpectedErrorReporter = (error, stack) =>
+        crashlytics.recordError(error, stack, reason: 'unmapped failure');
+  }
+  _registerFontLicences();
+  _registerMapLicence();
 
   // Eager providers: listeners that must exist before any UI.
   container.read(sessionCleanupProvider);
@@ -80,6 +94,31 @@ Future<void> bootstrap() async {
   container.read(premiumProvider);
 
   runApp(UncontrolledProviderScope(container: container, child: const App()));
+}
+
+/// Bundled fonts (SIL Open Font Licence) appear under About → Licences.
+void _registerFontLicences() {
+  LicenseRegistry.addLicense(() async* {
+    for (final (family, file) in [
+      ('Source Serif 4', 'SourceSerif4-OFL.txt'),
+      ('Roboto', 'Roboto-OFL.txt'),
+    ]) {
+      final text = await rootBundle.loadString('assets/fonts/licences/$file');
+      yield LicenseEntryWithLineBreaks([family], text);
+    }
+  });
+}
+
+/// The Map page's world outline: Natural Earth (public domain) via
+/// world-atlas (ISC).
+void _registerMapLicence() {
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/maps/world-atlas-LICENSE.txt');
+    yield LicenseEntryWithLineBreaks(
+      ['world-atlas (Natural Earth map data)'],
+      'Map outline: Natural Earth, public domain (naturalearthdata.com).\n\n$text',
+    );
+  });
 }
 
 /// Riverpod 3 retries failed providers by default. Only transient network

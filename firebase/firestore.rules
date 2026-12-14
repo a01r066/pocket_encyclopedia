@@ -79,6 +79,17 @@ service cloud.firestore {
       allow create: if staffWrite() || editorCreate();
       allow update: if staffWrite() || editorUpdate();
       allow delete: if isAdmin();
+
+      // A copy of every staff save (admin → article → History).
+      match /revisions/{revisionId} {
+        allow read: if isEditor();
+        allow create: if isEditor()
+          && request.resource.data.keys().hasOnly(['snapshot', 'action', 'by', 'at'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.at == request.time;
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
     }
 
     match /quizzes/{quizId} {
@@ -103,6 +114,61 @@ service cloud.firestore {
     }
 
     // Downloadable field guides (offline packs). Same workflow as quizzes.
+    // Explore tab sections chosen by admins (featured, editors' picks).
+    match /config/{docId} {
+      // explore: the app's home sections. schema: applied data migrations
+      // (tool/seed/migrate.mjs, Admin SDK only).
+      allow read: if docId == 'explore' || (docId == 'schema' && isEditor());
+      allow write: if docId == 'explore' && staffWrite()
+        && request.resource.data.keys().hasOnly(['featuredId', 'editorsPickIds', 'updatedAt', 'updatedBy'])
+        && request.resource.data.editorsPickIds is list
+        && request.resource.data.editorsPickIds.size() <= 30;
+    }
+
+    // "Report a problem" from readers (signed in or not). Shape and length
+    // are fixed and nothing identifies the reader. Staff read and triage
+    // them in the admin portal; nobody else can read them back.
+    match /feedback/{reportId} {
+      allow create: if request.resource.data.keys().hasOnly(['articleId', 'articleTitle', 'kind', 'message', 'language', 'status', 'createdAt'])
+        && request.resource.data.articleId is string
+        && request.resource.data.articleId.size() > 0
+        && request.resource.data.articleId.size() <= 100
+        && request.resource.data.articleTitle is string
+        && request.resource.data.articleTitle.size() <= 200
+        && request.resource.data.kind in ['mistake', 'unclear', 'picture', 'other']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.language in ['en', 'vi']
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read: if isEditor();
+      allow update: if isEditor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'handledBy', 'handledAt'])
+        && request.resource.data.status in ['new', 'in_progress', 'resolved', 'dismissed']
+        && request.resource.data.handledBy == request.auth.uid
+        && request.resource.data.handledAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // Aggregates written by Cloud Functions (no user data). Readers see the
+    // trending list; staff see the daily counts.
+    match /stats/{docId} {
+      allow read: if docId == 'trending' || isEditor();
+      allow write: if false;
+      match /{rest=**} {
+        allow read: if isEditor();
+        allow write: if false;
+      }
+    }
+
+    // Curated reading lists (Explore → Collections), same workflow as guides.
+    match /collections/{collectionId} {
+      allow read: if resource.data.status == 'published' || isEditor();
+      allow create: if staffWrite() || editorCreate();
+      allow update: if staffWrite() || editorUpdate();
+      allow delete: if isAdmin();
+    }
+
     match /fieldGuides/{guideId} {
       allow read: if resource.data.status == 'published' || isEditor();
       allow create: if staffWrite() || editorCreate();
@@ -116,6 +182,21 @@ service cloud.firestore {
       allow create: if staffWrite() || editorCreate();
       allow update: if staffWrite() || editorUpdate();
       allow delete: if isAdmin();
+    }
+
+    // Saves of quizzes, paths, collections, answers and field guides, like
+    // articles' revisions (admin → History). Same shape and limits.
+    match /{collectionName}/{docId}/revisions/{revisionId} {
+      allow read: if isEditor()
+        && collectionName in ['quizzes', 'paths', 'collections', 'answers', 'fieldGuides'];
+      allow create: if isEditor()
+        && collectionName in ['quizzes', 'paths', 'collections', 'answers', 'fieldGuides']
+        && request.resource.data.keys().hasOnly(['snapshot', 'action', 'by', 'at'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.at == request.time;
+      allow update: if false;
+      allow delete: if isAdmin()
+        && collectionName in ['quizzes', 'paths', 'collections', 'answers', 'fieldGuides'];
     }
 
     // Learning paths: ordered steps through articles.
@@ -146,6 +227,36 @@ service cloud.firestore {
     }
 
     // Role changes and package removals, written by Cloud Functions.
+    // Media library: pictures staff uploaded to content/uploads/media/ with
+    // their licence data. Only the admin portal reads it; articles copy the
+    // picture's URL and credit when it is used.
+    match /media/{mediaId} {
+      function validMedia() {
+        let d = request.resource.data;
+        // packageId: pictures recorded by the content-package importer
+        // (content/<packageId>/...), which editors may correct.
+        return d.keys().hasOnly(['url', 'path', 'contentType', 'bytes', 'title', 'alt', 'credit', 'licence',
+                                 'sourceUrl', 'packageId', 'updatedAt', 'updatedBy'])
+          && d.url is string && d.url.matches('https://.*')
+          && d.path is string && d.path.matches('content/.*')
+          && d.title is string && d.title.size() > 0 && d.title.size() <= 200
+          && d.alt is string && d.alt.size() > 0 && d.alt.size() <= 500
+          && d.credit is string && d.credit.size() <= 300
+          && d.sourceUrl is string && (d.sourceUrl == '' || d.sourceUrl.matches('https://.*'))
+          && d.licence in ['original', 'licensed', 'cc0', 'public-domain', 'cc-by', 'cc-by-sa']
+          && (!(d.licence in ['licensed', 'cc-by', 'cc-by-sa']) || d.credit.size() > 0);
+      }
+      allow read: if isEditor();
+      allow create: if isEditor() && stamped() && validMedia()
+        && request.resource.data.path.matches('content/uploads/media/.*')
+        && !('packageId' in request.resource.data);
+      allow update: if isEditor() && stamped() && validMedia()
+        && request.resource.data.url == resource.data.url
+        && request.resource.data.path == resource.data.path
+        && request.resource.data.get('packageId', null) == resource.data.get('packageId', null);
+      allow delete: if isAdmin();
+    }
+
     match /adminAudit/{entryId} {
       allow read: if isAdmin();
       allow write: if false;
@@ -168,6 +279,40 @@ service cloud.firestore {
           && request.resource.data.createdAt == request.time;
         // Bookmarks are immutable; re-saving is delete + create.
         allow update: if false;
+      }
+
+      // Collections the reader saved (Saved → Collections). Immutable.
+      match /savedCollections/{collectionId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['collectionId', 'title', 'createdAt'])
+          && request.resource.data.collectionId == collectionId
+          && request.resource.data.title is string
+          && request.resource.data.title.size() <= 200
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+      }
+
+      // Reading history and position, synced across the family's devices.
+      // Newest wins: a write may not move readAt backwards, so a stale
+      // offline update can't overwrite newer progress from another device.
+      match /history/{articleId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['articleId', 'title', 'categoryId', 'progress', 'language', 'readAt', 'syncedAt'])
+          && request.resource.data.articleId == articleId
+          && request.resource.data.title is string
+          && request.resource.data.title.size() <= 200
+          && request.resource.data.categoryId is string
+          && request.resource.data.categoryId.size() <= 100
+          && request.resource.data.progress is number
+          && request.resource.data.progress >= 0
+          && request.resource.data.progress <= 1
+          && request.resource.data.language in ['en', 'vi']
+          && request.resource.data.readAt is timestamp
+          && request.resource.data.readAt <= request.time + duration.value(5, 'm')
+          && request.resource.data.syncedAt == request.time
+          && (resource == null || request.resource.data.readAt >= resource.data.readAt);
       }
     }
   }

@@ -8,6 +8,8 @@ import '../../../core/model/localized_text.dart';
 import '../../../core/model/slug.dart';
 import '../../../core/model/workflow.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/workflow_widgets.dart';
+import '../data/quiz_codec.dart';
 import '../../../core/widgets/localized_field.dart';
 import '../../../core/widgets/unsaved_changes.dart';
 import '../../articles/presentation/widgets/article_picker.dart';
@@ -92,10 +94,12 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
       showError(context, problems.first);
       return;
     }
+    final extras = await askWorkflowExtras(context, action, what: 'quiz');
+    if (extras == null || !mounted) return;
     setState(() => _saving = true);
     try {
       final repo = ref.read(quizzesRepositoryProvider);
-      await repo.save(edited: _draft, original: _original, staff: ref.read(currentStaffProvider), action: action);
+      await repo.save(edited: _draft, original: _original, staff: ref.read(currentStaffProvider), action: action, note: extras.note, scheduledAt: extras.at);
       final saved = await repo.get(_draft.id);
       ref.read(unsavedChangesProvider.notifier).set(false);
       if (!mounted) return;
@@ -136,7 +140,7 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (_loadError != null) return Center(child: Text(errorMessage(_loadError!)));
     final staff = ref.watch(currentStaffProvider);
-    final actions = allowedActions(staff, _original?.status, reviewable: false);
+    final actions = allowedActions(staff, _original?.status, reviewable: false, schedulable: true);
     final editable = actions.contains(WorkflowAction.save);
     final categories = ref.watch(categoriesProvider).value ?? const [];
     final theme = Theme.of(context);
@@ -156,6 +160,7 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
           ],
         ),
         const SizedBox(height: 20),
+        if (_original != null) WorkflowBanner(stored: _original!.passthrough),
         if (!editable)
           const Card(child: Padding(padding: EdgeInsets.all(12), child: Text('Published quizzes can only be changed by an admin.'))),
         SectionCard(
@@ -267,6 +272,12 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
             ],
           ),
         ),
+        if (_original != null)
+          HistoryCard(
+            doc: ref.read(quizzesRepositoryProvider).docRef(_draft.id),
+            describe: (snap) => QuizCodec.fromDoc(_draft.id, snap).title.en,
+            onLoad: (snap) => _update(QuizCodec.fromDoc(_draft.id, snap).copyWith(status: _draft.status)),
+          ),
       ],
     );
   }

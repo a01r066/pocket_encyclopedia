@@ -16,9 +16,15 @@ T _$identity<T>(T value) => value;
 mixin _$Article {
 
  String get id; String get title; String get categoryId; String get summary;/// Simpler summary for younger readers; falls back to [summary].
- String? get juniorSummary; int get readingMinutes; Illustration? get hero; List<ArticleSection> get sections; List<KeyFact> get keyFacts; List<String> get relatedIds; List<Source> get sources; List<GlossaryTerm> get glossary; DateTime? get publishedAt; DateTime? get reviewedAt; String? get reviewedBy;/// Credit shown under the article, e.g. "Text © 2026 Publisher".
+ String? get juniorSummary; ContentType get contentType;/// One line under the title.
+ String? get subtitle;/// The language the reader asked for when this article isn't written in
+/// it yet (the text shown is English); null otherwise.
+ String? get missingLanguage; int get readingMinutes; Illustration? get hero; List<ArticleSection> get sections; List<KeyFact> get keyFacts; List<String> get relatedIds; List<Source> get sources; List<GlossaryTerm> get glossary; DateTime? get publishedAt; DateTime? get reviewedAt; DateTime? get updatedAt; String? get reviewedBy;/// Credit shown under the article, e.g. "Text © 2026 Publisher".
  String? get creditLine;/// Content source id; details are on the About screen.
- String? get sourceId;
+ String? get sourceId;/// When it happened or lived (Timeline).
+ ArticleWhen? get when;/// Where it is (Map).
+ ArticlePlace? get place;/// Typed links set on this article (How it connects).
+ List<ArticleConnection> get connections;
 /// Create a copy of Article
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +36,20 @@ $ArticleCopyWith<Article> get copyWith => _$ArticleCopyWithImpl<Article>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Article;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Article&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.juniorSummary, _this.juniorSummary) || other.juniorSummary == _this.juniorSummary)&&(identical(other.readingMinutes, _this.readingMinutes) || other.readingMinutes == _this.readingMinutes)&&(identical(other.hero, _this.hero) || other.hero == _this.hero)&&const DeepCollectionEquality().equals(other.sections, _this.sections)&&const DeepCollectionEquality().equals(other.keyFacts, _this.keyFacts)&&const DeepCollectionEquality().equals(other.relatedIds, _this.relatedIds)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&const DeepCollectionEquality().equals(other.glossary, _this.glossary)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt)&&(identical(other.reviewedAt, _this.reviewedAt) || other.reviewedAt == _this.reviewedAt)&&(identical(other.reviewedBy, _this.reviewedBy) || other.reviewedBy == _this.reviewedBy)&&(identical(other.creditLine, _this.creditLine) || other.creditLine == _this.creditLine)&&(identical(other.sourceId, _this.sourceId) || other.sourceId == _this.sourceId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Article&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.juniorSummary, _this.juniorSummary) || other.juniorSummary == _this.juniorSummary)&&(identical(other.contentType, _this.contentType) || other.contentType == _this.contentType)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle)&&(identical(other.missingLanguage, _this.missingLanguage) || other.missingLanguage == _this.missingLanguage)&&(identical(other.readingMinutes, _this.readingMinutes) || other.readingMinutes == _this.readingMinutes)&&(identical(other.hero, _this.hero) || other.hero == _this.hero)&&const DeepCollectionEquality().equals(other.sections, _this.sections)&&const DeepCollectionEquality().equals(other.keyFacts, _this.keyFacts)&&const DeepCollectionEquality().equals(other.relatedIds, _this.relatedIds)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&const DeepCollectionEquality().equals(other.glossary, _this.glossary)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt)&&(identical(other.reviewedAt, _this.reviewedAt) || other.reviewedAt == _this.reviewedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.reviewedBy, _this.reviewedBy) || other.reviewedBy == _this.reviewedBy)&&(identical(other.creditLine, _this.creditLine) || other.creditLine == _this.creditLine)&&(identical(other.sourceId, _this.sourceId) || other.sourceId == _this.sourceId)&&(identical(other.when, _this.when) || other.when == _this.when)&&(identical(other.place, _this.place) || other.place == _this.place)&&const DeepCollectionEquality().equals(other.connections, _this.connections));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Article;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.categoryId,_this.summary,_this.juniorSummary,_this.readingMinutes,_this.hero,const DeepCollectionEquality().hash(_this.sections),const DeepCollectionEquality().hash(_this.keyFacts),const DeepCollectionEquality().hash(_this.relatedIds),const DeepCollectionEquality().hash(_this.sources),const DeepCollectionEquality().hash(_this.glossary),_this.publishedAt,_this.reviewedAt,_this.reviewedBy,_this.creditLine,_this.sourceId);
+  return Object.hashAll([runtimeType,_this.id,_this.title,_this.categoryId,_this.summary,_this.juniorSummary,_this.contentType,_this.subtitle,_this.missingLanguage,_this.readingMinutes,_this.hero,const DeepCollectionEquality().hash(_this.sections),const DeepCollectionEquality().hash(_this.keyFacts),const DeepCollectionEquality().hash(_this.relatedIds),const DeepCollectionEquality().hash(_this.sources),const DeepCollectionEquality().hash(_this.glossary),_this.publishedAt,_this.reviewedAt,_this.updatedAt,_this.reviewedBy,_this.creditLine,_this.sourceId,_this.when,_this.place,const DeepCollectionEquality().hash(_this.connections)]);
 }
 
 @override
 String toString() {
   final _this = this as Article;
-  return 'Article(id: ${_this.id}, title: ${_this.title}, categoryId: ${_this.categoryId}, summary: ${_this.summary}, juniorSummary: ${_this.juniorSummary}, readingMinutes: ${_this.readingMinutes}, hero: ${_this.hero}, sections: ${_this.sections}, keyFacts: ${_this.keyFacts}, relatedIds: ${_this.relatedIds}, sources: ${_this.sources}, glossary: ${_this.glossary}, publishedAt: ${_this.publishedAt}, reviewedAt: ${_this.reviewedAt}, reviewedBy: ${_this.reviewedBy}, creditLine: ${_this.creditLine}, sourceId: ${_this.sourceId})';
+  return 'Article(id: ${_this.id}, title: ${_this.title}, categoryId: ${_this.categoryId}, summary: ${_this.summary}, juniorSummary: ${_this.juniorSummary}, contentType: ${_this.contentType}, subtitle: ${_this.subtitle}, missingLanguage: ${_this.missingLanguage}, readingMinutes: ${_this.readingMinutes}, hero: ${_this.hero}, sections: ${_this.sections}, keyFacts: ${_this.keyFacts}, relatedIds: ${_this.relatedIds}, sources: ${_this.sources}, glossary: ${_this.glossary}, publishedAt: ${_this.publishedAt}, reviewedAt: ${_this.reviewedAt}, updatedAt: ${_this.updatedAt}, reviewedBy: ${_this.reviewedBy}, creditLine: ${_this.creditLine}, sourceId: ${_this.sourceId}, when: ${_this.when}, place: ${_this.place}, connections: ${_this.connections})';
 }
 
 
@@ -54,7 +60,7 @@ abstract mixin class $ArticleCopyWith<$Res>  {
   factory $ArticleCopyWith(Article value, $Res Function(Article) _then) = _$ArticleCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String categoryId, String summary, String? juniorSummary, int readingMinutes, Illustration? hero, List<ArticleSection> sections, List<KeyFact> keyFacts, List<String> relatedIds, List<Source> sources, List<GlossaryTerm> glossary, DateTime? publishedAt, DateTime? reviewedAt, String? reviewedBy, String? creditLine, String? sourceId
+ String id, String title, String categoryId, String summary, String? juniorSummary, ContentType contentType, String? subtitle, String? missingLanguage, int readingMinutes, Illustration? hero, List<ArticleSection> sections, List<KeyFact> keyFacts, List<String> relatedIds, List<Source> sources, List<GlossaryTerm> glossary, DateTime? publishedAt, DateTime? reviewedAt, DateTime? updatedAt, String? reviewedBy, String? creditLine, String? sourceId, ArticleWhen? when, ArticlePlace? place, List<ArticleConnection> connections
 });
 
 
@@ -71,13 +77,16 @@ class _$ArticleCopyWithImpl<$Res>
 
 /// Create a copy of Article
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? categoryId = null,Object? summary = null,Object? juniorSummary = freezed,Object? readingMinutes = null,Object? hero = freezed,Object? sections = null,Object? keyFacts = null,Object? relatedIds = null,Object? sources = null,Object? glossary = null,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? reviewedBy = freezed,Object? creditLine = freezed,Object? sourceId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? categoryId = null,Object? summary = null,Object? juniorSummary = freezed,Object? contentType = null,Object? subtitle = freezed,Object? missingLanguage = freezed,Object? readingMinutes = null,Object? hero = freezed,Object? sections = null,Object? keyFacts = null,Object? relatedIds = null,Object? sources = null,Object? glossary = null,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? updatedAt = freezed,Object? reviewedBy = freezed,Object? creditLine = freezed,Object? sourceId = freezed,Object? when = freezed,Object? place = freezed,Object? connections = null,}) {
   return _then(Article(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String,juniorSummary: freezed == juniorSummary ? _self.juniorSummary : juniorSummary // ignore: cast_nullable_to_non_nullable
+as String?,contentType: null == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
+as ContentType,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,missingLanguage: freezed == missingLanguage ? _self.missingLanguage : missingLanguage // ignore: cast_nullable_to_non_nullable
 as String?,readingMinutes: null == readingMinutes ? _self.readingMinutes : readingMinutes // ignore: cast_nullable_to_non_nullable
 as int,hero: freezed == hero ? _self.hero : hero // ignore: cast_nullable_to_non_nullable
 as Illustration?,sections: null == sections ? _self.sections : sections // ignore: cast_nullable_to_non_nullable
@@ -87,10 +96,14 @@ as List<String>,sources: null == sources ? _self.sources : sources // ignore: ca
 as List<Source>,glossary: null == glossary ? _self.glossary : glossary // ignore: cast_nullable_to_non_nullable
 as List<GlossaryTerm>,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,reviewedBy: freezed == reviewedBy ? _self.reviewedBy : reviewedBy // ignore: cast_nullable_to_non_nullable
 as String?,creditLine: freezed == creditLine ? _self.creditLine : creditLine // ignore: cast_nullable_to_non_nullable
 as String?,sourceId: freezed == sourceId ? _self.sourceId : sourceId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,when: freezed == when ? _self.when : when // ignore: cast_nullable_to_non_nullable
+as ArticleWhen?,place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
+as ArticlePlace?,connections: null == connections ? _self.connections : connections // ignore: cast_nullable_to_non_nullable
+as List<ArticleConnection>,
   ));
 }
 /// Create a copy of Article
@@ -187,10 +200,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  int readingMinutes,  Illustration? hero,  List<ArticleSection> sections,  List<KeyFact> keyFacts,  List<String> relatedIds,  List<Source> sources,  List<GlossaryTerm> glossary,  DateTime? publishedAt,  DateTime? reviewedAt,  String? reviewedBy,  String? creditLine,  String? sourceId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  ContentType contentType,  String? subtitle,  String? missingLanguage,  int readingMinutes,  Illustration? hero,  List<ArticleSection> sections,  List<KeyFact> keyFacts,  List<String> relatedIds,  List<Source> sources,  List<GlossaryTerm> glossary,  DateTime? publishedAt,  DateTime? reviewedAt,  DateTime? updatedAt,  String? reviewedBy,  String? creditLine,  String? sourceId,  ArticleWhen? when,  ArticlePlace? place,  List<ArticleConnection> connections)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Article() when $default != null:
-return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.creditLine,_that.sourceId);case _:
+return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.missingLanguage,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.publishedAt,_that.reviewedAt,_that.updatedAt,_that.reviewedBy,_that.creditLine,_that.sourceId,_that.when,_that.place,_that.connections);case _:
   return orElse();
 
 }
@@ -208,10 +221,10 @@ return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.junior
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  int readingMinutes,  Illustration? hero,  List<ArticleSection> sections,  List<KeyFact> keyFacts,  List<String> relatedIds,  List<Source> sources,  List<GlossaryTerm> glossary,  DateTime? publishedAt,  DateTime? reviewedAt,  String? reviewedBy,  String? creditLine,  String? sourceId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  ContentType contentType,  String? subtitle,  String? missingLanguage,  int readingMinutes,  Illustration? hero,  List<ArticleSection> sections,  List<KeyFact> keyFacts,  List<String> relatedIds,  List<Source> sources,  List<GlossaryTerm> glossary,  DateTime? publishedAt,  DateTime? reviewedAt,  DateTime? updatedAt,  String? reviewedBy,  String? creditLine,  String? sourceId,  ArticleWhen? when,  ArticlePlace? place,  List<ArticleConnection> connections)  $default,) {final _that = this;
 switch (_that) {
 case _Article():
-return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.creditLine,_that.sourceId);case _:
+return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.missingLanguage,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.publishedAt,_that.reviewedAt,_that.updatedAt,_that.reviewedBy,_that.creditLine,_that.sourceId,_that.when,_that.place,_that.connections);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -228,10 +241,10 @@ return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.junior
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  int readingMinutes,  Illustration? hero,  List<ArticleSection> sections,  List<KeyFact> keyFacts,  List<String> relatedIds,  List<Source> sources,  List<GlossaryTerm> glossary,  DateTime? publishedAt,  DateTime? reviewedAt,  String? reviewedBy,  String? creditLine,  String? sourceId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  ContentType contentType,  String? subtitle,  String? missingLanguage,  int readingMinutes,  Illustration? hero,  List<ArticleSection> sections,  List<KeyFact> keyFacts,  List<String> relatedIds,  List<Source> sources,  List<GlossaryTerm> glossary,  DateTime? publishedAt,  DateTime? reviewedAt,  DateTime? updatedAt,  String? reviewedBy,  String? creditLine,  String? sourceId,  ArticleWhen? when,  ArticlePlace? place,  List<ArticleConnection> connections)?  $default,) {final _that = this;
 switch (_that) {
 case _Article() when $default != null:
-return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.creditLine,_that.sourceId);case _:
+return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.missingLanguage,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.publishedAt,_that.reviewedAt,_that.updatedAt,_that.reviewedBy,_that.creditLine,_that.sourceId,_that.when,_that.place,_that.connections);case _:
   return null;
 
 }
@@ -243,7 +256,7 @@ return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.junior
 
 
 class _Article extends Article {
-  const _Article({required this.id, required this.title, required this.categoryId, required this.summary, this.juniorSummary, this.readingMinutes = 3, this.hero,  List<ArticleSection> sections = const [],  List<KeyFact> keyFacts = const [],  List<String> relatedIds = const [],  List<Source> sources = const [],  List<GlossaryTerm> glossary = const [], this.publishedAt, this.reviewedAt, this.reviewedBy, this.creditLine, this.sourceId}): _sections = sections,_keyFacts = keyFacts,_relatedIds = relatedIds,_sources = sources,_glossary = glossary,super._();
+  const _Article({required this.id, required this.title, required this.categoryId, required this.summary, this.juniorSummary, this.contentType = ContentType.article, this.subtitle, this.missingLanguage, this.readingMinutes = 3, this.hero,  List<ArticleSection> sections = const [],  List<KeyFact> keyFacts = const [],  List<String> relatedIds = const [],  List<Source> sources = const [],  List<GlossaryTerm> glossary = const [], this.publishedAt, this.reviewedAt, this.updatedAt, this.reviewedBy, this.creditLine, this.sourceId, this.when, this.place,  List<ArticleConnection> connections = const []}): _sections = sections,_keyFacts = keyFacts,_relatedIds = relatedIds,_sources = sources,_glossary = glossary,_connections = connections,super._();
   
 
 @override final  String id;
@@ -252,6 +265,12 @@ class _Article extends Article {
 @override final  String summary;
 /// Simpler summary for younger readers; falls back to [summary].
 @override final  String? juniorSummary;
+@override@JsonKey() final  ContentType contentType;
+/// One line under the title.
+@override final  String? subtitle;
+/// The language the reader asked for when this article isn't written in
+/// it yet (the text shown is English); null otherwise.
+@override final  String? missingLanguage;
 @override@JsonKey() final  int readingMinutes;
 @override final  Illustration? hero;
  final  List<ArticleSection> _sections;
@@ -291,11 +310,25 @@ class _Article extends Article {
 
 @override final  DateTime? publishedAt;
 @override final  DateTime? reviewedAt;
+@override final  DateTime? updatedAt;
 @override final  String? reviewedBy;
 /// Credit shown under the article, e.g. "Text © 2026 Publisher".
 @override final  String? creditLine;
 /// Content source id; details are on the About screen.
 @override final  String? sourceId;
+/// When it happened or lived (Timeline).
+@override final  ArticleWhen? when;
+/// Where it is (Map).
+@override final  ArticlePlace? place;
+/// Typed links set on this article (How it connects).
+ final  List<ArticleConnection> _connections;
+/// Typed links set on this article (How it connects).
+@override@JsonKey() List<ArticleConnection> get connections {
+  if (_connections is EqualUnmodifiableListView) return _connections;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_connections);
+}
+
 
 /// Create a copy of Article
 /// with the given fields replaced by the non-null parameter values.
@@ -307,18 +340,18 @@ _$ArticleCopyWith<_Article> get copyWith => __$ArticleCopyWithImpl<_Article>(thi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Article&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.juniorSummary, juniorSummary) || other.juniorSummary == juniorSummary)&&(identical(other.readingMinutes, readingMinutes) || other.readingMinutes == readingMinutes)&&(identical(other.hero, hero) || other.hero == hero)&&const DeepCollectionEquality().equals(other.sections, _sections)&&const DeepCollectionEquality().equals(other.keyFacts, _keyFacts)&&const DeepCollectionEquality().equals(other.relatedIds, _relatedIds)&&const DeepCollectionEquality().equals(other.sources, _sources)&&const DeepCollectionEquality().equals(other.glossary, _glossary)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.creditLine, creditLine) || other.creditLine == creditLine)&&(identical(other.sourceId, sourceId) || other.sourceId == sourceId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Article&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.juniorSummary, juniorSummary) || other.juniorSummary == juniorSummary)&&(identical(other.contentType, contentType) || other.contentType == contentType)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.missingLanguage, missingLanguage) || other.missingLanguage == missingLanguage)&&(identical(other.readingMinutes, readingMinutes) || other.readingMinutes == readingMinutes)&&(identical(other.hero, hero) || other.hero == hero)&&const DeepCollectionEquality().equals(other.sections, _sections)&&const DeepCollectionEquality().equals(other.keyFacts, _keyFacts)&&const DeepCollectionEquality().equals(other.relatedIds, _relatedIds)&&const DeepCollectionEquality().equals(other.sources, _sources)&&const DeepCollectionEquality().equals(other.glossary, _glossary)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.creditLine, creditLine) || other.creditLine == creditLine)&&(identical(other.sourceId, sourceId) || other.sourceId == sourceId)&&(identical(other.when, when) || other.when == when)&&(identical(other.place, place) || other.place == place)&&const DeepCollectionEquality().equals(other.connections, _connections));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,categoryId,summary,juniorSummary,readingMinutes,hero,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_keyFacts),const DeepCollectionEquality().hash(_relatedIds),const DeepCollectionEquality().hash(_sources),const DeepCollectionEquality().hash(_glossary),publishedAt,reviewedAt,reviewedBy,creditLine,sourceId);
+    return Object.hashAll([runtimeType,id,title,categoryId,summary,juniorSummary,contentType,subtitle,missingLanguage,readingMinutes,hero,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_keyFacts),const DeepCollectionEquality().hash(_relatedIds),const DeepCollectionEquality().hash(_sources),const DeepCollectionEquality().hash(_glossary),publishedAt,reviewedAt,updatedAt,reviewedBy,creditLine,sourceId,when,place,const DeepCollectionEquality().hash(_connections)]);
 }
 
 @override
 String toString() {
-    return 'Article(id: $id, title: $title, categoryId: $categoryId, summary: $summary, juniorSummary: $juniorSummary, readingMinutes: $readingMinutes, hero: $hero, sections: $sections, keyFacts: $keyFacts, relatedIds: $relatedIds, sources: $sources, glossary: $glossary, publishedAt: $publishedAt, reviewedAt: $reviewedAt, reviewedBy: $reviewedBy, creditLine: $creditLine, sourceId: $sourceId)';
+    return 'Article(id: $id, title: $title, categoryId: $categoryId, summary: $summary, juniorSummary: $juniorSummary, contentType: $contentType, subtitle: $subtitle, missingLanguage: $missingLanguage, readingMinutes: $readingMinutes, hero: $hero, sections: $sections, keyFacts: $keyFacts, relatedIds: $relatedIds, sources: $sources, glossary: $glossary, publishedAt: $publishedAt, reviewedAt: $reviewedAt, updatedAt: $updatedAt, reviewedBy: $reviewedBy, creditLine: $creditLine, sourceId: $sourceId, when: $when, place: $place, connections: $connections)';
 }
 
 
@@ -329,7 +362,7 @@ abstract mixin class _$ArticleCopyWith<$Res> implements $ArticleCopyWith<$Res> {
   factory _$ArticleCopyWith(_Article value, $Res Function(_Article) _then) = __$ArticleCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String categoryId, String summary, String? juniorSummary, int readingMinutes, Illustration? hero, List<ArticleSection> sections, List<KeyFact> keyFacts, List<String> relatedIds, List<Source> sources, List<GlossaryTerm> glossary, DateTime? publishedAt, DateTime? reviewedAt, String? reviewedBy, String? creditLine, String? sourceId
+ String id, String title, String categoryId, String summary, String? juniorSummary, ContentType contentType, String? subtitle, String? missingLanguage, int readingMinutes, Illustration? hero, List<ArticleSection> sections, List<KeyFact> keyFacts, List<String> relatedIds, List<Source> sources, List<GlossaryTerm> glossary, DateTime? publishedAt, DateTime? reviewedAt, DateTime? updatedAt, String? reviewedBy, String? creditLine, String? sourceId, ArticleWhen? when, ArticlePlace? place, List<ArticleConnection> connections
 });
 
 
@@ -346,13 +379,16 @@ class __$ArticleCopyWithImpl<$Res>
 
 /// Create a copy of Article
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? categoryId = null,Object? summary = null,Object? juniorSummary = freezed,Object? readingMinutes = null,Object? hero = freezed,Object? sections = null,Object? keyFacts = null,Object? relatedIds = null,Object? sources = null,Object? glossary = null,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? reviewedBy = freezed,Object? creditLine = freezed,Object? sourceId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? categoryId = null,Object? summary = null,Object? juniorSummary = freezed,Object? contentType = null,Object? subtitle = freezed,Object? missingLanguage = freezed,Object? readingMinutes = null,Object? hero = freezed,Object? sections = null,Object? keyFacts = null,Object? relatedIds = null,Object? sources = null,Object? glossary = null,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? updatedAt = freezed,Object? reviewedBy = freezed,Object? creditLine = freezed,Object? sourceId = freezed,Object? when = freezed,Object? place = freezed,Object? connections = null,}) {
   return _then(_Article(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String,juniorSummary: freezed == juniorSummary ? _self.juniorSummary : juniorSummary // ignore: cast_nullable_to_non_nullable
+as String?,contentType: null == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
+as ContentType,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,missingLanguage: freezed == missingLanguage ? _self.missingLanguage : missingLanguage // ignore: cast_nullable_to_non_nullable
 as String?,readingMinutes: null == readingMinutes ? _self.readingMinutes : readingMinutes // ignore: cast_nullable_to_non_nullable
 as int,hero: freezed == hero ? _self.hero : hero // ignore: cast_nullable_to_non_nullable
 as Illustration?,sections: null == sections ? _self._sections : sections // ignore: cast_nullable_to_non_nullable
@@ -362,10 +398,14 @@ as List<String>,sources: null == sources ? _self._sources : sources // ignore: c
 as List<Source>,glossary: null == glossary ? _self._glossary : glossary // ignore: cast_nullable_to_non_nullable
 as List<GlossaryTerm>,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,reviewedBy: freezed == reviewedBy ? _self.reviewedBy : reviewedBy // ignore: cast_nullable_to_non_nullable
 as String?,creditLine: freezed == creditLine ? _self.creditLine : creditLine // ignore: cast_nullable_to_non_nullable
 as String?,sourceId: freezed == sourceId ? _self.sourceId : sourceId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,when: freezed == when ? _self.when : when // ignore: cast_nullable_to_non_nullable
+as ArticleWhen?,place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
+as ArticlePlace?,connections: null == connections ? _self._connections : connections // ignore: cast_nullable_to_non_nullable
+as List<ArticleConnection>,
   ));
 }
 
@@ -940,7 +980,9 @@ as String?,
 mixin _$ArticleSection {
 
  String get heading; String get body;/// Simpler text for younger readers; falls back to [body].
- String? get juniorBody;
+ String? get juniorBody;/// Numbered source markers in [body] / [juniorBody].
+ List<Citation> get citations; List<Citation> get juniorCitations;/// Quotes, lists, tables, callouts, infoboxes and timelines after the text.
+ List<ArticleBlock> get blocks;
 /// Create a copy of ArticleSection
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -952,20 +994,20 @@ $ArticleSectionCopyWith<ArticleSection> get copyWith => _$ArticleSectionCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as ArticleSection;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArticleSection&&(identical(other.heading, _this.heading) || other.heading == _this.heading)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.juniorBody, _this.juniorBody) || other.juniorBody == _this.juniorBody));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArticleSection&&(identical(other.heading, _this.heading) || other.heading == _this.heading)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.juniorBody, _this.juniorBody) || other.juniorBody == _this.juniorBody)&&const DeepCollectionEquality().equals(other.citations, _this.citations)&&const DeepCollectionEquality().equals(other.juniorCitations, _this.juniorCitations)&&const DeepCollectionEquality().equals(other.blocks, _this.blocks));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ArticleSection;
-  return Object.hash(runtimeType,_this.heading,_this.body,_this.juniorBody);
+  return Object.hash(runtimeType,_this.heading,_this.body,_this.juniorBody,const DeepCollectionEquality().hash(_this.citations),const DeepCollectionEquality().hash(_this.juniorCitations),const DeepCollectionEquality().hash(_this.blocks));
 }
 
 @override
 String toString() {
   final _this = this as ArticleSection;
-  return 'ArticleSection(heading: ${_this.heading}, body: ${_this.body}, juniorBody: ${_this.juniorBody})';
+  return 'ArticleSection(heading: ${_this.heading}, body: ${_this.body}, juniorBody: ${_this.juniorBody}, citations: ${_this.citations}, juniorCitations: ${_this.juniorCitations}, blocks: ${_this.blocks})';
 }
 
 
@@ -976,7 +1018,7 @@ abstract mixin class $ArticleSectionCopyWith<$Res>  {
   factory $ArticleSectionCopyWith(ArticleSection value, $Res Function(ArticleSection) _then) = _$ArticleSectionCopyWithImpl;
 @useResult
 $Res call({
- String heading, String body, String? juniorBody
+ String heading, String body, String? juniorBody, List<Citation> citations, List<Citation> juniorCitations, List<ArticleBlock> blocks
 });
 
 
@@ -993,12 +1035,15 @@ class _$ArticleSectionCopyWithImpl<$Res>
 
 /// Create a copy of ArticleSection
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? heading = null,Object? body = null,Object? juniorBody = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? heading = null,Object? body = null,Object? juniorBody = freezed,Object? citations = null,Object? juniorCitations = null,Object? blocks = null,}) {
   return _then(ArticleSection(
 heading: null == heading ? _self.heading : heading // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,juniorBody: freezed == juniorBody ? _self.juniorBody : juniorBody // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,citations: null == citations ? _self.citations : citations // ignore: cast_nullable_to_non_nullable
+as List<Citation>,juniorCitations: null == juniorCitations ? _self.juniorCitations : juniorCitations // ignore: cast_nullable_to_non_nullable
+as List<Citation>,blocks: null == blocks ? _self.blocks : blocks // ignore: cast_nullable_to_non_nullable
+as List<ArticleBlock>,
   ));
 }
 
@@ -1083,10 +1128,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String heading,  String body,  String? juniorBody)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String heading,  String body,  String? juniorBody,  List<Citation> citations,  List<Citation> juniorCitations,  List<ArticleBlock> blocks)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ArticleSection() when $default != null:
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.citations,_that.juniorCitations,_that.blocks);case _:
   return orElse();
 
 }
@@ -1104,10 +1149,10 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String heading,  String body,  String? juniorBody)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String heading,  String body,  String? juniorBody,  List<Citation> citations,  List<Citation> juniorCitations,  List<ArticleBlock> blocks)  $default,) {final _that = this;
 switch (_that) {
 case _ArticleSection():
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.citations,_that.juniorCitations,_that.blocks);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1124,10 +1169,10 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String heading,  String body,  String? juniorBody)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String heading,  String body,  String? juniorBody,  List<Citation> citations,  List<Citation> juniorCitations,  List<ArticleBlock> blocks)?  $default,) {final _that = this;
 switch (_that) {
 case _ArticleSection() when $default != null:
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.citations,_that.juniorCitations,_that.blocks);case _:
   return null;
 
 }
@@ -1139,13 +1184,38 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 
 
 class _ArticleSection extends ArticleSection {
-  const _ArticleSection({required this.heading, required this.body, this.juniorBody}): super._();
+  const _ArticleSection({required this.heading, required this.body, this.juniorBody,  List<Citation> citations = const [],  List<Citation> juniorCitations = const [],  List<ArticleBlock> blocks = const []}): _citations = citations,_juniorCitations = juniorCitations,_blocks = blocks,super._();
   
 
 @override final  String heading;
 @override final  String body;
 /// Simpler text for younger readers; falls back to [body].
 @override final  String? juniorBody;
+/// Numbered source markers in [body] / [juniorBody].
+ final  List<Citation> _citations;
+/// Numbered source markers in [body] / [juniorBody].
+@override@JsonKey() List<Citation> get citations {
+  if (_citations is EqualUnmodifiableListView) return _citations;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_citations);
+}
+
+ final  List<Citation> _juniorCitations;
+@override@JsonKey() List<Citation> get juniorCitations {
+  if (_juniorCitations is EqualUnmodifiableListView) return _juniorCitations;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_juniorCitations);
+}
+
+/// Quotes, lists, tables, callouts, infoboxes and timelines after the text.
+ final  List<ArticleBlock> _blocks;
+/// Quotes, lists, tables, callouts, infoboxes and timelines after the text.
+@override@JsonKey() List<ArticleBlock> get blocks {
+  if (_blocks is EqualUnmodifiableListView) return _blocks;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_blocks);
+}
+
 
 /// Create a copy of ArticleSection
 /// with the given fields replaced by the non-null parameter values.
@@ -1157,18 +1227,18 @@ _$ArticleSectionCopyWith<_ArticleSection> get copyWith => __$ArticleSectionCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArticleSection&&(identical(other.heading, heading) || other.heading == heading)&&(identical(other.body, body) || other.body == body)&&(identical(other.juniorBody, juniorBody) || other.juniorBody == juniorBody));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArticleSection&&(identical(other.heading, heading) || other.heading == heading)&&(identical(other.body, body) || other.body == body)&&(identical(other.juniorBody, juniorBody) || other.juniorBody == juniorBody)&&const DeepCollectionEquality().equals(other.citations, _citations)&&const DeepCollectionEquality().equals(other.juniorCitations, _juniorCitations)&&const DeepCollectionEquality().equals(other.blocks, _blocks));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,heading,body,juniorBody);
+    return Object.hash(runtimeType,heading,body,juniorBody,const DeepCollectionEquality().hash(_citations),const DeepCollectionEquality().hash(_juniorCitations),const DeepCollectionEquality().hash(_blocks));
 }
 
 @override
 String toString() {
-    return 'ArticleSection(heading: $heading, body: $body, juniorBody: $juniorBody)';
+    return 'ArticleSection(heading: $heading, body: $body, juniorBody: $juniorBody, citations: $citations, juniorCitations: $juniorCitations, blocks: $blocks)';
 }
 
 
@@ -1179,7 +1249,7 @@ abstract mixin class _$ArticleSectionCopyWith<$Res> implements $ArticleSectionCo
   factory _$ArticleSectionCopyWith(_ArticleSection value, $Res Function(_ArticleSection) _then) = __$ArticleSectionCopyWithImpl;
 @override @useResult
 $Res call({
- String heading, String body, String? juniorBody
+ String heading, String body, String? juniorBody, List<Citation> citations, List<Citation> juniorCitations, List<ArticleBlock> blocks
 });
 
 
@@ -1196,12 +1266,15 @@ class __$ArticleSectionCopyWithImpl<$Res>
 
 /// Create a copy of ArticleSection
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? heading = null,Object? body = null,Object? juniorBody = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? heading = null,Object? body = null,Object? juniorBody = freezed,Object? citations = null,Object? juniorCitations = null,Object? blocks = null,}) {
   return _then(_ArticleSection(
 heading: null == heading ? _self.heading : heading // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,juniorBody: freezed == juniorBody ? _self.juniorBody : juniorBody // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,citations: null == citations ? _self._citations : citations // ignore: cast_nullable_to_non_nullable
+as List<Citation>,juniorCitations: null == juniorCitations ? _self._juniorCitations : juniorCitations // ignore: cast_nullable_to_non_nullable
+as List<Citation>,blocks: null == blocks ? _self._blocks : blocks // ignore: cast_nullable_to_non_nullable
+as List<ArticleBlock>,
   ));
 }
 
@@ -1745,7 +1818,7 @@ as String,
 /// @nodoc
 mixin _$Source {
 
- String get title; String? get url;
+ String get title; String? get url; String? get id;
 /// Create a copy of Source
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1757,20 +1830,20 @@ $SourceCopyWith<Source> get copyWith => _$SourceCopyWithImpl<Source>(this as Sou
 @override
 bool operator ==(Object other) {
   final _this = this as Source;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Source&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.url, _this.url) || other.url == _this.url));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Source&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Source;
-  return Object.hash(runtimeType,_this.title,_this.url);
+  return Object.hash(runtimeType,_this.title,_this.url,_this.id);
 }
 
 @override
 String toString() {
   final _this = this as Source;
-  return 'Source(title: ${_this.title}, url: ${_this.url})';
+  return 'Source(title: ${_this.title}, url: ${_this.url}, id: ${_this.id})';
 }
 
 
@@ -1781,7 +1854,7 @@ abstract mixin class $SourceCopyWith<$Res>  {
   factory $SourceCopyWith(Source value, $Res Function(Source) _then) = _$SourceCopyWithImpl;
 @useResult
 $Res call({
- String title, String? url
+ String title, String? url, String? id
 });
 
 
@@ -1798,10 +1871,11 @@ class _$SourceCopyWithImpl<$Res>
 
 /// Create a copy of Source
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? url = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? url = freezed,Object? id = freezed,}) {
   return _then(Source(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String?,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -1887,10 +1961,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String? url)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String? url,  String? id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Source() when $default != null:
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   return orElse();
 
 }
@@ -1908,10 +1982,10 @@ return $default(_that.title,_that.url);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String? url)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String? url,  String? id)  $default,) {final _that = this;
 switch (_that) {
 case _Source():
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1928,10 +2002,10 @@ return $default(_that.title,_that.url);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String? url)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String? url,  String? id)?  $default,) {final _that = this;
 switch (_that) {
 case _Source() when $default != null:
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   return null;
 
 }
@@ -1943,11 +2017,12 @@ return $default(_that.title,_that.url);case _:
 
 
 class _Source implements Source {
-  const _Source({required this.title, this.url});
+  const _Source({required this.title, this.url, this.id});
   
 
 @override final  String title;
 @override final  String? url;
+@override final  String? id;
 
 /// Create a copy of Source
 /// with the given fields replaced by the non-null parameter values.
@@ -1959,18 +2034,18 @@ _$SourceCopyWith<_Source> get copyWith => __$SourceCopyWithImpl<_Source>(this, _
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Source&&(identical(other.title, title) || other.title == title)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Source&&(identical(other.title, title) || other.title == title)&&(identical(other.url, url) || other.url == url)&&(identical(other.id, id) || other.id == id));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,title,url);
+    return Object.hash(runtimeType,title,url,id);
 }
 
 @override
 String toString() {
-    return 'Source(title: $title, url: $url)';
+    return 'Source(title: $title, url: $url, id: $id)';
 }
 
 
@@ -1981,7 +2056,7 @@ abstract mixin class _$SourceCopyWith<$Res> implements $SourceCopyWith<$Res> {
   factory _$SourceCopyWith(_Source value, $Res Function(_Source) _then) = __$SourceCopyWithImpl;
 @override @useResult
 $Res call({
- String title, String? url
+ String title, String? url, String? id
 });
 
 
@@ -1998,10 +2073,11 @@ class __$SourceCopyWithImpl<$Res>
 
 /// Create a copy of Source
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? url = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? url = freezed,Object? id = freezed,}) {
   return _then(_Source(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String?,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

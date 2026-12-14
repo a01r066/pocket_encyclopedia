@@ -34,11 +34,11 @@ class EncyclopediaRemoteDataSource {
 
   /// Builds an article in [language] from a document snapshot.
   ArticleModel articleFrom(DocumentSnapshot<Map<String, dynamic>> doc) =>
-      ArticleModel.fromJson(localizedJson(withId(doc), language));
+      ArticleModel.fromJson(localizedArticleJson(withId(doc), language));
 
   /// Builds an article in [language] from stored raw data (offline guides).
   ArticleModel articleFromRaw(Map<String, dynamic> raw) =>
-      ArticleModel.fromJson(localizedJson(raw, language));
+      ArticleModel.fromJson(localizedArticleJson(raw, language));
 
   Future<List<CategoryModel>> getCategories() async {
     final snap = await _db.collection(categoriesPath).orderBy('order').get();
@@ -53,9 +53,47 @@ class EncyclopediaRemoteDataSource {
     return [for (final d in snap.docs) articleFrom(d)];
   }
 
+  /// Published articles in any of [categoryIds] (a subject and its
+  /// sub-subjects; at most 30, Firestore's `in` limit), ordered by title.
+  Future<List<ArticleModel>> getArticlesByCategories(List<String> categoryIds) async {
+    if (categoryIds.length == 1) return getArticlesByCategory(categoryIds.single);
+    final snap = await _published
+        .where('categoryId', whereIn: categoryIds.take(30).toList())
+        .orderBy('title')
+        .get();
+    return [for (final d in snap.docs) articleFrom(d)];
+  }
+
+  /// Published articles with a date, oldest first (Timeline). Articles
+  /// without `when.start` are left out by the ordering itself.
+  Future<List<ArticleModel>> getDatedArticles({int limit = 500}) async {
+    final snap = await _published.orderBy('when.start').limit(limit).get();
+    return [for (final d in snap.docs) articleFrom(d)];
+  }
+
+  /// Published articles that link to [id] (`connectionIds`), so it can show
+  /// the inverse links.
+  Future<List<ArticleModel>> getArticlesConnectedTo(String id, {int limit = 50}) async {
+    final snap = await _published.where('connectionIds', arrayContains: id).limit(limit).get();
+    return [for (final d in snap.docs) articleFrom(d)];
+  }
+
+  /// Published articles with a place (Map).
+  Future<List<ArticleModel>> getPlacedArticles({int limit = 500}) async {
+    final snap = await _published.orderBy('place.lat').limit(limit).get();
+    return [for (final d in snap.docs) articleFrom(d)];
+  }
+
   /// Published articles ordered by title (used for the daily rotation).
   Future<List<ArticleModel>> getPublishedArticles({int limit = 200}) async {
     final snap = await _published.orderBy('title').limit(limit).get();
+    return [for (final d in snap.docs) articleFrom(d)];
+  }
+
+  /// Newest edits first (Explore → Recently updated). Needs the
+  /// `articles (status, updatedAt desc)` index.
+  Future<List<ArticleModel>> getRecentlyUpdated({int limit = 12}) async {
+    final snap = await _published.orderBy('updatedAt', descending: true).limit(limit).get();
     return [for (final d in snap.docs) articleFrom(d)];
   }
 

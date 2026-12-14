@@ -12,6 +12,8 @@ import '../features/auth/presentation/no_access_page.dart';
 import '../features/auth/presentation/sign_in_page.dart';
 import '../features/categories/presentation/categories_page.dart';
 import '../features/dashboard/presentation/dashboard_page.dart';
+import '../features/collections/presentation/collection_editor_page.dart';
+import '../features/collections/presentation/collections_page.dart';
 import '../features/field_guides/presentation/guide_editor_page.dart';
 import '../features/field_guides/presentation/guides_page.dart';
 import '../features/paths/presentation/path_editor_page.dart';
@@ -20,6 +22,8 @@ import '../features/quizzes/presentation/quiz_editor_page.dart';
 import '../features/quizzes/presentation/quizzes_page.dart';
 import '../features/sources/presentation/sources_page.dart';
 import '../features/today/presentation/today_page.dart';
+import '../features/media/media_page.dart';
+import '../features/operations/operations_pages.dart';
 import '../features/users/presentation/users_page.dart';
 import 'shell.dart';
 
@@ -32,11 +36,18 @@ abstract final class Paths {
   static const categories = '/categories';
   static const quizzes = '/quizzes';
   static const guides = '/guides';
+  static const collections = '/collections';
   static const answers = '/answers';
   static const paths = '/paths';
   static const today = '/today';
   static const sources = '/sources';
   static const users = '/users';
+  static const reviewQueue = '/review';
+  static const feedback = '/feedback';
+  static const homeSections = '/home-sections';
+  static const translations = '/translations';
+  static const media = '/media';
+  static const audit = '/audit';
 
   static String article(String id) => '/articles/edit/$id';
   static const newArticle = '/articles/new';
@@ -44,6 +55,8 @@ abstract final class Paths {
   static const newQuiz = '/quizzes/new';
   static String guide(String id) => '/guides/edit/$id';
   static const newGuide = '/guides/new';
+  static String collection(String id) => '/collections/edit/$id';
+  static const newCollection = '/collections/new';
   static String answer(String id) => '/answers/edit/$id';
   static const newAnswer = '/answers/new';
   static String path(String id) => '/paths/edit/$id';
@@ -78,7 +91,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (s == null) return loc == Paths.signIn ? null : Paths.signIn;
       if (!s.isStaff) return loc == Paths.noAccess ? null : Paths.noAccess;
       if (loc == Paths.signIn || loc == Paths.noAccess || loc == Paths.loading) return Paths.dashboard;
-      if (loc.startsWith(Paths.users) && !s.isAdmin) return Paths.dashboard;
+      if ((loc.startsWith(Paths.users) || loc.startsWith(Paths.audit)) && !s.isAdmin) return Paths.dashboard;
       return null;
     },
     routes: [
@@ -124,6 +137,19 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
           GoRoute(
+            path: Paths.collections,
+            builder: (_, _) => const CollectionsPage(),
+            routes: [
+              GoRoute(path: 'new', onExit: leaveEditor, builder: (_, _) => const CollectionEditorPage(id: null)),
+              GoRoute(
+                path: 'edit/:id',
+                onExit: leaveEditor,
+                builder: (_, state) =>
+                    CollectionEditorPage(key: ValueKey(state.pathParameters['id']), id: state.pathParameters['id']),
+              ),
+            ],
+          ),
+          GoRoute(
             path: Paths.guides,
             builder: (_, _) => const GuidesPage(),
             routes: [
@@ -165,6 +191,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: Paths.today, builder: (_, _) => const TodayPage()),
           GoRoute(path: Paths.sources, builder: (_, _) => const SourcesPage()),
           GoRoute(path: Paths.users, builder: (_, _) => const UsersPage()),
+          GoRoute(path: Paths.reviewQueue, builder: (_, _) => const ReviewQueuePage()),
+          GoRoute(path: Paths.feedback, builder: (_, _) => const FeedbackPage()),
+          GoRoute(path: Paths.homeSections, builder: (_, _) => const HomeSectionsPage()),
+          GoRoute(path: Paths.translations, builder: (_, _) => const TranslationsPage()),
+          GoRoute(path: Paths.media, builder: (_, _) => const MediaPage()),
+          GoRoute(path: Paths.audit, builder: (_, _) => const AuditPage()),
         ],
       ),
     ],

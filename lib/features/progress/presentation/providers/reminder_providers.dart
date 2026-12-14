@@ -1,7 +1,11 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../shared/providers/firebase_providers.dart';
 import '../../data/reminder_service.dart';
+
+/// Local notifications exist on phones and tablets, not in the web reader.
+const remindersSupported = !kIsWeb;
 
 final reminderServiceProvider = Provider<ReminderService>((ref) => LocalReminderService());
 

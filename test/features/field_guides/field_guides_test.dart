@@ -32,7 +32,13 @@ Future<FakeFirebaseFirestore> guidesFirestore() async {
   await db.collection('articles').doc('volcano').update({
     'hero': {'imageUrl': 'https://img/volcano.png', 'altText': 'Volcano'},
     'i18n': {
-      'vi': {'title': 'Núi lửa'},
+      'vi': {
+        'title': 'Núi lửa',
+        'summary': 'Nơi đá nóng chảy thoát ra.',
+        'sections': [
+          {'heading': 'Tổng quan', 'body': 'Nội dung về núi lửa.'},
+        ],
+      },
     },
   });
   await db.collection('fieldGuides').doc('earth').set({

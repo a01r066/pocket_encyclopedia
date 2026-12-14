@@ -48,13 +48,43 @@
       "icon": "science",
       "accent": "#5B4FA8",
       "order": 6
+    },
+    {
+      "id": "earth-forces",
+      "parentId": "earth",
+      "title": "Volcanoes and earthquakes",
+      "description": "The forces that shake and build the ground.",
+      "icon": "earth",
+      "accent": "#B5532E",
+      "order": 21,
+      "i18n": {
+        "vi": {
+          "title": "Núi lửa và động đất",
+          "description": "Những lực làm rung chuyển và tạo nên mặt đất."
+        }
+      }
+    },
+    {
+      "id": "ancient-world",
+      "parentId": "history",
+      "title": "Ancient world",
+      "description": "Early cities, builders and empires.",
+      "icon": "history",
+      "accent": "#8A6A1F",
+      "order": 51,
+      "i18n": {
+        "vi": {
+          "title": "Thế giới cổ đại",
+          "description": "Những thành phố, công trình và đế chế đầu tiên."
+        }
+      }
     }
   ],
   "articles": [
     {
       "id": "volcanoes",
       "title": "Volcanoes",
-      "categoryId": "earth",
+      "categoryId": "earth-forces",
       "status": "published",
       "readingMinutes": 3,
       "summary": "A volcano is an opening in Earth's crust where molten rock, gas and ash escape from deep underground. Some erupt gently; others explode with enormous force.",
@@ -98,18 +128,39 @@
       "sections": [
         {
           "heading": "Why do volcanoes erupt?",
-          "body": "Deep underground it is hot enough to melt rock. This molten rock, called magma, is lighter than the solid rock around it, so it slowly rises. Gas dissolved in the magma builds up pressure, a bit like the fizz in a shaken bottle. When the pressure becomes too great, the magma bursts through weak spots in the crust.",
+          "body": "Deep underground it is hot enough to melt rock. This molten rock, called magma, is lighter than the solid rock around it, so it slowly rises. Gas dissolved in the magma builds up pressure, a bit like the fizz in a shaken bottle. When the pressure becomes too great, the magma bursts through weak spots in the crust. [^usgs]",
           "juniorBody": "Deep under the ground, it is so hot that rock melts. This melted rock is called magma. Magma is lighter than the rock around it, so it slowly pushes up. Gas inside it builds up, like the fizz in a shaken bottle. Then — whoosh — it bursts out!"
         },
         {
           "heading": "Gentle or explosive?",
           "body": "Runny magma lets gas escape easily, so it oozes out as rivers of lava — the volcanoes of Hawaiʻi usually erupt this way. Thick, sticky magma traps gas until it blasts free, shattering rock into ash and sending clouds high into the sky.",
-          "juniorBody": "Runny magma lets the gas out gently, so lava flows out like a hot, glowing river. Thick, sticky magma holds the gas in until it explodes and throws ash high into the sky."
+          "juniorBody": "Runny magma lets the gas out gently, so lava flows out like a hot, glowing river. Thick, sticky magma holds the gas in until it explodes and throws ash high into the sky.",
+          "blocks": [
+            {
+              "id": "s2-b1",
+              "type": "callout",
+              "tone": "tip",
+              "title": "Did you know?",
+              "text": "Lava that cools very quickly can turn into a dark, glassy rock called obsidian."
+            }
+          ]
         },
         {
           "heading": "Where volcanoes form",
-          "body": "Most volcanoes sit where the giant plates that make up Earth's surface pull apart or push together. Around three-quarters of the world's active volcanoes ring the Pacific Ocean, an area nicknamed the Ring of Fire.",
-          "juniorBody": "Earth's outside is broken into giant pieces called plates. Most volcanoes are found where plates move apart or bump together. Lots of them circle the Pacific Ocean. People call this the Ring of Fire."
+          "body": "Most volcanoes sit where the giant plates that make up Earth's surface pull apart or push together. Around three-quarters of the world's active volcanoes ring the Pacific Ocean, an area nicknamed the Ring of Fire. [^gvp]",
+          "juniorBody": "Earth's outside is broken into giant pieces called plates. Most volcanoes are found where plates move apart or bump together. Lots of them circle the Pacific Ocean. People call this the Ring of Fire.",
+          "blocks": [
+            {
+              "id": "s3-b1",
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Kīlauea, Hawaiʻi (United States)",
+                "Mount Etna, Italy",
+                "Mount Fuji, Japan"
+              ]
+            }
+          ]
         }
       ],
       "keyFacts": [
@@ -132,11 +183,13 @@
       "sources": [
         {
           "title": "USGS Volcano Hazards Program",
-          "url": "https://www.usgs.gov/programs/VHP"
+          "url": "https://www.usgs.gov/programs/VHP",
+          "id": "usgs"
         },
         {
           "title": "Smithsonian Global Volcanism Program",
-          "url": "https://volcano.si.edu/"
+          "url": "https://volcano.si.edu/",
+          "id": "gvp"
         }
       ],
       "searchTerms": [
@@ -170,6 +223,15 @@
           "term": "Ring of Fire",
           "definition": "A huge horseshoe of volcanoes and earthquake zones around the edge of the Pacific Ocean."
         }
+      ],
+      "connections": [
+        {
+          "type": "relatedTo",
+          "articleId": "earths-layers"
+        }
+      ],
+      "connectionIds": [
+        "earths-layers"
       ]
     },
     {
@@ -635,7 +697,7 @@
     {
       "id": "great-pyramid",
       "title": "The Great Pyramid of Giza",
-      "categoryId": "history",
+      "categoryId": "ancient-world",
       "status": "published",
       "readingMinutes": 3,
       "summary": "Built about 4,500 years ago as a tomb for the Egyptian king Khufu, the Great Pyramid is the oldest of the Seven Wonders of the Ancient World — and the only one still standing.",
@@ -672,13 +734,36 @@
         },
         {
           "heading": "How was it built?",
-          "body": "Workers cut stone from nearby quarries and hauled it on sledges, probably up long ramps. Archaeologists have uncovered the workers' town close by, showing they were skilled, organised labourers who were fed and housed — not slaves, as was once widely believed.",
+          "body": "Workers cut stone from nearby quarries and hauled it on sledges, probably up long ramps. Archaeologists have uncovered the workers' town close by, showing they were skilled, organised labourers [^aera] who were fed and housed — not slaves, as was once widely believed.",
           "juniorBody": "Workers cut big blocks of stone and pulled them on wooden sledges, probably up long ramps. Archaeologists found the town where the workers lived. They were skilled builders who were given food and homes."
         },
         {
           "heading": "Then and now",
           "body": "The pyramid was once covered in smooth, polished white limestone that gleamed in the sun. Most of that casing was later taken away for other buildings, revealing the stepped blocks we see today.",
-          "juniorBody": "Long ago the pyramid was covered in smooth white stone that shone in the sun. Later, people took most of that stone away to build other things, so now we can see the steps underneath."
+          "juniorBody": "Long ago the pyramid was covered in smooth white stone that shone in the sun. Later, people took most of that stone away to build other things, so now we can see the steps underneath.",
+          "blocks": [
+            {
+              "id": "s3-b1",
+              "type": "timeline",
+              "items": [
+                {
+                  "date": "About 2560 BCE",
+                  "title": "Finished for the pharaoh Khufu",
+                  "text": ""
+                },
+                {
+                  "date": "About 1311 CE",
+                  "title": "Lincoln Cathedral's spire becomes taller",
+                  "text": "After nearly 4,000 years, the pyramid is no longer the tallest building."
+                },
+                {
+                  "date": "Today",
+                  "title": "The last ancient wonder still standing",
+                  "text": "It is the only one of the Seven Wonders of the Ancient World that survives."
+                }
+              ]
+            }
+          ]
         }
       ],
       "keyFacts": [
@@ -703,7 +788,8 @@
       "sources": [
         {
           "title": "Ancient Egypt Research Associates",
-          "url": "https://aeraweb.org/"
+          "url": "https://aeraweb.org/",
+          "id": "aera"
         }
       ],
       "searchTerms": [
@@ -737,7 +823,18 @@
           "term": "limestone",
           "definition": "A pale rock often used for building. Much of it formed from the shells of tiny sea creatures."
         }
-      ]
+      ],
+      "contentType": "place",
+      "subtitle": "An ancient wonder at Giza, Egypt",
+      "when": {
+        "start": -2560,
+        "label": "About 2560 BCE"
+      },
+      "place": {
+        "lat": 29.9792,
+        "lng": 31.1342,
+        "label": "Giza, Egypt"
+      }
     },
     {
       "id": "magnets",
@@ -1260,6 +1357,54 @@
               "note": "Chiếc bơm trong cơ thể em không bao giờ dừng."
             }
           ]
+        }
+      }
+    }
+  ],
+  "explore": {
+    "featuredId": "volcanoes",
+    "editorsPickIds": [
+      "saturn",
+      "honeybees",
+      "great-pyramid",
+      "heart"
+    ]
+  },
+  "collections": [
+    {
+      "id": "our-planet-up-close",
+      "title": "Our planet up close",
+      "description": "From the hot core to the ground under your feet: how Earth works, one layer at a time.",
+      "articleIds": [
+        "earths-layers",
+        "volcanoes",
+        "magnets"
+      ],
+      "status": "published",
+      "order": 10,
+      "i18n": {
+        "vi": {
+          "title": "Cận cảnh hành tinh của chúng ta",
+          "description": "Từ lõi nóng đến mặt đất dưới chân: Trái Đất hoạt động thế nào, từng lớp một."
+        }
+      }
+    },
+    {
+      "id": "wonders-big-and-small",
+      "title": "Wonders big and small",
+      "description": "A giant planet, an ancient tomb, a busy hive and the muscle that never rests.",
+      "articleIds": [
+        "saturn",
+        "great-pyramid",
+        "honeybees",
+        "heart"
+      ],
+      "status": "published",
+      "order": 20,
+      "i18n": {
+        "vi": {
+          "title": "Kỳ quan lớn và nhỏ",
+          "description": "Một hành tinh khổng lồ, một lăng mộ cổ, một tổ ong bận rộn và cơ bắp không bao giờ nghỉ."
         }
       }
     }

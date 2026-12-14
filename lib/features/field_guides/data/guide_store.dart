@@ -16,6 +16,25 @@ abstract interface class GuideStore {
   Future<Map<String, dynamic>?> article(String guideId, String articleId);
 }
 
+/// The web keeps no downloads (browsers already cache what was read, and
+/// storage there can be cleared at any time). Saving is turned off in the UI.
+class NoGuideStore implements GuideStore {
+  const NoGuideStore();
+
+  @override
+  Future<Map<String, SavedGuide>> index() async => const {};
+
+  @override
+  Future<void> put(SavedGuide guide, List<Map<String, dynamic>> articles) =>
+      throw UnsupportedError('Guides are saved in the mobile app only.');
+
+  @override
+  Future<void> delete(String guideId) async {}
+
+  @override
+  Future<Map<String, dynamic>?> article(String guideId, String articleId) async => null;
+}
+
 /// JSON files under the app support folder: `index.json` plus one file per
 /// guide. Not backed up to iCloud on iOS as `Library/Application Support`
 /// content is re-downloadable.

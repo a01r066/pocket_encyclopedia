@@ -1,4 +1,5 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:flutter/widgets.dart' show Size;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pocket_encyclopedia/features/about/presentation/pages/about_page.dart';
 import 'package:pocket_encyclopedia/shared/providers/firebase_providers.dart';
@@ -8,6 +9,10 @@ import 'localized_content_test.dart' show importedFirestore;
 
 void main() {
   testWidgets('lists every content source with its credit', (tester) async {
+    // Tall enough that the whole list is built.
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final db = await importedFirestore();
     await tester.pumpWidget(
       testApp(
@@ -31,6 +36,9 @@ void main() {
   testWidgets('explains the default when no sources are imported', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       testApp(
         const AboutPage(),

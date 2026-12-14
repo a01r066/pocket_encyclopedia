@@ -70,6 +70,8 @@ missing a listed language.
 ```
 
 `icon` is one of `space earth living_world human_body history science culture other`.
+Since v2.2 a category may have `"parentId"`: a top-level subject (in this
+file or already in Firestore) it sits under, one level deep.
 An article's `categoryId` must be a category in this file or one already in
 Firestore (pass `--allow-existing-categories` to skip that check).
 
@@ -110,7 +112,58 @@ Firestore (pass `--allow-existing-categories` to skip that check).
 - `keywords`: extra search words. The importer also derives search terms from
   the title in every language.
 - Optional: `juniorSummary`, `juniorBody`, `hero`, `keyFacts`, `glossary`,
-  `relatedIds`, `sources`, `keywords`.
+  `relatedIds`, `sources`, `keywords`, and the v2.2 fields below.
+
+### Since v2.2
+
+```json
+{
+  "contentType": "place",
+  "subtitle": {"en": "An ancient wonder at Giza, Egypt"},
+  "hero": {"image": "images/pyramid.png", "altText": {"en": "…"},
+           "credit": {"en": "Photo: A. Author, CC BY 4.0"},
+           "licence": "cc-by", "sourceUrl": "https://…"},
+  "sections": [{
+    "heading": {"en": "…"},
+    "body": {"en": "Built for King Khufu.[^aera]"},
+    "blocks": [
+      {"type": "callout", "tone": "tip", "title": {"en": "…"}, "text": {"en": "…"}},
+      {"type": "list", "ordered": false, "items": [{"en": "…"}]},
+      {"type": "quote", "text": {"en": "…"}, "attribution": {"en": "…"}},
+      {"type": "infobox", "title": {"en": "…"}, "items": [{"label": {"en": "…"}, "value": {"en": "…"}}]},
+      {"type": "table", "caption": {"en": "…"}, "columns": [{"en": "…"}], "rows": [[{"en": "…"}]]},
+      {"type": "timeline", "items": [{"date": {"en": "2560 BCE"}, "title": {"en": "…"}, "text": {"en": "…"}}]}
+    ]
+  }],
+  "sources": [{"id": "aera", "title": "…", "url": "https://…"}],
+  "when": {"start": -2560, "end": -2540, "label": {"en": "About 2560 BCE"}},
+  "place": {"lat": 29.9792, "lng": 31.1342, "label": {"en": "Giza, Egypt"}},
+  "connections": [{"type": "locatedIn", "articleId": "egypt"}]
+}
+```
+
+- `hero.licence` (**required with a picture**): `original`, `licensed`,
+  `cc0`, `public-domain`, `cc-by` or `cc-by-sa`. `licensed` and the CC BY
+  licences need `hero.credit`. The importer records each picture in the
+  portal's media library (`media/<packageId>--<file>`) with its licence,
+  credit and `sourceUrl`; removing the package removes those entries.
+- `contentType`: `article` (default), `person`, `place`, `event`, `concept`,
+  `organization` or `species`.
+- Citations: `[^id]` in a section's text must match a source `id`
+  (letters, digits, `-`, `_`). The app numbers them and links to the source.
+  An uncited source is a warning.
+- `blocks`: shown after the section's text. Table rows have one cell per
+  column. A callout `tone` is `info`, `tip` or `warning`. `id`s are added
+  when missing.
+- `when`: whole years, negative for BCE; puts the article on the Timeline.
+  `place`: degrees (stored to 4 decimals); puts it on the Map.
+- `connections`: `type` is `partOf`, `includes`, `causes`, `causedBy`,
+  `influenced`, `influencedBy`, `createdBy`, `created`, `locatedIn`,
+  `locationOf` or `relatedTo`. Set each link once; the other article shows
+  the opposite. The importer also writes `connectionIds`.
+- Vietnamese for blocks, `subtitle`, `when.label` and `place.label` follows
+  the usual `{"en": …, "vi": …}` objects. An article shows in Vietnamese only
+  when its title, summary and every section are translated.
 
 ## quizzes/<id>.json
 

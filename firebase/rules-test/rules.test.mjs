@@ -275,3 +275,195 @@ describe('answers and paths', () => {
     });
   }
 });
+
+describe('explore and stats (v2.0)', () => {
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, 'config/explore'), { featuredId: 'live', editorsPickIds: ['live'] });
+      await setDoc(doc(db, 'config/secrets'), { x: 1 });
+      await setDoc(doc(db, 'stats/trending'), { articleIds: ['live'] });
+      await setDoc(doc(db, 'stats/daily'), { views: 3 });
+      await setDoc(doc(db, 'stats/daily/days/2026-12-10'), { views: 3 });
+    });
+  });
+
+  test('anyone reads the explore choices and trending; nothing else in config or stats', async () => {
+    await assertSucceeds(getDoc(doc(guest(), 'config/explore')));
+    await assertSucceeds(getDoc(doc(guest(), 'stats/trending')));
+    await assertFails(getDoc(doc(guest(), 'config/secrets')));
+    await assertFails(getDoc(doc(alice(), 'stats/daily')));
+    await assertFails(getDoc(doc(alice(), 'stats/daily/days/2026-12-10')));
+    await assertSucceeds(getDoc(doc(editor(), 'stats/daily/days/2026-12-10')));
+  });
+
+  test('only admins change explore, stamped and with known fields; nobody writes stats', async () => {
+    const valid = { featuredId: 'live', editorsPickIds: ['live'] };
+    await assertFails(setDoc(doc(alice(), 'config/explore'), { ...valid, ...by('alice') }));
+    await assertFails(setDoc(doc(editor(), 'config/explore'), { ...valid, ...by('ed') }));
+    await assertFails(setDoc(doc(admin(), 'config/explore'), valid));
+    await assertFails(setDoc(doc(admin(), 'config/explore'), { ...valid, extra: true, ...by('ada') }));
+    await assertSucceeds(setDoc(doc(admin(), 'config/explore'), { ...valid, ...by('ada') }));
+    await assertFails(setDoc(doc(admin(), 'config/other'), { ...valid, ...by('ada') }));
+    await assertFails(setDoc(doc(admin(), 'stats/trending'), { articleIds: [] }));
+  });
+});
+
+describe('reading library (v2.0)', () => {
+  const at = (ms) => new Date(ms);
+  const entry = (overrides = {}) => ({
+    articleId: 'live', title: 'Live', categoryId: 'earth', progress: 0.4, language: 'en',
+    readAt: at(Date.now() - 60_000), syncedAt: serverTimestamp(), ...overrides,
+  });
+
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, 'collections/wonders'), { title: 'Wonders', status: 'published', order: 1, articleIds: ['live'] });
+      await setDoc(doc(db, 'collections/soon'), { title: 'Soon', status: 'draft', order: 2, articleIds: [] });
+    });
+  });
+
+  test('readers list published collections only; staff follow the workflow', async () => {
+    await assertSucceeds(getDocs(query(collection(guest(), 'collections'), where('status', '==', 'published'))));
+    await assertFails(getDoc(doc(guest(), 'collections/soon')));
+    await assertFails(setDoc(doc(alice(), 'collections/x'), { title: 'X', status: 'draft', ...by('alice') }));
+    await assertSucceeds(setDoc(doc(editor(), 'collections/x'), { title: 'X', status: 'draft', order: 3, articleIds: [], ...by('ed') }));
+    await assertFails(setDoc(doc(editor(), 'collections/y'), { title: 'Y', status: 'published', order: 3, articleIds: [], ...by('ed') }));
+  });
+
+  test('saved collections: owner only, shaped and immutable', async () => {
+    const ok = { collectionId: 'wonders', title: 'Wonders', createdAt: serverTimestamp() };
+    await assertSucceeds(setDoc(doc(alice(), 'users/alice/savedCollections/wonders'), ok));
+    await assertFails(setDoc(doc(bob(), 'users/alice/savedCollections/wonders'), ok));
+    await assertFails(setDoc(doc(alice(), 'users/alice/savedCollections/other'), ok));
+    await assertFails(setDoc(doc(alice(), 'users/alice/savedCollections/wonders'), { ...ok, extra: 1 }));
+    await assertFails(updateDoc(doc(alice(), 'users/alice/savedCollections/wonders'), { title: 'New' }));
+    await assertSucceeds(deleteDoc(doc(alice(), 'users/alice/savedCollections/wonders')));
+  });
+
+  test('history: owner only, shaped, and newest reading wins', async () => {
+    const ref = (db) => doc(db, 'users/alice/history/live');
+    await assertSucceeds(setDoc(ref(alice()), entry()));
+    await assertFails(setDoc(ref(bob()), entry()));
+    await assertFails(getDoc(ref(guest())));
+    await assertFails(setDoc(ref(alice()), entry({ progress: 1.5 })));
+    await assertFails(setDoc(ref(alice()), entry({ language: 'fr' })));
+    await assertFails(setDoc(ref(alice()), entry({ secret: true })));
+    await assertFails(setDoc(doc(alice(), 'users/alice/history/other'), entry()));
+    // A stale update from an offline device can't move readAt backwards.
+    await assertFails(setDoc(ref(alice()), entry({ readAt: at(Date.now() - 3_600_000), progress: 0.1 })));
+    await assertSucceeds(setDoc(ref(alice()), entry({ readAt: at(Date.now()), progress: 0.8 })));
+    // No dates from the future.
+    await assertFails(setDoc(ref(alice()), entry({ readAt: at(Date.now() + 3_600_000) })));
+    await assertSucceeds(deleteDoc(ref(alice())));
+  });
+});
+
+describe('feedback (v2.0)', () => {
+  const report = (overrides = {}) => ({
+    articleId: 'live', articleTitle: 'Live', kind: 'mistake', message: 'Wrong date.', language: 'en',
+    status: 'new', createdAt: serverTimestamp(), ...overrides,
+  });
+
+  test('anyone can send a well-formed report; nobody outside staff reads it', async () => {
+    await assertSucceeds(setDoc(doc(guest(), 'feedback/r1'), report()));
+    await assertSucceeds(setDoc(doc(alice(), 'feedback/r2'), report({ kind: 'picture', message: '' })));
+    await assertFails(setDoc(doc(guest(), 'feedback/r3'), report({ kind: 'spam' })));
+    await assertFails(setDoc(doc(guest(), 'feedback/r4'), report({ message: 'x'.repeat(501) })));
+    await assertFails(setDoc(doc(guest(), 'feedback/r5'), report({ email: 'kid@example.com' })));
+    await assertFails(setDoc(doc(guest(), 'feedback/r6'), report({ status: 'resolved' })));
+    await assertFails(getDoc(doc(guest(), 'feedback/r1')));
+    await assertFails(getDoc(doc(alice(), 'feedback/r2')));
+    await assertSucceeds(getDoc(doc(editor(), 'feedback/r1')));
+  });
+
+  test('staff change only the status and note, stamped; admins delete', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'feedback/r1'), { ...report(), createdAt: new Date() });
+    });
+    await assertSucceeds(updateDoc(doc(editor(), 'feedback/r1'), { status: 'resolved', note: 'Fixed', handledBy: 'ed', handledAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(editor(), 'feedback/r1'), { message: 'changed', handledBy: 'ed', handledAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(editor(), 'feedback/r1'), { status: 'resolved', handledBy: 'someone', handledAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(alice(), 'feedback/r1'), { status: 'dismissed', handledBy: 'alice', handledAt: serverTimestamp() }));
+    await assertFails(deleteDoc(doc(editor(), 'feedback/r1')));
+    await assertSucceeds(deleteDoc(doc(admin(), 'feedback/r1')));
+  });
+});
+
+describe('CMS operations (v2.0)', () => {
+  test('editors record article revisions as themselves; nobody edits them', async () => {
+    const rev = (uid) => ({ snapshot: { title: { en: 'Draft' } }, action: 'save', by: uid, at: serverTimestamp() });
+    await assertSucceeds(setDoc(doc(editor(), 'articles/draft/revisions/r1'), rev('ed')));
+    await assertFails(setDoc(doc(editor(), 'articles/draft/revisions/r2'), rev('ada')));
+    await assertFails(setDoc(doc(editor(), 'articles/draft/revisions/r3'), { ...rev('ed'), extra: true }));
+    await assertFails(setDoc(doc(alice(), 'articles/draft/revisions/r4'), rev('alice')));
+    await assertFails(getDoc(doc(alice(), 'articles/draft/revisions/r1')));
+    await assertSucceeds(getDoc(doc(editor(), 'articles/draft/revisions/r1')));
+    await assertFails(updateDoc(doc(admin(), 'articles/draft/revisions/r1'), { action: 'publish' }));
+    await assertFails(deleteDoc(doc(editor(), 'articles/draft/revisions/r1')));
+    await assertSucceeds(deleteDoc(doc(admin(), 'articles/draft/revisions/r1')));
+  });
+
+  test('media library entries need licence data; the file cannot be swapped', async () => {
+    const pic = (overrides = {}) => ({
+      url: 'https://firebasestorage.googleapis.com/v0/b/x/o/pic.png', path: 'content/uploads/media/m1-pic.png',
+      contentType: 'image/png', bytes: 1200, title: 'Basalt columns', alt: 'Six-sided rock columns',
+      credit: '', licence: 'original', sourceUrl: '', ...by('ed'), ...overrides,
+    });
+    await assertSucceeds(setDoc(doc(editor(), 'media/m1'), pic()));
+    await assertFails(setDoc(doc(editor(), 'media/m2'), pic({ licence: 'cc-by' })));
+    await assertSucceeds(setDoc(doc(editor(), 'media/m2'), pic({ licence: 'cc-by', credit: 'Photo: A. Author, CC BY 4.0' })));
+    await assertFails(setDoc(doc(editor(), 'media/m3'), pic({ licence: 'found-online' })));
+    await assertFails(setDoc(doc(editor(), 'media/m4'), pic({ alt: '' })));
+    await assertFails(setDoc(doc(editor(), 'media/m5'), pic({ sourceUrl: 'http://example.com' })));
+    await assertFails(setDoc(doc(editor(), 'media/m6'), pic({ path: 'content/other/x.png' })));
+    await assertFails(setDoc(doc(editor(), 'media/m8'), pic({ packageId: 'pkg-1' })));
+    await assertFails(setDoc(doc(alice(), 'media/m7'), pic(by('alice'))));
+    await assertFails(getDoc(doc(alice(), 'media/m1')));
+    await assertSucceeds(updateDoc(doc(editor(), 'media/m1'), { title: 'Columns', ...by('ed') }));
+    await assertFails(updateDoc(doc(editor(), 'media/m1'), { url: 'https://evil.example/x.png', ...by('ed') }));
+    await assertFails(deleteDoc(doc(editor(), 'media/m1')));
+    await assertSucceeds(deleteDoc(doc(admin(), 'media/m1')));
+    // Pictures the importer recorded can be corrected, but stay the package's.
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'media/pkg-1--rainbow'), pic({ path: 'content/pkg-1/images/rainbow.png', packageId: 'pkg-1' }));
+    });
+    await assertSucceeds(updateDoc(doc(editor(), 'media/pkg-1--rainbow'), { credit: 'Illustration: Pocket', ...by('ed') }));
+    await assertFails(updateDoc(doc(editor(), 'media/pkg-1--rainbow'), { packageId: 'other', ...by('ed') }));
+  });
+
+  test('home sections are admin-only; daily counts are staff-only', async () => {
+    const choice = { featuredId: 'live', editorsPickIds: ['live'] };
+    await assertFails(setDoc(doc(editor(), 'config/explore'), { ...choice, ...by('ed') }));
+    await assertSucceeds(setDoc(doc(admin(), 'config/explore'), { ...choice, ...by('ada') }));
+    await assertFails(getDocs(collection(guest(), 'stats/daily/days')));
+    await assertSucceeds(getDocs(collection(editor(), 'stats/daily/days')));
+    await assertFails(getDocs(collection(editor(), 'adminAudit')));
+    await assertSucceeds(getDocs(collection(admin(), 'adminAudit')));
+  });
+});
+
+describe('History for other content (v2.2)', () => {
+  test('quizzes, paths and collections keep revisions; other collections do not', async () => {
+    const rev = (uid) => ({ snapshot: { title: 'Q' }, action: 'save', by: uid, at: serverTimestamp() });
+    for (const col of ['quizzes', 'paths', 'collections', 'answers', 'fieldGuides']) {
+      await assertSucceeds(setDoc(doc(editor(), `${col}/x/revisions/r1`), rev('ed')));
+      await assertSucceeds(getDoc(doc(editor(), `${col}/x/revisions/r1`)));
+      await assertFails(getDoc(doc(alice(), `${col}/x/revisions/r1`)));
+      await assertFails(setDoc(doc(editor(), `${col}/x/revisions/r2`), rev('ada')));
+      await assertFails(updateDoc(doc(admin(), `${col}/x/revisions/r1`), { action: 'publish' }));
+    }
+    await assertFails(setDoc(doc(editor(), 'users/ed/revisions/r1'), rev('ed')));
+    await assertFails(setDoc(doc(editor(), 'categories/earth/revisions/r1'), rev('ed')));
+  });
+});
+
+describe('Data migrations (v2.2)', () => {
+  test('the schema record is for staff eyes only and written by the Admin SDK', async () => {
+    await assertFails(getDoc(doc(guest(), 'config/schema')));
+    await assertFails(getDoc(doc(alice(), 'config/schema')));
+    await assertSucceeds(getDoc(doc(editor(), 'config/schema')));
+    await assertFails(setDoc(doc(admin(), 'config/schema'), { version: 99 }));
+  });
+});

@@ -70,7 +70,7 @@ Widget testApp(Widget child, {List overrides = const []}) => ProviderScope(
       overrides: [...overrides],
       retry: (_, _) => null,
       child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: child,
       ),

@@ -12,15 +12,22 @@ import '../../../../shared/providers/firebase_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../data/fake_billing_service.dart';
 import '../../data/functions_entitlement_remote.dart';
+import '../../data/functions_paypal_verifier.dart';
+import '../../data/no_store_billing_service.dart';
 import '../../data/store_billing_service.dart';
 import '../../domain/premium_models.dart';
+import '../../domain/web_checkout.dart';
 
 /// `--dart-define=BILLING=fake` swaps in a pretend store, in dev builds only.
 const _billingMode = String.fromEnvironment('BILLING');
 bool get useFakeBilling => _billingMode == 'fake' && F.isDev;
 
 final billingServiceProvider = Provider<BillingService>((ref) {
-  final service = useFakeBilling ? FakeBillingService() : StoreBillingService();
+  final BillingService service = useFakeBilling
+      ? FakeBillingService()
+      : kIsWeb
+      ? NoStoreBillingService()
+      : StoreBillingService();
   ref.onDispose(service.dispose);
   return service;
 });
@@ -259,3 +266,11 @@ final currentEntitlementProvider = Provider<Entitlement>((ref) {
 final isPremiumProvider = Provider<bool>(
   (ref) => ref.watch(currentEntitlementProvider).active,
 );
+
+/// Checks PayPal subscriptions started on the web reader (web only).
+final paypalVerifierProvider = Provider<PaypalVerifier>(
+  (ref) => FunctionsPaypalVerifier(FirebaseFunctions.instance),
+);
+
+/// The PayPal settings for this build's project.
+final paypalWebConfigProvider = Provider<PaypalWebConfig>((ref) => paypalWebConfig);

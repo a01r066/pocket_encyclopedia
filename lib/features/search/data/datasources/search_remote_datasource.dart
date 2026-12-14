@@ -19,7 +19,9 @@ class SearchRemoteDataSource {
   /// (see [localizedJson]).
   final String language;
 
-  static const resultLimit = 40;
+  /// Matches fetched per search. They are ranked on the device (more
+  /// matching words first), then shown 20 at a time.
+  static const resultLimit = 100;
 
   Future<List<ArticleModel>> searchArticles(List<String> terms) async {
     if (terms.isEmpty) return const [];
@@ -29,6 +31,6 @@ class SearchRemoteDataSource {
         .where('searchTerms', arrayContainsAny: terms)
         .limit(resultLimit)
         .get();
-    return [for (final d in snap.docs) ArticleModel.fromJson(localizedJson(withId(d), language))];
+    return [for (final d in snap.docs) ArticleModel.fromJson(localizedArticleJson(withId(d), language))];
   }
 }

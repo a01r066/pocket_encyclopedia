@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,13 +8,17 @@ import '../../../../l10n/l10n.dart';
 import '../../domain/premium_models.dart';
 import '../providers/premium_providers.dart';
 import '../widgets/premium_entry.dart';
+import '../widgets/web_checkout.dart';
 
 /// The paywall, and the subscription's status once it's on. Reached only
 /// through [openPremium], which shows the parental gate first.
 class PremiumPage extends ConsumerStatefulWidget {
-  const PremiumPage({super.key, this.reason = PremiumReason.general});
+  const PremiumPage({super.key, this.reason = PremiumReason.general, this.webCheckout});
 
   final PremiumReason reason;
+
+  /// Overrides the platform check (tests).
+  final bool? webCheckout;
 
   @override
   ConsumerState<PremiumPage> createState() => _PremiumPageState();
@@ -21,6 +26,9 @@ class PremiumPage extends ConsumerStatefulWidget {
 
 class _PremiumPageState extends ConsumerState<PremiumPage> {
   String? _selected;
+
+  /// On the web there is no store: the family plan is paid with PayPal.
+  bool get webCheckout => widget.webCheckout ?? kIsWeb;
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +83,12 @@ class _PremiumPageState extends ConsumerState<PremiumPage> {
           const SizedBox(height: 16),
           if (entitlement.active)
             _StatusCard(entitlement: entitlement)
+          else if (webCheckout)
+            const WebCheckout()
           else
             _plans(context, busy),
           const SizedBox(height: 8),
-          _Links(busy: busy, showRestore: !entitlement.active),
+          _Links(busy: busy, showRestore: !entitlement.active && !webCheckout),
         ],
       ),
     );

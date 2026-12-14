@@ -10,6 +10,7 @@ import '../../../core/firestore/staff_write.dart';
 import '../../../core/model/content_status.dart';
 import '../../../core/model/search_terms.dart';
 import '../../../core/model/workflow.dart';
+import '../domain/article_checks.dart';
 import '../domain/article_draft.dart';
 import 'article_codec.dart';
 
@@ -22,6 +23,39 @@ class ArticlesResult {
   final List<ArticleDraft> items;
   final DocumentSnapshot<Map<String, dynamic>>? cursor;
   final bool hasMore;
+}
+
+/// One saved version of an article.
+class Revision {
+  const Revision({required this.id, required this.action, required this.by, required this.at, required this.draft});
+  final String id;
+  final String action;
+  final String by;
+  final DateTime? at;
+  final ArticleDraft draft;
+}
+
+/// Vietnamese status stored as `translation.vi`: complete, partial or
+/// missing, plus `viOutdated` when the English text changed after a complete
+/// translation and the Vietnamese didn't (the Translations page lists it).
+Map<String, dynamic> translationStatus(ArticleDraft draft, ArticleDraft? original) {
+  String readerText(ArticleDraft a, String lang) => [
+        a.title.of(lang),
+        a.subtitle.of(lang),
+        a.summary.of(lang),
+        for (final s in a.sections) ...[s.heading.of(lang), s.body.of(lang)],
+      ].join('\n');
+  final hasVi = readerText(draft, 'vi').trim().isNotEmpty;
+  final vi = isFullyTranslated(draft) ? 'complete' : (hasVi ? 'partial' : 'missing');
+  var outdated = false;
+  if (original != null && vi != 'missing') {
+    final enChanged = readerText(original, 'en') != readerText(draft, 'en');
+    final viChanged = readerText(original, 'vi') != readerText(draft, 'vi');
+    final wasOutdated = original.passthrough['translation'] is Map &&
+        (original.passthrough['translation'] as Map)['viOutdated'] == true;
+    outdated = viChanged ? false : (enChanged || wasOutdated);
+  }
+  return {'vi': vi, 'viOutdated': outdated};
 }
 
 class ArticlesRepository {
@@ -95,6 +129,10 @@ class ArticlesRepository {
     required ArticleDraft? original,
     required Staff staff,
     required WorkflowAction action,
+    /// Note to the author for "Request changes" and "Reject".
+    String? note,
+    /// When a scheduled article publishes itself.
+    DateTime? scheduledAt,
   }) async {
     final plan = planSave(
       staff: staff,
@@ -103,7 +141,11 @@ class ArticlesRepository {
       publishedAt: original?.publishedAt,
       reviewed: original?.isReviewed ?? false,
       contentChanged: original == null || edited.contentOnly != original.contentOnly,
+      schedulable: true,
     );
+    if (action == WorkflowAction.schedule && (scheduledAt == null || !scheduledAt.isAfter(DateTime.now()))) {
+      throw const WorkflowException('Choose a time in the future.');
+    }
     final draft = edited.copyWith(
       status: plan.status,
       publishedAt: original?.publishedAt,
@@ -117,14 +159,69 @@ class ArticlesRepository {
     final doc = stampedBy(staff, ArticleCodec.toDoc(draft));
     if (plan.stampPublishedAt) doc['publishedAt'] = FieldValue.serverTimestamp();
     if (plan.stampReviewedAt) doc['reviewedAt'] = FieldValue.serverTimestamp();
+    // Review notes: set when asking for changes or rejecting, cleared once
+    // the author sends it back or it is published.
+    if (action.needsNote) {
+      doc['reviewNote'] = {
+        'text': (note ?? '').trim(),
+        'action': action.name,
+        'by': staff.uid,
+        'at': FieldValue.serverTimestamp(),
+      };
+    } else if (const {WorkflowAction.submitForReview, WorkflowAction.publish, WorkflowAction.schedule}
+        .contains(action)) {
+      doc.remove('reviewNote');
+    }
+    if (plan.status == ContentStatus.scheduled) {
+      doc['scheduledAt'] = Timestamp.fromDate(scheduledAt ?? (original?.passthrough['scheduledAt'] as Timestamp).toDate());
+    } else {
+      doc.remove('scheduledAt');
+    }
+    doc['translation'] = translationStatus(draft, original);
     final ref = _col.doc(draft.id);
     if (original == null) {
       await createOnly(_db, ref, doc);
     } else {
       await ref.set(doc);
     }
+    await _recordRevision(draft.id, doc, staff, action);
     return draft;
   }
+
+  /// Keeps a copy of every save (`articles/{id}/revisions`), for History.
+  Future<void> _recordRevision(String id, Map<String, dynamic> doc, Staff staff, WorkflowAction action) async {
+    final snapshot = Map<String, dynamic>.of(doc)
+      ..removeWhere((_, v) => v is FieldValue)
+      ..remove('translation');
+    try {
+      await _col.doc(id).collection('revisions').add({
+        'snapshot': snapshot,
+        'action': action.name,
+        'by': staff.uid,
+        'at': FieldValue.serverTimestamp(),
+      });
+    } catch (_) {
+      // History is a safety net; the save itself already succeeded.
+    }
+  }
+
+  /// The latest saves of [id], newest first.
+  Stream<List<Revision>> watchRevisions(String id, {int limit = 20}) => _col
+      .doc(id)
+      .collection('revisions')
+      .orderBy('at', descending: true)
+      .limit(limit)
+      .snapshots()
+      .map((s) => [
+            for (final d in s.docs)
+              Revision(
+                id: d.id,
+                action: d.data()['action'] as String? ?? 'save',
+                by: d.data()['by'] as String? ?? '',
+                at: (d.data()['at'] as Timestamp?)?.toDate(),
+                draft: ArticleCodec.fromDoc(id, Map<String, dynamic>.from(d.data()['snapshot'] as Map? ?? {})),
+              ),
+          ]);
 
   Future<void> delete(String id) => _col.doc(id).delete();
 

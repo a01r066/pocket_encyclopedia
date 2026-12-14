@@ -29,6 +29,13 @@ abstract class ArticleModel with _$ArticleModel {
     required String categoryId,
     @Default('') String summary,
     String? juniorSummary,
+    /// article, person, place, event, concept, organization or species.
+    @Default('article') String contentType,
+    /// One line under the title ("Built about 4,500 years ago in Egypt").
+    String? subtitle,
+    /// Set when the reader's language was asked for but the article isn't
+    /// fully translated, so this is the English version.
+    String? missingLanguage,
     @Default('draft') String status,
     @Default(3) int readingMinutes,
     IllustrationModel? hero,
@@ -41,11 +48,23 @@ abstract class ArticleModel with _$ArticleModel {
     @Default([]) List<String> searchTerms,
     @TimestampConverter() DateTime? publishedAt,
     @TimestampConverter() DateTime? reviewedAt,
+    /// Last staff or import write (Explore → Recently updated).
+    @TimestampConverter() DateTime? updatedAt,
     String? reviewedBy,
     /// Who to credit for the text and pictures (from the content package).
     String? creditLine,
     /// `contentSources/{sourceId}` this article was imported from.
     String? sourceId,
+
+    /// {start, end?, label?}: years, negative for BCE (Timeline).
+    Map<String, dynamic>? when,
+
+    /// {lat, lng, label?} (Map).
+    Map<String, dynamic>? place,
+
+    /// [{type, articleId}] (How it connects). The portal also writes
+    /// `connectionIds` so the other side can find the link.
+    @Default([]) List<Map<String, dynamic>> connections,
   }) = _ArticleModel;
 
   factory ArticleModel.fromJson(Map<String, dynamic> json) =>
@@ -59,9 +78,12 @@ abstract class ArticleModel with _$ArticleModel {
         categoryId: categoryId,
         summary: summary,
         juniorSummary: juniorSummary,
+        contentType: ContentType.fromWire(contentType),
+        subtitle: (subtitle?.trim().isEmpty ?? true) ? null : subtitle!.trim(),
+        missingLanguage: missingLanguage,
         readingMinutes: readingMinutes,
         hero: hero?.toEntity(),
-        sections: [for (final s in sections) s.toEntity()],
+        sections: [for (final s in sections) s.toEntity([for (final src in sources) src.id])],
         keyFacts: [for (final f in keyFacts) f.toEntity()],
         relatedIds: relatedIds,
         sources: [for (final s in sources) s.toEntity()],
@@ -71,9 +93,16 @@ abstract class ArticleModel with _$ArticleModel {
         ],
         publishedAt: publishedAt,
         reviewedAt: reviewedAt,
+        updatedAt: updatedAt,
         reviewedBy: reviewedBy,
         creditLine: (creditLine?.trim().isEmpty ?? true) ? null : creditLine!.trim(),
         sourceId: sourceId,
+        when: ArticleWhen.fromJson(when),
+        place: ArticlePlace.fromJson(place),
+        connections: [
+          for (final c in connections)
+            if (ArticleConnection.fromJson(c) case final link? when link.articleId != id) link,
+        ],
       );
 }
 
@@ -129,13 +158,26 @@ abstract class ArticleSectionModel with _$ArticleSectionModel {
     required String heading,
     required String body,
     String? juniorBody,
+    /// Structured blocks after the text (see article_blocks.dart).
+    @Default([]) List<dynamic> blocks,
   }) = _ArticleSectionModel;
 
   factory ArticleSectionModel.fromJson(Map<String, dynamic> json) =>
       _$ArticleSectionModelFromJson(json);
 
-  ArticleSection toEntity() =>
-      ArticleSection(heading: heading, body: body, juniorBody: juniorBody);
+  /// [sourceIds] resolve `[^id]` citation markers in the text.
+  ArticleSection toEntity([List<String?> sourceIds = const []]) {
+    final main = parseCitations(body, sourceIds);
+    final junior = juniorBody == null ? null : parseCitations(juniorBody!, sourceIds);
+    return ArticleSection(
+      heading: heading,
+      body: main.text,
+      juniorBody: junior?.text,
+      citations: main.citations,
+      juniorCitations: junior?.citations ?? const [],
+      blocks: [for (final b in blocks) ?ArticleBlock.fromJson(b)],
+    );
+  }
 }
 
 @freezed
@@ -176,10 +218,12 @@ abstract class SourceModel with _$SourceModel {
   const factory SourceModel({
     required String title,
     String? url,
+    /// Stable id that `[^id]` markers in the text point to.
+    String? id,
   }) = _SourceModel;
 
   factory SourceModel.fromJson(Map<String, dynamic> json) =>
       _$SourceModelFromJson(json);
 
-  Source toEntity() => Source(title: title, url: url);
+  Source toEntity() => Source(title: title, url: url, id: id);
 }

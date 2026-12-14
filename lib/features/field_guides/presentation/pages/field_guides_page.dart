@@ -23,7 +23,7 @@ class FieldGuidesPage extends ConsumerWidget {
 
     List<FieldGuide> savedOnly(List<FieldGuide> listed) => [
           for (final g in saved.values)
-            if (!listed.any((l) => l.id == g.id))
+            if (g.id != offlineArticlesGuideId && !listed.any((l) => l.id == g.id))
               FieldGuide(
                 id: g.id,
                 title: g.title,

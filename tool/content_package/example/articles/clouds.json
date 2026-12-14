@@ -30,7 +30,27 @@
       "body": {
         "en": "Puffy cumulus clouds look like cotton wool. Stratus clouds spread across the sky in flat grey sheets. Thin, wispy cirrus clouds float very high up, where it is cold enough for them to be made of ice.",
         "vi": "Mây tích (cumulus) phồng lên như bông gòn. Mây tầng (stratus) trải khắp bầu trời thành những lớp phẳng màu xám. Mây ti (cirrus) mỏng như sợi tơ, trôi rất cao, nơi đủ lạnh để chúng được tạo thành từ băng."
-      }
+      },
+      "blocks": [
+        {
+          "id": "cloud-kinds",
+          "type": "list",
+          "items": [
+            {
+              "en": "Cumulus: puffy, like cotton wool",
+              "vi": "Mây tích: bồng bềnh như bông"
+            },
+            {
+              "en": "Stratus: flat grey sheets",
+              "vi": "Mây tầng: những lớp xám phẳng"
+            },
+            {
+              "en": "Cirrus: thin, wispy and high up",
+              "vi": "Mây ti: mỏng, như sợi và ở rất cao"
+            }
+          ]
+        }
+      ]
     },
     {
       "heading": {

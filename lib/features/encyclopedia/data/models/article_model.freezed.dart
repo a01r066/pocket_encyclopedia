@@ -16,10 +16,19 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ArticleModel {
 
- String get id; String get title; String get categoryId; String get summary; String? get juniorSummary; String get status; int get readingMinutes; IllustrationModel? get hero; List<ArticleSectionModel> get sections; List<KeyFactModel> get keyFacts; List<String> get relatedIds; List<SourceModel> get sources; List<GlossaryTermModel> get glossary;/// Lower-case, singular keywords used by search (see SearchQuery).
- List<String> get searchTerms;@TimestampConverter() DateTime? get publishedAt;@TimestampConverter() DateTime? get reviewedAt; String? get reviewedBy;/// Who to credit for the text and pictures (from the content package).
+ String get id; String get title; String get categoryId; String get summary; String? get juniorSummary;/// article, person, place, event, concept, organization or species.
+ String get contentType;/// One line under the title ("Built about 4,500 years ago in Egypt").
+ String? get subtitle;/// Set when the reader's language was asked for but the article isn't
+/// fully translated, so this is the English version.
+ String? get missingLanguage; String get status; int get readingMinutes; IllustrationModel? get hero; List<ArticleSectionModel> get sections; List<KeyFactModel> get keyFacts; List<String> get relatedIds; List<SourceModel> get sources; List<GlossaryTermModel> get glossary;/// Lower-case, singular keywords used by search (see SearchQuery).
+ List<String> get searchTerms;@TimestampConverter() DateTime? get publishedAt;@TimestampConverter() DateTime? get reviewedAt;/// Last staff or import write (Explore → Recently updated).
+@TimestampConverter() DateTime? get updatedAt; String? get reviewedBy;/// Who to credit for the text and pictures (from the content package).
  String? get creditLine;/// `contentSources/{sourceId}` this article was imported from.
- String? get sourceId;
+ String? get sourceId;/// {start, end?, label?}: years, negative for BCE (Timeline).
+ Map<String, dynamic>? get when;/// {lat, lng, label?} (Map).
+ Map<String, dynamic>? get place;/// [{type, articleId}] (How it connects). The portal also writes
+/// `connectionIds` so the other side can find the link.
+ List<Map<String, dynamic>> get connections;
 /// Create a copy of ArticleModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -33,20 +42,20 @@ $ArticleModelCopyWith<ArticleModel> get copyWith => _$ArticleModelCopyWithImpl<A
 @override
 bool operator ==(Object other) {
   final _this = this as ArticleModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArticleModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.juniorSummary, _this.juniorSummary) || other.juniorSummary == _this.juniorSummary)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.readingMinutes, _this.readingMinutes) || other.readingMinutes == _this.readingMinutes)&&(identical(other.hero, _this.hero) || other.hero == _this.hero)&&const DeepCollectionEquality().equals(other.sections, _this.sections)&&const DeepCollectionEquality().equals(other.keyFacts, _this.keyFacts)&&const DeepCollectionEquality().equals(other.relatedIds, _this.relatedIds)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&const DeepCollectionEquality().equals(other.glossary, _this.glossary)&&const DeepCollectionEquality().equals(other.searchTerms, _this.searchTerms)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt)&&(identical(other.reviewedAt, _this.reviewedAt) || other.reviewedAt == _this.reviewedAt)&&(identical(other.reviewedBy, _this.reviewedBy) || other.reviewedBy == _this.reviewedBy)&&(identical(other.creditLine, _this.creditLine) || other.creditLine == _this.creditLine)&&(identical(other.sourceId, _this.sourceId) || other.sourceId == _this.sourceId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArticleModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.juniorSummary, _this.juniorSummary) || other.juniorSummary == _this.juniorSummary)&&(identical(other.contentType, _this.contentType) || other.contentType == _this.contentType)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle)&&(identical(other.missingLanguage, _this.missingLanguage) || other.missingLanguage == _this.missingLanguage)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.readingMinutes, _this.readingMinutes) || other.readingMinutes == _this.readingMinutes)&&(identical(other.hero, _this.hero) || other.hero == _this.hero)&&const DeepCollectionEquality().equals(other.sections, _this.sections)&&const DeepCollectionEquality().equals(other.keyFacts, _this.keyFacts)&&const DeepCollectionEquality().equals(other.relatedIds, _this.relatedIds)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&const DeepCollectionEquality().equals(other.glossary, _this.glossary)&&const DeepCollectionEquality().equals(other.searchTerms, _this.searchTerms)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt)&&(identical(other.reviewedAt, _this.reviewedAt) || other.reviewedAt == _this.reviewedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.reviewedBy, _this.reviewedBy) || other.reviewedBy == _this.reviewedBy)&&(identical(other.creditLine, _this.creditLine) || other.creditLine == _this.creditLine)&&(identical(other.sourceId, _this.sourceId) || other.sourceId == _this.sourceId)&&const DeepCollectionEquality().equals(other.when, _this.when)&&const DeepCollectionEquality().equals(other.place, _this.place)&&const DeepCollectionEquality().equals(other.connections, _this.connections));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ArticleModel;
-  return Object.hashAll([runtimeType,_this.id,_this.title,_this.categoryId,_this.summary,_this.juniorSummary,_this.status,_this.readingMinutes,_this.hero,const DeepCollectionEquality().hash(_this.sections),const DeepCollectionEquality().hash(_this.keyFacts),const DeepCollectionEquality().hash(_this.relatedIds),const DeepCollectionEquality().hash(_this.sources),const DeepCollectionEquality().hash(_this.glossary),const DeepCollectionEquality().hash(_this.searchTerms),_this.publishedAt,_this.reviewedAt,_this.reviewedBy,_this.creditLine,_this.sourceId]);
+  return Object.hashAll([runtimeType,_this.id,_this.title,_this.categoryId,_this.summary,_this.juniorSummary,_this.contentType,_this.subtitle,_this.missingLanguage,_this.status,_this.readingMinutes,_this.hero,const DeepCollectionEquality().hash(_this.sections),const DeepCollectionEquality().hash(_this.keyFacts),const DeepCollectionEquality().hash(_this.relatedIds),const DeepCollectionEquality().hash(_this.sources),const DeepCollectionEquality().hash(_this.glossary),const DeepCollectionEquality().hash(_this.searchTerms),_this.publishedAt,_this.reviewedAt,_this.updatedAt,_this.reviewedBy,_this.creditLine,_this.sourceId,const DeepCollectionEquality().hash(_this.when),const DeepCollectionEquality().hash(_this.place),const DeepCollectionEquality().hash(_this.connections)]);
 }
 
 @override
 String toString() {
   final _this = this as ArticleModel;
-  return 'ArticleModel(id: ${_this.id}, title: ${_this.title}, categoryId: ${_this.categoryId}, summary: ${_this.summary}, juniorSummary: ${_this.juniorSummary}, status: ${_this.status}, readingMinutes: ${_this.readingMinutes}, hero: ${_this.hero}, sections: ${_this.sections}, keyFacts: ${_this.keyFacts}, relatedIds: ${_this.relatedIds}, sources: ${_this.sources}, glossary: ${_this.glossary}, searchTerms: ${_this.searchTerms}, publishedAt: ${_this.publishedAt}, reviewedAt: ${_this.reviewedAt}, reviewedBy: ${_this.reviewedBy}, creditLine: ${_this.creditLine}, sourceId: ${_this.sourceId})';
+  return 'ArticleModel(id: ${_this.id}, title: ${_this.title}, categoryId: ${_this.categoryId}, summary: ${_this.summary}, juniorSummary: ${_this.juniorSummary}, contentType: ${_this.contentType}, subtitle: ${_this.subtitle}, missingLanguage: ${_this.missingLanguage}, status: ${_this.status}, readingMinutes: ${_this.readingMinutes}, hero: ${_this.hero}, sections: ${_this.sections}, keyFacts: ${_this.keyFacts}, relatedIds: ${_this.relatedIds}, sources: ${_this.sources}, glossary: ${_this.glossary}, searchTerms: ${_this.searchTerms}, publishedAt: ${_this.publishedAt}, reviewedAt: ${_this.reviewedAt}, updatedAt: ${_this.updatedAt}, reviewedBy: ${_this.reviewedBy}, creditLine: ${_this.creditLine}, sourceId: ${_this.sourceId}, when: ${_this.when}, place: ${_this.place}, connections: ${_this.connections})';
 }
 
 
@@ -57,7 +66,7 @@ abstract mixin class $ArticleModelCopyWith<$Res>  {
   factory $ArticleModelCopyWith(ArticleModel value, $Res Function(ArticleModel) _then) = _$ArticleModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String categoryId, String summary, String? juniorSummary, String status, int readingMinutes, IllustrationModel? hero, List<ArticleSectionModel> sections, List<KeyFactModel> keyFacts, List<String> relatedIds, List<SourceModel> sources, List<GlossaryTermModel> glossary, List<String> searchTerms,@TimestampConverter() DateTime? publishedAt,@TimestampConverter() DateTime? reviewedAt, String? reviewedBy, String? creditLine, String? sourceId
+ String id, String title, String categoryId, String summary, String? juniorSummary, String contentType, String? subtitle, String? missingLanguage, String status, int readingMinutes, IllustrationModel? hero, List<ArticleSectionModel> sections, List<KeyFactModel> keyFacts, List<String> relatedIds, List<SourceModel> sources, List<GlossaryTermModel> glossary, List<String> searchTerms,@TimestampConverter() DateTime? publishedAt,@TimestampConverter() DateTime? reviewedAt,@TimestampConverter() DateTime? updatedAt, String? reviewedBy, String? creditLine, String? sourceId, Map<String, dynamic>? when, Map<String, dynamic>? place, List<Map<String, dynamic>> connections
 });
 
 
@@ -74,13 +83,16 @@ class _$ArticleModelCopyWithImpl<$Res>
 
 /// Create a copy of ArticleModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? categoryId = null,Object? summary = null,Object? juniorSummary = freezed,Object? status = null,Object? readingMinutes = null,Object? hero = freezed,Object? sections = null,Object? keyFacts = null,Object? relatedIds = null,Object? sources = null,Object? glossary = null,Object? searchTerms = null,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? reviewedBy = freezed,Object? creditLine = freezed,Object? sourceId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? categoryId = null,Object? summary = null,Object? juniorSummary = freezed,Object? contentType = null,Object? subtitle = freezed,Object? missingLanguage = freezed,Object? status = null,Object? readingMinutes = null,Object? hero = freezed,Object? sections = null,Object? keyFacts = null,Object? relatedIds = null,Object? sources = null,Object? glossary = null,Object? searchTerms = null,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? updatedAt = freezed,Object? reviewedBy = freezed,Object? creditLine = freezed,Object? sourceId = freezed,Object? when = freezed,Object? place = freezed,Object? connections = null,}) {
   return _then(ArticleModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String,juniorSummary: freezed == juniorSummary ? _self.juniorSummary : juniorSummary // ignore: cast_nullable_to_non_nullable
+as String?,contentType: null == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
+as String,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,missingLanguage: freezed == missingLanguage ? _self.missingLanguage : missingLanguage // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,readingMinutes: null == readingMinutes ? _self.readingMinutes : readingMinutes // ignore: cast_nullable_to_non_nullable
 as int,hero: freezed == hero ? _self.hero : hero // ignore: cast_nullable_to_non_nullable
@@ -92,10 +104,14 @@ as List<SourceModel>,glossary: null == glossary ? _self.glossary : glossary // i
 as List<GlossaryTermModel>,searchTerms: null == searchTerms ? _self.searchTerms : searchTerms // ignore: cast_nullable_to_non_nullable
 as List<String>,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,reviewedBy: freezed == reviewedBy ? _self.reviewedBy : reviewedBy // ignore: cast_nullable_to_non_nullable
 as String?,creditLine: freezed == creditLine ? _self.creditLine : creditLine // ignore: cast_nullable_to_non_nullable
 as String?,sourceId: freezed == sourceId ? _self.sourceId : sourceId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,when: freezed == when ? _self.when : when // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,connections: null == connections ? _self.connections : connections // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
   ));
 }
 /// Create a copy of ArticleModel
@@ -192,10 +208,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  String status,  int readingMinutes,  IllustrationModel? hero,  List<ArticleSectionModel> sections,  List<KeyFactModel> keyFacts,  List<String> relatedIds,  List<SourceModel> sources,  List<GlossaryTermModel> glossary,  List<String> searchTerms, @TimestampConverter()  DateTime? publishedAt, @TimestampConverter()  DateTime? reviewedAt,  String? reviewedBy,  String? creditLine,  String? sourceId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  String contentType,  String? subtitle,  String? missingLanguage,  String status,  int readingMinutes,  IllustrationModel? hero,  List<ArticleSectionModel> sections,  List<KeyFactModel> keyFacts,  List<String> relatedIds,  List<SourceModel> sources,  List<GlossaryTermModel> glossary,  List<String> searchTerms, @TimestampConverter()  DateTime? publishedAt, @TimestampConverter()  DateTime? reviewedAt, @TimestampConverter()  DateTime? updatedAt,  String? reviewedBy,  String? creditLine,  String? sourceId,  Map<String, dynamic>? when,  Map<String, dynamic>? place,  List<Map<String, dynamic>> connections)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ArticleModel() when $default != null:
-return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.status,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.searchTerms,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.creditLine,_that.sourceId);case _:
+return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.missingLanguage,_that.status,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.searchTerms,_that.publishedAt,_that.reviewedAt,_that.updatedAt,_that.reviewedBy,_that.creditLine,_that.sourceId,_that.when,_that.place,_that.connections);case _:
   return orElse();
 
 }
@@ -213,10 +229,10 @@ return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.junior
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  String status,  int readingMinutes,  IllustrationModel? hero,  List<ArticleSectionModel> sections,  List<KeyFactModel> keyFacts,  List<String> relatedIds,  List<SourceModel> sources,  List<GlossaryTermModel> glossary,  List<String> searchTerms, @TimestampConverter()  DateTime? publishedAt, @TimestampConverter()  DateTime? reviewedAt,  String? reviewedBy,  String? creditLine,  String? sourceId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  String contentType,  String? subtitle,  String? missingLanguage,  String status,  int readingMinutes,  IllustrationModel? hero,  List<ArticleSectionModel> sections,  List<KeyFactModel> keyFacts,  List<String> relatedIds,  List<SourceModel> sources,  List<GlossaryTermModel> glossary,  List<String> searchTerms, @TimestampConverter()  DateTime? publishedAt, @TimestampConverter()  DateTime? reviewedAt, @TimestampConverter()  DateTime? updatedAt,  String? reviewedBy,  String? creditLine,  String? sourceId,  Map<String, dynamic>? when,  Map<String, dynamic>? place,  List<Map<String, dynamic>> connections)  $default,) {final _that = this;
 switch (_that) {
 case _ArticleModel():
-return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.status,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.searchTerms,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.creditLine,_that.sourceId);case _:
+return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.missingLanguage,_that.status,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.searchTerms,_that.publishedAt,_that.reviewedAt,_that.updatedAt,_that.reviewedBy,_that.creditLine,_that.sourceId,_that.when,_that.place,_that.connections);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -233,10 +249,10 @@ return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.junior
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  String status,  int readingMinutes,  IllustrationModel? hero,  List<ArticleSectionModel> sections,  List<KeyFactModel> keyFacts,  List<String> relatedIds,  List<SourceModel> sources,  List<GlossaryTermModel> glossary,  List<String> searchTerms, @TimestampConverter()  DateTime? publishedAt, @TimestampConverter()  DateTime? reviewedAt,  String? reviewedBy,  String? creditLine,  String? sourceId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String categoryId,  String summary,  String? juniorSummary,  String contentType,  String? subtitle,  String? missingLanguage,  String status,  int readingMinutes,  IllustrationModel? hero,  List<ArticleSectionModel> sections,  List<KeyFactModel> keyFacts,  List<String> relatedIds,  List<SourceModel> sources,  List<GlossaryTermModel> glossary,  List<String> searchTerms, @TimestampConverter()  DateTime? publishedAt, @TimestampConverter()  DateTime? reviewedAt, @TimestampConverter()  DateTime? updatedAt,  String? reviewedBy,  String? creditLine,  String? sourceId,  Map<String, dynamic>? when,  Map<String, dynamic>? place,  List<Map<String, dynamic>> connections)?  $default,) {final _that = this;
 switch (_that) {
 case _ArticleModel() when $default != null:
-return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.status,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.searchTerms,_that.publishedAt,_that.reviewedAt,_that.reviewedBy,_that.creditLine,_that.sourceId);case _:
+return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.juniorSummary,_that.contentType,_that.subtitle,_that.missingLanguage,_that.status,_that.readingMinutes,_that.hero,_that.sections,_that.keyFacts,_that.relatedIds,_that.sources,_that.glossary,_that.searchTerms,_that.publishedAt,_that.reviewedAt,_that.updatedAt,_that.reviewedBy,_that.creditLine,_that.sourceId,_that.when,_that.place,_that.connections);case _:
   return null;
 
 }
@@ -248,7 +264,7 @@ return $default(_that.id,_that.title,_that.categoryId,_that.summary,_that.junior
 @JsonSerializable()
 
 class _ArticleModel extends ArticleModel {
-  const _ArticleModel({required this.id, required this.title, required this.categoryId, this.summary = '', this.juniorSummary, this.status = 'draft', this.readingMinutes = 3, this.hero,  List<ArticleSectionModel> sections = const [],  List<KeyFactModel> keyFacts = const [],  List<String> relatedIds = const [],  List<SourceModel> sources = const [],  List<GlossaryTermModel> glossary = const [],  List<String> searchTerms = const [], @TimestampConverter() this.publishedAt, @TimestampConverter() this.reviewedAt, this.reviewedBy, this.creditLine, this.sourceId}): _sections = sections,_keyFacts = keyFacts,_relatedIds = relatedIds,_sources = sources,_glossary = glossary,_searchTerms = searchTerms,super._();
+  const _ArticleModel({required this.id, required this.title, required this.categoryId, this.summary = '', this.juniorSummary, this.contentType = 'article', this.subtitle, this.missingLanguage, this.status = 'draft', this.readingMinutes = 3, this.hero,  List<ArticleSectionModel> sections = const [],  List<KeyFactModel> keyFacts = const [],  List<String> relatedIds = const [],  List<SourceModel> sources = const [],  List<GlossaryTermModel> glossary = const [],  List<String> searchTerms = const [], @TimestampConverter() this.publishedAt, @TimestampConverter() this.reviewedAt, @TimestampConverter() this.updatedAt, this.reviewedBy, this.creditLine, this.sourceId,  Map<String, dynamic>? when,  Map<String, dynamic>? place,  List<Map<String, dynamic>> connections = const []}): _sections = sections,_keyFacts = keyFacts,_relatedIds = relatedIds,_sources = sources,_glossary = glossary,_searchTerms = searchTerms,_when = when,_place = place,_connections = connections,super._();
   factory _ArticleModel.fromJson(Map<String, dynamic> json) => _$ArticleModelFromJson(json);
 
 @override final  String id;
@@ -256,6 +272,13 @@ class _ArticleModel extends ArticleModel {
 @override final  String categoryId;
 @override@JsonKey() final  String summary;
 @override final  String? juniorSummary;
+/// article, person, place, event, concept, organization or species.
+@override@JsonKey() final  String contentType;
+/// One line under the title ("Built about 4,500 years ago in Egypt").
+@override final  String? subtitle;
+/// Set when the reader's language was asked for but the article isn't
+/// fully translated, so this is the English version.
+@override final  String? missingLanguage;
 @override@JsonKey() final  String status;
 @override@JsonKey() final  int readingMinutes;
 @override final  IllustrationModel? hero;
@@ -305,11 +328,46 @@ class _ArticleModel extends ArticleModel {
 
 @override@TimestampConverter() final  DateTime? publishedAt;
 @override@TimestampConverter() final  DateTime? reviewedAt;
+/// Last staff or import write (Explore → Recently updated).
+@override@TimestampConverter() final  DateTime? updatedAt;
 @override final  String? reviewedBy;
 /// Who to credit for the text and pictures (from the content package).
 @override final  String? creditLine;
 /// `contentSources/{sourceId}` this article was imported from.
 @override final  String? sourceId;
+/// {start, end?, label?}: years, negative for BCE (Timeline).
+ final  Map<String, dynamic>? _when;
+/// {start, end?, label?}: years, negative for BCE (Timeline).
+@override Map<String, dynamic>? get when {
+  final value = _when;
+  if (value == null) return null;
+  if (_when is EqualUnmodifiableMapView) return _when;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(value);
+}
+
+/// {lat, lng, label?} (Map).
+ final  Map<String, dynamic>? _place;
+/// {lat, lng, label?} (Map).
+@override Map<String, dynamic>? get place {
+  final value = _place;
+  if (value == null) return null;
+  if (_place is EqualUnmodifiableMapView) return _place;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(value);
+}
+
+/// [{type, articleId}] (How it connects). The portal also writes
+/// `connectionIds` so the other side can find the link.
+ final  List<Map<String, dynamic>> _connections;
+/// [{type, articleId}] (How it connects). The portal also writes
+/// `connectionIds` so the other side can find the link.
+@override@JsonKey() List<Map<String, dynamic>> get connections {
+  if (_connections is EqualUnmodifiableListView) return _connections;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_connections);
+}
+
 
 /// Create a copy of ArticleModel
 /// with the given fields replaced by the non-null parameter values.
@@ -324,18 +382,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArticleModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.juniorSummary, juniorSummary) || other.juniorSummary == juniorSummary)&&(identical(other.status, status) || other.status == status)&&(identical(other.readingMinutes, readingMinutes) || other.readingMinutes == readingMinutes)&&(identical(other.hero, hero) || other.hero == hero)&&const DeepCollectionEquality().equals(other.sections, _sections)&&const DeepCollectionEquality().equals(other.keyFacts, _keyFacts)&&const DeepCollectionEquality().equals(other.relatedIds, _relatedIds)&&const DeepCollectionEquality().equals(other.sources, _sources)&&const DeepCollectionEquality().equals(other.glossary, _glossary)&&const DeepCollectionEquality().equals(other.searchTerms, _searchTerms)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.creditLine, creditLine) || other.creditLine == creditLine)&&(identical(other.sourceId, sourceId) || other.sourceId == sourceId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArticleModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.juniorSummary, juniorSummary) || other.juniorSummary == juniorSummary)&&(identical(other.contentType, contentType) || other.contentType == contentType)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&(identical(other.missingLanguage, missingLanguage) || other.missingLanguage == missingLanguage)&&(identical(other.status, status) || other.status == status)&&(identical(other.readingMinutes, readingMinutes) || other.readingMinutes == readingMinutes)&&(identical(other.hero, hero) || other.hero == hero)&&const DeepCollectionEquality().equals(other.sections, _sections)&&const DeepCollectionEquality().equals(other.keyFacts, _keyFacts)&&const DeepCollectionEquality().equals(other.relatedIds, _relatedIds)&&const DeepCollectionEquality().equals(other.sources, _sources)&&const DeepCollectionEquality().equals(other.glossary, _glossary)&&const DeepCollectionEquality().equals(other.searchTerms, _searchTerms)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.reviewedBy, reviewedBy) || other.reviewedBy == reviewedBy)&&(identical(other.creditLine, creditLine) || other.creditLine == creditLine)&&(identical(other.sourceId, sourceId) || other.sourceId == sourceId)&&const DeepCollectionEquality().equals(other.when, _when)&&const DeepCollectionEquality().equals(other.place, _place)&&const DeepCollectionEquality().equals(other.connections, _connections));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,title,categoryId,summary,juniorSummary,status,readingMinutes,hero,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_keyFacts),const DeepCollectionEquality().hash(_relatedIds),const DeepCollectionEquality().hash(_sources),const DeepCollectionEquality().hash(_glossary),const DeepCollectionEquality().hash(_searchTerms),publishedAt,reviewedAt,reviewedBy,creditLine,sourceId]);
+    return Object.hashAll([runtimeType,id,title,categoryId,summary,juniorSummary,contentType,subtitle,missingLanguage,status,readingMinutes,hero,const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_keyFacts),const DeepCollectionEquality().hash(_relatedIds),const DeepCollectionEquality().hash(_sources),const DeepCollectionEquality().hash(_glossary),const DeepCollectionEquality().hash(_searchTerms),publishedAt,reviewedAt,updatedAt,reviewedBy,creditLine,sourceId,const DeepCollectionEquality().hash(_when),const DeepCollectionEquality().hash(_place),const DeepCollectionEquality().hash(_connections)]);
 }
 
 @override
 String toString() {
-    return 'ArticleModel(id: $id, title: $title, categoryId: $categoryId, summary: $summary, juniorSummary: $juniorSummary, status: $status, readingMinutes: $readingMinutes, hero: $hero, sections: $sections, keyFacts: $keyFacts, relatedIds: $relatedIds, sources: $sources, glossary: $glossary, searchTerms: $searchTerms, publishedAt: $publishedAt, reviewedAt: $reviewedAt, reviewedBy: $reviewedBy, creditLine: $creditLine, sourceId: $sourceId)';
+    return 'ArticleModel(id: $id, title: $title, categoryId: $categoryId, summary: $summary, juniorSummary: $juniorSummary, contentType: $contentType, subtitle: $subtitle, missingLanguage: $missingLanguage, status: $status, readingMinutes: $readingMinutes, hero: $hero, sections: $sections, keyFacts: $keyFacts, relatedIds: $relatedIds, sources: $sources, glossary: $glossary, searchTerms: $searchTerms, publishedAt: $publishedAt, reviewedAt: $reviewedAt, updatedAt: $updatedAt, reviewedBy: $reviewedBy, creditLine: $creditLine, sourceId: $sourceId, when: $when, place: $place, connections: $connections)';
 }
 
 
@@ -346,7 +404,7 @@ abstract mixin class _$ArticleModelCopyWith<$Res> implements $ArticleModelCopyWi
   factory _$ArticleModelCopyWith(_ArticleModel value, $Res Function(_ArticleModel) _then) = __$ArticleModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String categoryId, String summary, String? juniorSummary, String status, int readingMinutes, IllustrationModel? hero, List<ArticleSectionModel> sections, List<KeyFactModel> keyFacts, List<String> relatedIds, List<SourceModel> sources, List<GlossaryTermModel> glossary, List<String> searchTerms,@TimestampConverter() DateTime? publishedAt,@TimestampConverter() DateTime? reviewedAt, String? reviewedBy, String? creditLine, String? sourceId
+ String id, String title, String categoryId, String summary, String? juniorSummary, String contentType, String? subtitle, String? missingLanguage, String status, int readingMinutes, IllustrationModel? hero, List<ArticleSectionModel> sections, List<KeyFactModel> keyFacts, List<String> relatedIds, List<SourceModel> sources, List<GlossaryTermModel> glossary, List<String> searchTerms,@TimestampConverter() DateTime? publishedAt,@TimestampConverter() DateTime? reviewedAt,@TimestampConverter() DateTime? updatedAt, String? reviewedBy, String? creditLine, String? sourceId, Map<String, dynamic>? when, Map<String, dynamic>? place, List<Map<String, dynamic>> connections
 });
 
 
@@ -363,13 +421,16 @@ class __$ArticleModelCopyWithImpl<$Res>
 
 /// Create a copy of ArticleModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? categoryId = null,Object? summary = null,Object? juniorSummary = freezed,Object? status = null,Object? readingMinutes = null,Object? hero = freezed,Object? sections = null,Object? keyFacts = null,Object? relatedIds = null,Object? sources = null,Object? glossary = null,Object? searchTerms = null,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? reviewedBy = freezed,Object? creditLine = freezed,Object? sourceId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? categoryId = null,Object? summary = null,Object? juniorSummary = freezed,Object? contentType = null,Object? subtitle = freezed,Object? missingLanguage = freezed,Object? status = null,Object? readingMinutes = null,Object? hero = freezed,Object? sections = null,Object? keyFacts = null,Object? relatedIds = null,Object? sources = null,Object? glossary = null,Object? searchTerms = null,Object? publishedAt = freezed,Object? reviewedAt = freezed,Object? updatedAt = freezed,Object? reviewedBy = freezed,Object? creditLine = freezed,Object? sourceId = freezed,Object? when = freezed,Object? place = freezed,Object? connections = null,}) {
   return _then(_ArticleModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as String,juniorSummary: freezed == juniorSummary ? _self.juniorSummary : juniorSummary // ignore: cast_nullable_to_non_nullable
+as String?,contentType: null == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
+as String,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,missingLanguage: freezed == missingLanguage ? _self.missingLanguage : missingLanguage // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,readingMinutes: null == readingMinutes ? _self.readingMinutes : readingMinutes // ignore: cast_nullable_to_non_nullable
 as int,hero: freezed == hero ? _self.hero : hero // ignore: cast_nullable_to_non_nullable
@@ -381,10 +442,14 @@ as List<SourceModel>,glossary: null == glossary ? _self._glossary : glossary // 
 as List<GlossaryTermModel>,searchTerms: null == searchTerms ? _self._searchTerms : searchTerms // ignore: cast_nullable_to_non_nullable
 as List<String>,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,reviewedBy: freezed == reviewedBy ? _self.reviewedBy : reviewedBy // ignore: cast_nullable_to_non_nullable
 as String?,creditLine: freezed == creditLine ? _self.creditLine : creditLine // ignore: cast_nullable_to_non_nullable
 as String?,sourceId: freezed == sourceId ? _self.sourceId : sourceId // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,when: freezed == when ? _self._when : when // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,place: freezed == place ? _self._place : place // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,connections: null == connections ? _self._connections : connections // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
   ));
 }
 
@@ -971,7 +1036,8 @@ as String?,
 /// @nodoc
 mixin _$ArticleSectionModel {
 
- String get heading; String get body; String? get juniorBody;
+ String get heading; String get body; String? get juniorBody;/// Structured blocks after the text (see article_blocks.dart).
+ List<dynamic> get blocks;
 /// Create a copy of ArticleSectionModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -985,20 +1051,20 @@ $ArticleSectionModelCopyWith<ArticleSectionModel> get copyWith => _$ArticleSecti
 @override
 bool operator ==(Object other) {
   final _this = this as ArticleSectionModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArticleSectionModel&&(identical(other.heading, _this.heading) || other.heading == _this.heading)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.juniorBody, _this.juniorBody) || other.juniorBody == _this.juniorBody));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ArticleSectionModel&&(identical(other.heading, _this.heading) || other.heading == _this.heading)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.juniorBody, _this.juniorBody) || other.juniorBody == _this.juniorBody)&&const DeepCollectionEquality().equals(other.blocks, _this.blocks));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ArticleSectionModel;
-  return Object.hash(runtimeType,_this.heading,_this.body,_this.juniorBody);
+  return Object.hash(runtimeType,_this.heading,_this.body,_this.juniorBody,const DeepCollectionEquality().hash(_this.blocks));
 }
 
 @override
 String toString() {
   final _this = this as ArticleSectionModel;
-  return 'ArticleSectionModel(heading: ${_this.heading}, body: ${_this.body}, juniorBody: ${_this.juniorBody})';
+  return 'ArticleSectionModel(heading: ${_this.heading}, body: ${_this.body}, juniorBody: ${_this.juniorBody}, blocks: ${_this.blocks})';
 }
 
 
@@ -1009,7 +1075,7 @@ abstract mixin class $ArticleSectionModelCopyWith<$Res>  {
   factory $ArticleSectionModelCopyWith(ArticleSectionModel value, $Res Function(ArticleSectionModel) _then) = _$ArticleSectionModelCopyWithImpl;
 @useResult
 $Res call({
- String heading, String body, String? juniorBody
+ String heading, String body, String? juniorBody, List<dynamic> blocks
 });
 
 
@@ -1026,12 +1092,13 @@ class _$ArticleSectionModelCopyWithImpl<$Res>
 
 /// Create a copy of ArticleSectionModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? heading = null,Object? body = null,Object? juniorBody = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? heading = null,Object? body = null,Object? juniorBody = freezed,Object? blocks = null,}) {
   return _then(ArticleSectionModel(
 heading: null == heading ? _self.heading : heading // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,juniorBody: freezed == juniorBody ? _self.juniorBody : juniorBody // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,blocks: null == blocks ? _self.blocks : blocks // ignore: cast_nullable_to_non_nullable
+as List<dynamic>,
   ));
 }
 
@@ -1116,10 +1183,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String heading,  String body,  String? juniorBody)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String heading,  String body,  String? juniorBody,  List<dynamic> blocks)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ArticleSectionModel() when $default != null:
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.blocks);case _:
   return orElse();
 
 }
@@ -1137,10 +1204,10 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String heading,  String body,  String? juniorBody)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String heading,  String body,  String? juniorBody,  List<dynamic> blocks)  $default,) {final _that = this;
 switch (_that) {
 case _ArticleSectionModel():
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.blocks);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1157,10 +1224,10 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String heading,  String body,  String? juniorBody)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String heading,  String body,  String? juniorBody,  List<dynamic> blocks)?  $default,) {final _that = this;
 switch (_that) {
 case _ArticleSectionModel() when $default != null:
-return $default(_that.heading,_that.body,_that.juniorBody);case _:
+return $default(_that.heading,_that.body,_that.juniorBody,_that.blocks);case _:
   return null;
 
 }
@@ -1172,12 +1239,21 @@ return $default(_that.heading,_that.body,_that.juniorBody);case _:
 @JsonSerializable()
 
 class _ArticleSectionModel extends ArticleSectionModel {
-  const _ArticleSectionModel({required this.heading, required this.body, this.juniorBody}): super._();
+  const _ArticleSectionModel({required this.heading, required this.body, this.juniorBody,  List<dynamic> blocks = const []}): _blocks = blocks,super._();
   factory _ArticleSectionModel.fromJson(Map<String, dynamic> json) => _$ArticleSectionModelFromJson(json);
 
 @override final  String heading;
 @override final  String body;
 @override final  String? juniorBody;
+/// Structured blocks after the text (see article_blocks.dart).
+ final  List<dynamic> _blocks;
+/// Structured blocks after the text (see article_blocks.dart).
+@override@JsonKey() List<dynamic> get blocks {
+  if (_blocks is EqualUnmodifiableListView) return _blocks;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_blocks);
+}
+
 
 /// Create a copy of ArticleSectionModel
 /// with the given fields replaced by the non-null parameter values.
@@ -1192,18 +1268,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArticleSectionModel&&(identical(other.heading, heading) || other.heading == heading)&&(identical(other.body, body) || other.body == body)&&(identical(other.juniorBody, juniorBody) || other.juniorBody == juniorBody));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ArticleSectionModel&&(identical(other.heading, heading) || other.heading == heading)&&(identical(other.body, body) || other.body == body)&&(identical(other.juniorBody, juniorBody) || other.juniorBody == juniorBody)&&const DeepCollectionEquality().equals(other.blocks, _blocks));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,heading,body,juniorBody);
+    return Object.hash(runtimeType,heading,body,juniorBody,const DeepCollectionEquality().hash(_blocks));
 }
 
 @override
 String toString() {
-    return 'ArticleSectionModel(heading: $heading, body: $body, juniorBody: $juniorBody)';
+    return 'ArticleSectionModel(heading: $heading, body: $body, juniorBody: $juniorBody, blocks: $blocks)';
 }
 
 
@@ -1214,7 +1290,7 @@ abstract mixin class _$ArticleSectionModelCopyWith<$Res> implements $ArticleSect
   factory _$ArticleSectionModelCopyWith(_ArticleSectionModel value, $Res Function(_ArticleSectionModel) _then) = __$ArticleSectionModelCopyWithImpl;
 @override @useResult
 $Res call({
- String heading, String body, String? juniorBody
+ String heading, String body, String? juniorBody, List<dynamic> blocks
 });
 
 
@@ -1231,12 +1307,13 @@ class __$ArticleSectionModelCopyWithImpl<$Res>
 
 /// Create a copy of ArticleSectionModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? heading = null,Object? body = null,Object? juniorBody = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? heading = null,Object? body = null,Object? juniorBody = freezed,Object? blocks = null,}) {
   return _then(_ArticleSectionModel(
 heading: null == heading ? _self.heading : heading // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,juniorBody: freezed == juniorBody ? _self.juniorBody : juniorBody // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,blocks: null == blocks ? _self._blocks : blocks // ignore: cast_nullable_to_non_nullable
+as List<dynamic>,
   ));
 }
 
@@ -1793,7 +1870,8 @@ as String,
 /// @nodoc
 mixin _$SourceModel {
 
- String get title; String? get url;
+ String get title; String? get url;/// Stable id that `[^id]` markers in the text point to.
+ String? get id;
 /// Create a copy of SourceModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1807,20 +1885,20 @@ $SourceModelCopyWith<SourceModel> get copyWith => _$SourceModelCopyWithImpl<Sour
 @override
 bool operator ==(Object other) {
   final _this = this as SourceModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SourceModel&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.url, _this.url) || other.url == _this.url));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SourceModel&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as SourceModel;
-  return Object.hash(runtimeType,_this.title,_this.url);
+  return Object.hash(runtimeType,_this.title,_this.url,_this.id);
 }
 
 @override
 String toString() {
   final _this = this as SourceModel;
-  return 'SourceModel(title: ${_this.title}, url: ${_this.url})';
+  return 'SourceModel(title: ${_this.title}, url: ${_this.url}, id: ${_this.id})';
 }
 
 
@@ -1831,7 +1909,7 @@ abstract mixin class $SourceModelCopyWith<$Res>  {
   factory $SourceModelCopyWith(SourceModel value, $Res Function(SourceModel) _then) = _$SourceModelCopyWithImpl;
 @useResult
 $Res call({
- String title, String? url
+ String title, String? url, String? id
 });
 
 
@@ -1848,10 +1926,11 @@ class _$SourceModelCopyWithImpl<$Res>
 
 /// Create a copy of SourceModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? url = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? url = freezed,Object? id = freezed,}) {
   return _then(SourceModel(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String?,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -1937,10 +2016,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String? url)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String? url,  String? id)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SourceModel() when $default != null:
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   return orElse();
 
 }
@@ -1958,10 +2037,10 @@ return $default(_that.title,_that.url);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String? url)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String? url,  String? id)  $default,) {final _that = this;
 switch (_that) {
 case _SourceModel():
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1978,10 +2057,10 @@ return $default(_that.title,_that.url);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String? url)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String? url,  String? id)?  $default,) {final _that = this;
 switch (_that) {
 case _SourceModel() when $default != null:
-return $default(_that.title,_that.url);case _:
+return $default(_that.title,_that.url,_that.id);case _:
   return null;
 
 }
@@ -1993,11 +2072,13 @@ return $default(_that.title,_that.url);case _:
 @JsonSerializable()
 
 class _SourceModel extends SourceModel {
-  const _SourceModel({required this.title, this.url}): super._();
+  const _SourceModel({required this.title, this.url, this.id}): super._();
   factory _SourceModel.fromJson(Map<String, dynamic> json) => _$SourceModelFromJson(json);
 
 @override final  String title;
 @override final  String? url;
+/// Stable id that `[^id]` markers in the text point to.
+@override final  String? id;
 
 /// Create a copy of SourceModel
 /// with the given fields replaced by the non-null parameter values.
@@ -2012,18 +2093,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SourceModel&&(identical(other.title, title) || other.title == title)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SourceModel&&(identical(other.title, title) || other.title == title)&&(identical(other.url, url) || other.url == url)&&(identical(other.id, id) || other.id == id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,title,url);
+    return Object.hash(runtimeType,title,url,id);
 }
 
 @override
 String toString() {
-    return 'SourceModel(title: $title, url: $url)';
+    return 'SourceModel(title: $title, url: $url, id: $id)';
 }
 
 
@@ -2034,7 +2115,7 @@ abstract mixin class _$SourceModelCopyWith<$Res> implements $SourceModelCopyWith
   factory _$SourceModelCopyWith(_SourceModel value, $Res Function(_SourceModel) _then) = __$SourceModelCopyWithImpl;
 @override @useResult
 $Res call({
- String title, String? url
+ String title, String? url, String? id
 });
 
 
@@ -2051,10 +2132,11 @@ class __$SourceModelCopyWithImpl<$Res>
 
 /// Create a copy of SourceModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? url = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? url = freezed,Object? id = freezed,}) {
   return _then(_SourceModel(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String?,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

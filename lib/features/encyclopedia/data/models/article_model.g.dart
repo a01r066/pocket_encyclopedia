@@ -14,6 +14,9 @@ _ArticleModel _$ArticleModelFromJson(
   categoryId: json['categoryId'] as String,
   summary: json['summary'] as String? ?? '',
   juniorSummary: json['juniorSummary'] as String?,
+  contentType: json['contentType'] as String? ?? 'article',
+  subtitle: json['subtitle'] as String?,
+  missingLanguage: json['missingLanguage'] as String?,
   status: json['status'] as String? ?? 'draft',
   readingMinutes: (json['readingMinutes'] as num?)?.toInt() ?? 3,
   hero: json['hero'] == null
@@ -51,9 +54,17 @@ _ArticleModel _$ArticleModelFromJson(
       const [],
   publishedAt: const TimestampConverter().fromJson(json['publishedAt']),
   reviewedAt: const TimestampConverter().fromJson(json['reviewedAt']),
+  updatedAt: const TimestampConverter().fromJson(json['updatedAt']),
   reviewedBy: json['reviewedBy'] as String?,
   creditLine: json['creditLine'] as String?,
   sourceId: json['sourceId'] as String?,
+  when: json['when'] as Map<String, dynamic>?,
+  place: json['place'] as Map<String, dynamic>?,
+  connections:
+      (json['connections'] as List<dynamic>?)
+          ?.map((e) => e as Map<String, dynamic>)
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$ArticleModelToJson(_ArticleModel instance) =>
@@ -63,6 +74,9 @@ Map<String, dynamic> _$ArticleModelToJson(_ArticleModel instance) =>
       'categoryId': instance.categoryId,
       'summary': instance.summary,
       'juniorSummary': ?instance.juniorSummary,
+      'contentType': instance.contentType,
+      'subtitle': ?instance.subtitle,
+      'missingLanguage': ?instance.missingLanguage,
       'status': instance.status,
       'readingMinutes': instance.readingMinutes,
       'hero': ?instance.hero?.toJson(),
@@ -74,9 +88,13 @@ Map<String, dynamic> _$ArticleModelToJson(_ArticleModel instance) =>
       'searchTerms': instance.searchTerms,
       'publishedAt': ?const TimestampConverter().toJson(instance.publishedAt),
       'reviewedAt': ?const TimestampConverter().toJson(instance.reviewedAt),
+      'updatedAt': ?const TimestampConverter().toJson(instance.updatedAt),
       'reviewedBy': ?instance.reviewedBy,
       'creditLine': ?instance.creditLine,
       'sourceId': ?instance.sourceId,
+      'when': ?instance.when,
+      'place': ?instance.place,
+      'connections': instance.connections,
     };
 
 _IllustrationModel _$IllustrationModelFromJson(Map<String, dynamic> json) =>
@@ -120,6 +138,7 @@ _ArticleSectionModel _$ArticleSectionModelFromJson(Map<String, dynamic> json) =>
       heading: json['heading'] as String,
       body: json['body'] as String,
       juniorBody: json['juniorBody'] as String?,
+      blocks: json['blocks'] as List<dynamic>? ?? const [],
     );
 
 Map<String, dynamic> _$ArticleSectionModelToJson(
@@ -128,6 +147,7 @@ Map<String, dynamic> _$ArticleSectionModelToJson(
   'heading': instance.heading,
   'body': instance.body,
   'juniorBody': ?instance.juniorBody,
+  'blocks': instance.blocks,
 };
 
 _GlossaryTermModel _$GlossaryTermModelFromJson(Map<String, dynamic> json) =>
@@ -148,8 +168,15 @@ _KeyFactModel _$KeyFactModelFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$KeyFactModelToJson(_KeyFactModel instance) =>
     <String, dynamic>{'label': instance.label, 'value': instance.value};
 
-_SourceModel _$SourceModelFromJson(Map<String, dynamic> json) =>
-    _SourceModel(title: json['title'] as String, url: json['url'] as String?);
+_SourceModel _$SourceModelFromJson(Map<String, dynamic> json) => _SourceModel(
+  title: json['title'] as String,
+  url: json['url'] as String?,
+  id: json['id'] as String?,
+);
 
 Map<String, dynamic> _$SourceModelToJson(_SourceModel instance) =>
-    <String, dynamic>{'title': instance.title, 'url': ?instance.url};
+    <String, dynamic>{
+      'title': instance.title,
+      'url': ?instance.url,
+      'id': ?instance.id,
+    };

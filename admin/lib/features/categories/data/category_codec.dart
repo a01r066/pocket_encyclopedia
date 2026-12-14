@@ -5,7 +5,7 @@ import '../domain/category_draft.dart';
 
 abstract final class CategoryCodec {
   static const _known = {
-    'title', 'description', 'icon', 'accent', 'order', 'packageId', 'updatedAt', 'updatedBy', 'i18n',
+    'title', 'description', 'icon', 'accent', 'order', 'parentId', 'packageId', 'updatedAt', 'updatedBy', 'i18n',
   };
 
   static CategoryDraft fromDoc(String id, Map<String, dynamic> data) {
@@ -17,6 +17,7 @@ abstract final class CategoryCodec {
       icon: categoryIcons.contains(data['icon']) ? data['icon'] as String : 'other',
       accent: str(data['accent']).isEmpty ? '#3D6B7D' : str(data['accent']),
       order: intOr(data['order'], 0),
+      parentId: str(data['parentId']).isEmpty ? null : str(data['parentId']),
       packageId: str(data['packageId']).isEmpty ? null : str(data['packageId']),
       updatedAt: data['updatedAt'] is Timestamp ? data['updatedAt'] as Timestamp : null,
       updatedBy: data['updatedBy'] as String?,
@@ -32,6 +33,7 @@ abstract final class CategoryCodec {
         'icon': c.icon,
         'accent': c.accent.toUpperCase(),
         'order': c.order,
+        'parentId': ?c.parentId,
         'packageId': ?c.packageId,
         'updatedAt': c.updatedAt,
         'updatedBy': c.updatedBy,

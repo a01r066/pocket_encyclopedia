@@ -5,6 +5,7 @@ import 'package:pocket_admin/features/answers/data/answer_codec.dart';
 import 'package:pocket_admin/features/answers/domain/answer_draft.dart';
 import 'package:pocket_admin/core/model/localized_text.dart';
 import 'package:pocket_admin/features/categories/data/category_codec.dart';
+import 'package:pocket_encyclopedia/features/encyclopedia/domain/entities/category.dart';
 import 'package:pocket_admin/features/categories/domain/category_draft.dart';
 import 'package:pocket_admin/features/field_guides/data/guide_codec.dart';
 import 'package:pocket_admin/features/field_guides/domain/guide_draft.dart';
@@ -47,6 +48,21 @@ void main() {
     final vi = (await EncyclopediaRemoteDataSource(db, language: 'vi').getCategories()).single.toEntity();
     expect(vi.title, 'Thời tiết');
     expect(vi.description, 'Sky and seasons');
+    expect(vi.parentId, isNull);
+  });
+
+  test('sub-subjects: the app reads the parent and lists the family', () async {
+    const earth = CategoryDraft(id: 'earth', title: T(en: 'Planet Earth'), icon: 'earth', order: 2);
+    const forces = CategoryDraft(id: 'earth-forces', title: T(en: 'Volcanoes'), icon: 'earth', order: 21, parentId: 'earth');
+    expect(CategoryCodec.fromDoc('earth-forces', CategoryCodec.toDoc(forces)).parentId, 'earth');
+    await db.doc('categories/earth').set(CategoryCodec.toDoc(earth));
+    await db.doc('categories/earth-forces').set(CategoryCodec.toDoc(forces));
+    final list = [
+      for (final m in await EncyclopediaRemoteDataSource(db).getCategories()) m.toEntity(),
+    ];
+    expect(list.topLevel.map((c) => c.id), ['earth']);
+    expect(list.familyOf('earth'), ['earth', 'earth-forces']);
+    expect(list.rootOf('earth-forces'), 'earth');
   });
 
   test('quizzes: Vietnamese options only when all are translated', () async {

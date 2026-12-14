@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../l10n/l10n.dart';
 import '../../domain/entities/article.dart';
 
 /// A run of text, optionally linked to a glossary term.
@@ -73,9 +74,15 @@ class GlossaryText extends StatefulWidget {
     required this.onTermTap,
     this.style,
     this.highlight,
+    this.citations = const [],
+    this.onCitationTap,
   });
 
   final String text;
+
+  /// Numbered source markers drawn as small raised numbers at their offsets.
+  final List<Citation> citations;
+  final ValueChanged<int>? onCitationTap;
   final List<GlossaryTerm> glossary;
   final ValueChanged<GlossaryTerm> onTermTap;
   final TextStyle? style;
@@ -119,8 +126,21 @@ class _GlossaryTextState extends State<GlossaryText> {
       color: scheme.onTertiaryContainer,
     );
     final spans = <InlineSpan>[];
-    final pieces = applyHighlight(splitByGlossary(widget.text, widget.glossary), widget.highlight);
+    final pieces = splitAtOffsets(
+      applyHighlight(splitByGlossary(widget.text, widget.glossary), widget.highlight),
+      [for (final c in widget.citations) c.offset],
+    );
+    final pending = [...widget.citations]..sort((a, b) => a.offset.compareTo(b.offset));
+    var offset = 0;
+    void addCitationsAt(int at) {
+      while (pending.isNotEmpty && pending.first.offset <= at) {
+        final c = pending.removeAt(0);
+        spans.add(_citationSpan(context, c.sourceIndex));
+      }
+    }
     for (final s in pieces) {
+      addCitationsAt(offset);
+      offset += s.text.length;
       final term = s.term;
       final base = s.highlighted ? marker : null;
       if (term == null) {
@@ -136,8 +156,65 @@ class _GlossaryTextState extends State<GlossaryText> {
         recognizer: recognizer,
       ));
     }
+    addCitationsAt(offset);
     return Text.rich(TextSpan(style: widget.style, children: spans));
   }
+
+  InlineSpan _citationSpan(BuildContext context, int sourceIndex) {
+    final scheme = Theme.of(context).colorScheme;
+    final label = '${sourceIndex + 1}';
+    return WidgetSpan(
+      alignment: PlaceholderAlignment.top,
+      child: Semantics(
+        button: true,
+        label: context.l10n.citationLabel(sourceIndex + 1),
+        excludeSemantics: true,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(6),
+          onTap: widget.onCitationTap == null ? null : () => widget.onCitationTap!(sourceIndex),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: Text(
+              '[$label]',
+              textScaler: TextScaler.noScaling,
+              style: TextStyle(
+                fontSize: ((widget.style?.fontSize ?? 16) * 0.65) *
+                    MediaQuery.textScalerOf(context).scale(1),
+                fontWeight: FontWeight.w700,
+                color: scheme.primary,
+                height: 1,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Splits [pieces] (which together spell the text) at each of [offsets], so
+/// citation markers can go between pieces. Pure; unit-tested.
+List<({String text, GlossaryTerm? term, bool highlighted})> splitAtOffsets(
+  List<({String text, GlossaryTerm? term, bool highlighted})> pieces,
+  List<int> offsets,
+) {
+  if (offsets.isEmpty) return pieces;
+  final cuts = offsets.toSet().toList()..sort();
+  final out = <({String text, GlossaryTerm? term, bool highlighted})>[];
+  var start = 0;
+  for (final p in pieces) {
+    final end = start + p.text.length;
+    var from = 0;
+    for (final c in cuts) {
+      if (c > start && c < end) {
+        out.add((text: p.text.substring(from, c - start), term: p.term, highlighted: p.highlighted));
+        from = c - start;
+      }
+    }
+    out.add((text: p.text.substring(from), term: p.term, highlighted: p.highlighted));
+    start = end;
+  }
+  return out;
 }
 
 /// Bottom sheet explaining a glossary word.

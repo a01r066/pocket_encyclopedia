@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/common.dart';
 import '../../../../core/widgets/localized_field.dart';
+import '../../../media/media_page.dart';
 import '../../data/articles_repository.dart';
 import '../../domain/article_draft.dart';
 
@@ -65,6 +66,18 @@ class _HeroEditorState extends ConsumerState<HeroEditor> {
     }
   }
 
+  /// Uses a library picture, filling in its description and credit where
+  /// the article has none yet.
+  Future<void> _fromLibrary() async {
+    final m = await pickMedia(context);
+    if (m == null) return;
+    widget.onChanged(_hero.copyWith(
+      imageUrl: m.url,
+      altText: _hero.altText.en.trim().isEmpty ? _hero.altText.copyWith(en: m.alt) : _hero.altText,
+      credit: _hero.credit.en.trim().isEmpty && m.credit.isNotEmpty ? _hero.credit.copyWith(en: m.credit) : _hero.credit,
+    ));
+  }
+
   void _updateLabel(int i, LabelDraft l) =>
       widget.onChanged(_hero.copyWith(labels: [..._hero.labels]..[i] = l));
 
@@ -86,6 +99,11 @@ class _HeroEditorState extends ConsumerState<HeroEditor> {
                   ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.upload),
               label: Text(url.isEmpty ? 'Upload picture' : 'Replace picture'),
+            ),
+            OutlinedButton.icon(
+              onPressed: widget.enabled && !_uploading ? _fromLibrary : null,
+              icon: const Icon(Icons.photo_library_outlined),
+              label: const Text('Choose from library'),
             ),
             if (url.isNotEmpty)
               TextButton(

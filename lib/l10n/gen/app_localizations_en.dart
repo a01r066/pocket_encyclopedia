@@ -1041,4 +1041,643 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportShowAnswer => 'Show the answer';
+
+  @override
+  String get tabDiscover => 'Discover';
+
+  @override
+  String get tabProfile => 'Profile';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String discoverGreeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get discoverSubheading =>
+      'Here is something new to wonder about today.';
+
+  @override
+  String get exploreFeatured => 'Featured';
+
+  @override
+  String get exploreTrending => 'Trending this week';
+
+  @override
+  String get exploreRecentlyUpdated => 'Recently updated';
+
+  @override
+  String get exploreEditorsPicks => 'Editors\' picks';
+
+  @override
+  String get exploreMoreWays => 'More ways to explore';
+
+  @override
+  String get exploreQuizzesSubtitle =>
+      'Test what you know, with an explanation for every answer.';
+
+  @override
+  String get exploreSectionEmpty => 'Nothing here yet. Check back soon.';
+
+  @override
+  String get profileFamilyGroup => 'Family';
+
+  @override
+  String get profileReportSubtitle => 'See what everyone read this week';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get profileAboutGroup => 'About and policies';
+
+  @override
+  String get profileAboutSubtitle => 'Sources, credits and licences';
+
+  @override
+  String profileVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get profileSignedOutTitle => 'Keep reading in step';
+
+  @override
+  String get profileSignedOutBody =>
+      'A grown-up can sign in to save articles, keep reading history and Premium on every device.';
+
+  @override
+  String get profileFamilyAccount => 'Family account';
+
+  @override
+  String get profileManageAccount => 'Manage';
+
+  @override
+  String profileReadingNow(String name) {
+    return '$name is reading';
+  }
+
+  @override
+  String get profileSwitchReader => 'Tap to switch reader';
+
+  @override
+  String get profilePremiumOn => 'Premium is on';
+
+  @override
+  String get profilePremiumOff =>
+      'Extra readers, every field guide and learning path';
+
+  @override
+  String get profilePremiumWeb =>
+      'Get the family plan with PayPal, or sign in to an account that has it';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsReading => 'Reading';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get legalEditorialPolicy => 'How we write articles';
+
+  @override
+  String get legalSourcesPolicy => 'Where our facts come from';
+
+  @override
+  String get legalCopyright => 'Copyright and credits';
+
+  @override
+  String get legalPrivacy => 'Privacy';
+
+  @override
+  String get legalTerms => 'Terms of use';
+
+  @override
+  String get legalReadFull => 'Read the full version';
+
+  @override
+  String get languageDevice => 'Device language';
+
+  @override
+  String get languageDeviceHint => 'Follows your phone or browser';
+
+  @override
+  String get languageHint => 'The language of the app and its articles.';
+
+  @override
+  String get languageArticlesNote =>
+      'When an article is not written in this language yet, the app says so and offers the version that exists.';
+
+  @override
+  String settingsReadingHint(String name) {
+    return 'Reading settings for $name. Each reader has their own level.';
+  }
+
+  @override
+  String get settingsNotificationsHint =>
+      'One gentle reminder a day, only if you turn it on.';
+
+  @override
+  String get privacyOnDeviceTitle => 'On this device';
+
+  @override
+  String get privacyOnDeviceBody =>
+      'Readers, reading levels, streaks, the family report and recent searches stay on this device.';
+
+  @override
+  String get privacyAccountTitle => 'With a family account';
+
+  @override
+  String get privacyAccountBody =>
+      'Saved articles, reading history and Premium are kept with the account so they follow you to other devices.';
+
+  @override
+  String get privacyNeverTitle => 'Never';
+
+  @override
+  String get privacyNeverBody =>
+      'No ads, no ad trackers, no third-party analytics, and no selling of personal information.';
+
+  @override
+  String get privacyClearSearches => 'Clear recent searches';
+
+  @override
+  String get privacySearchesCleared => 'Recent searches cleared';
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
+
+  @override
+  String get deleteAccountSubtitle =>
+      'Removes the account and everything saved with it';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Delete this account?';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'Saved articles, reading history and the account itself will be deleted. This cannot be undone. Subscriptions are not cancelled: cancel them in the App Store, Google Play or PayPal first.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete';
+
+  @override
+  String get deleteAccountDone => 'Your account has been deleted';
+
+  @override
+  String historyContinueAt(int percent) {
+    return 'Continue reading · $percent%';
+  }
+
+  @override
+  String collectionArticleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles',
+      one: '1 article',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collectionsTitle => 'Collections';
+
+  @override
+  String get collectionsSubtitle =>
+      'Reading lists on a theme, put together by our editors';
+
+  @override
+  String get collectionNotFound => 'This collection is no longer available.';
+
+  @override
+  String get collectionKicker => 'Collection';
+
+  @override
+  String collectionProgress(int done, int total) {
+    return '$done of $total read';
+  }
+
+  @override
+  String get collectionContinue => 'Continue';
+
+  @override
+  String get collectionStart => 'Start reading';
+
+  @override
+  String get collectionSave => 'Save collection';
+
+  @override
+  String get collectionUnsave => 'Remove from saved';
+
+  @override
+  String get collectionSignInToSave =>
+      'A grown-up can sign in to save collections.';
+
+  @override
+  String get collectionsBrowse => 'Browse collections';
+
+  @override
+  String get historyFinished => 'Finished';
+
+  @override
+  String historyProgress(int percent) {
+    return '$percent% read';
+  }
+
+  @override
+  String get savedArticlesTab => 'Articles';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get savedCollectionsEmpty => 'Collections you save show up here.';
+
+  @override
+  String get historyEmpty =>
+      'Articles you read show up here, so you can pick up where you left off.';
+
+  @override
+  String get historySynced =>
+      'Kept in step on every device signed in to this account.';
+
+  @override
+  String get historyThisDevice =>
+      'Kept on this device. Sign in to keep it on every device.';
+
+  @override
+  String get historyClear => 'Clear';
+
+  @override
+  String get historyClearTitle => 'Clear reading history?';
+
+  @override
+  String get historyClearBody =>
+      'This removes the list and where each article was left off, on this device and in the account.';
+
+  @override
+  String get searchTitleSuggestions => 'Titles';
+
+  @override
+  String get searchResultsHeading => 'Results';
+
+  @override
+  String get searchAllSubjects => 'All subjects';
+
+  @override
+  String citationLabel(int number) {
+    return 'Source $number';
+  }
+
+  @override
+  String get typeArticle => 'Article';
+
+  @override
+  String get typePerson => 'Person';
+
+  @override
+  String get typePlace => 'Place';
+
+  @override
+  String get typeEvent => 'Event';
+
+  @override
+  String get typeConcept => 'Idea';
+
+  @override
+  String get typeOrganization => 'Group';
+
+  @override
+  String get typeSpecies => 'Living thing';
+
+  @override
+  String get searchAllTypes => 'All kinds';
+
+  @override
+  String get feedbackReport => 'Report a problem';
+
+  @override
+  String get feedbackThanks => 'Thank you. Our editors will take a look.';
+
+  @override
+  String get feedbackMistake => 'Something is wrong';
+
+  @override
+  String get feedbackUnclear => 'Hard to understand';
+
+  @override
+  String get feedbackPicture => 'Problem with a picture';
+
+  @override
+  String get feedbackOther => 'Something else';
+
+  @override
+  String get feedbackNote => 'What should we look at? (optional)';
+
+  @override
+  String get feedbackNoteHint =>
+      'Please don\'t include names, email addresses or other personal details.';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get articleNotInVietnamese =>
+      'This article isn\'t written in Tiếng Việt yet, so you\'re reading the English version.';
+
+  @override
+  String get articleNotInLanguage =>
+      'This article isn\'t written in your language yet, so you\'re reading the English version.';
+
+  @override
+  String get privacyCountsTitle => 'Anonymous counts';
+
+  @override
+  String get privacyCountsBody =>
+      'To see which articles are read and which searches find nothing, the app sends totals without any account, device or reader details: which articles were opened, how many searches were made, single words that found nothing (kept for 30 days), and whether the app ran on iPhone, Android or the web and in which language. Reports you send with “Report a problem” carry no account details either.';
+
+  @override
+  String get webPayIntro =>
+      'Premium belongs to your family account, so it also works in the app on any phone or tablet where you sign in.';
+
+  @override
+  String get webPayAnnual => 'Family, yearly';
+
+  @override
+  String get webPayMonthly => 'Family, monthly';
+
+  @override
+  String webPayPerYear(String price) {
+    return '$price/year';
+  }
+
+  @override
+  String webPayPerMonth(String price) {
+    return '$price/month';
+  }
+
+  @override
+  String webPayTrialThen(int days, String price) {
+    return '$days days free, then $price/year';
+  }
+
+  @override
+  String webPaySave(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String webPayTrialBadge(int days) {
+    return '$days days free';
+  }
+
+  @override
+  String get webPayAdult =>
+      'I\'m a parent or guardian, 18 or older, and I will pay for this subscription';
+
+  @override
+  String get webPaySignInBody =>
+      'Sign in or create a family account first. Premium is attached to that account.';
+
+  @override
+  String get webPaySignIn => 'Sign in or create account';
+
+  @override
+  String webPaySignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get webPayBody =>
+      'You\'ll confirm the subscription in PayPal, with your PayPal balance, bank account or card.';
+
+  @override
+  String get webPayRenew =>
+      'Renews automatically until you cancel. Cancel any time in PayPal before the next payment. Premium is for one family account and up to 5 readers.';
+
+  @override
+  String get webPayChecking => 'Confirming with PayPal…';
+
+  @override
+  String get webPayNotReady => 'Payments are not set up on this site yet.';
+
+  @override
+  String webPayNotReadyDev(String list) {
+    return 'Missing PayPal settings: $list. See docs/web-onboarding.md.';
+  }
+
+  @override
+  String get webPayLoadFailed =>
+      'PayPal couldn\'t load. Check your connection and try again.';
+
+  @override
+  String get webPayDoneTitle => 'Premium is on!';
+
+  @override
+  String webPayDoneBody(String email) {
+    return 'On your child\'s phone or tablet, open Pocket Encyclopedia, tap the account button and sign in with $email.';
+  }
+
+  @override
+  String webPayDoneTrial(int days) {
+    return 'Your free trial ends in $days days. PayPal will email you before the first payment.';
+  }
+
+  @override
+  String get webPayErrPayment =>
+      'The payment didn\'t go through. You haven\'t been charged.';
+
+  @override
+  String get webPayErrVerify =>
+      'PayPal approved it, but we couldn\'t confirm yet. Premium will turn on by itself within a few minutes; you won\'t be charged twice.';
+
+  @override
+  String get webPayErrOtherAccount =>
+      'That subscription belongs to another account.';
+
+  @override
+  String get webPayManage =>
+      'Manage or cancel any time in your PayPal account under Automatic payments.';
+
+  @override
+  String get webSiteDescription =>
+      'Illustrated, carefully reviewed articles for curious kids and the grown-ups who read with them. In English and Vietnamese.';
+
+  @override
+  String categoryPartOf(String subject) {
+    return 'Part of $subject';
+  }
+
+  @override
+  String searchShowMore(int count) {
+    return 'Show more ($count more)';
+  }
+
+  @override
+  String get timelineTitle => 'Timeline';
+
+  @override
+  String get timelineSubtitle => 'Events and lives in order';
+
+  @override
+  String get timelineEmpty =>
+      'Nothing on the timeline yet. Articles appear here once an editor adds a date.';
+
+  @override
+  String get timelineBce => 'BCE';
+
+  @override
+  String timelineBefore(String year) {
+    return 'Before $year';
+  }
+
+  @override
+  String timelineSince(String year) {
+    return '$year to today';
+  }
+
+  @override
+  String get mapTitle => 'Map';
+
+  @override
+  String get mapSubtitle => 'Places around the world';
+
+  @override
+  String get mapEmpty =>
+      'No places on the map yet. Articles appear here once an editor adds where they are.';
+
+  @override
+  String get mapShowList => 'Show as a list';
+
+  @override
+  String get mapShowMap => 'Show the map';
+
+  @override
+  String mapSemantics(int count) {
+    return 'World map with $count places. Use the list for each place.';
+  }
+
+  @override
+  String mapHere(int count) {
+    return '$count articles here';
+  }
+
+  @override
+  String get mapRead => 'Read';
+
+  @override
+  String get mapZoomHint => 'Pinch or scroll to zoom. Tap a dot.';
+
+  @override
+  String get mapCredit => 'Map outline: Natural Earth (public domain)';
+
+  @override
+  String get articleSeeOnTimeline => 'On the timeline';
+
+  @override
+  String get articleSeeOnMap => 'On the map';
+
+  @override
+  String articleWhen(String value) {
+    return 'When: $value';
+  }
+
+  @override
+  String articleWhere(String value) {
+    return 'Where: $value';
+  }
+
+  @override
+  String get offlineSave => 'Read offline';
+
+  @override
+  String get offlineSaved => 'On this device';
+
+  @override
+  String get offlineSaving => 'Saving…';
+
+  @override
+  String get offlineRemove => 'Remove from this device';
+
+  @override
+  String offlineFull(int count) {
+    return 'You can keep up to $count articles on this device. Remove one first.';
+  }
+
+  @override
+  String get offlineFailed =>
+      'Couldn\'t save it. Check your connection and try again.';
+
+  @override
+  String get offlineTitle => 'On this device';
+
+  @override
+  String get offlineHint =>
+      'Read these without a connection. No account needed.';
+
+  @override
+  String becauseYouRead(String title) {
+    return 'Because you read $title';
+  }
+
+  @override
+  String get connectionsTitle => 'How it connects';
+
+  @override
+  String get connectionsExplore => 'Explore connections';
+
+  @override
+  String connectionsMapLabel(String title, int count) {
+    return 'Connections of $title: $count articles. The list below names each one.';
+  }
+
+  @override
+  String get connPartOf => 'Part of';
+
+  @override
+  String get connIncludes => 'Includes';
+
+  @override
+  String get connCauses => 'Led to';
+
+  @override
+  String get connCausedBy => 'Caused by';
+
+  @override
+  String get connInfluenced => 'Influenced';
+
+  @override
+  String get connInfluencedBy => 'Influenced by';
+
+  @override
+  String get connCreatedBy => 'Made by';
+
+  @override
+  String get connCreated => 'Made';
+
+  @override
+  String get connLocatedIn => 'Found in';
+
+  @override
+  String get connLocationOf => 'Home to';
+
+  @override
+  String get connRelatedTo => 'Linked to';
+
+  @override
+  String get connectionsEmpty =>
+      'No links for this topic yet. Open the article to read it on its own.';
+
+  @override
+  String get connectionsOpenArticle => 'Open the article';
 }

@@ -24,6 +24,8 @@ class PrefsService {
   static const _activityKey = 'reader_activity';
   static const _reminderKey = 'reminder_minutes';
   static const _bilingualKey = 'bilingual_reading';
+  static const _uiLanguageKey = 'ui_language';
+  static const _historyKey = 'reading_history';
   static const _maxRecentSearches = 8;
 
   static const allKeys = {
@@ -42,6 +44,8 @@ class PrefsService {
     _activityKey,
     _reminderKey,
     _bilingualKey,
+    _uiLanguageKey,
+    _historyKey,
   };
 
   /// Keys tied to the signed-in user, wiped by session cleanup on sign-out.
@@ -169,6 +173,23 @@ class PrefsService {
   bool get bilingual => _prefs.getBool(_bilingualKey) ?? false;
 
   Future<void> setBilingual(bool value) => _prefs.setBool(_bilingualKey, value);
+
+  // App language -------------------------------------------------------------
+
+  /// 'en' or 'vi' chosen in Settings; null follows the device.
+  String? get uiLanguage => _prefs.getString(_uiLanguageKey);
+
+  Future<void> setUiLanguage(String? code) => code == null
+      ? _prefs.remove(_uiLanguageKey)
+      : _prefs.setString(_uiLanguageKey, code);
+
+  // Reading history ----------------------------------------------------------
+
+  /// This device's reading history as JSON (see HistoryEntry), newest first.
+  String? get historyJson => _prefs.getString(_historyKey);
+
+  Future<void> setHistoryJson(String? value) =>
+      value == null ? _prefs.remove(_historyKey) : _prefs.setString(_historyKey, value);
 
   // Session ------------------------------------------------------------------
 

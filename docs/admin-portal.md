@@ -86,19 +86,45 @@ cd admin && fvm flutter run -d chrome --dart-define=USE_EMULATORS=true
 
 - **Dashboard:** counts by status, published articles not yet reviewed, how
   many of the next 14 days have a Today pick, items waiting for review, and
-  recent changes.
+  recent changes. Since v2.0, a "Reading, last 7 days" card with anonymous
+  counts from the app: article views per day, the most read articles,
+  searches, the share that found nothing and the words that found nothing.
 - **Articles:** search (the same keywords the app's search uses, in either
   language), filter by status and category, and open the editor.
   - The editor covers title, summary, younger readers' text, the picture
     (upload, description, credit, and labels you place by clicking on the
     picture), sections, key facts, glossary, sources, related articles,
     extra search words and the credit line.
+  - Since v2.0: the kind of article (person, place, event …) and a subtitle;
+    blocks inside each section (callout, quote, list, infobox, table,
+    timeline; one item per line); and an id per source, so the text can cite
+    it as `[^id]` (readers see a number that jumps to the source).
+  - Since v2.0, review has three outcomes for an admin: **Publish**,
+    **Schedule** (pick a date and time; the `publishScheduledArticles`
+    function publishes it within 15 minutes), **Request changes** (back to
+    draft with a note the author sees as a banner) or **Reject** (archived,
+    with a note). Every save keeps a revision; the History card lists them
+    and **Restore** loads an older one into the editor (save to keep it).
+  - **Timeline and map** (v2.2): a start year (negative for BCE), an
+    optional end year and wording ("About 2560 BCE") put the article on the
+    app's Timeline; latitude, longitude and a place name put it on the Map.
+  - **How it connects** (v2.2): typed links to other articles (Part of,
+    Led to, Influenced, Made by, Found in, Linked to …). The other article
+    shows the opposite link, so add each once. Saving also writes
+    `connectionIds` so the app can find links from the other side.
+  - "Choose from library" in the picture section uses a picture from the
+    media library, filling in its description and credit.
   - The Checks panel applies the same rules as the content-package
     validator. Errors block saving, "Before publishing" items block
     publishing, and the rest are warnings, such as untranslated text or a
-    glossary word that isn't in the text.
+    glossary word that isn't in the text. Citations that name no source and
+    incomplete blocks block publishing. A warning says when Vietnamese
+    readers would get the English version (the article is shown in
+    Vietnamese only when title, summary and every section are translated).
 - **Categories:** drag to reorder Explore; edit title, description, icon and
-  colour. A category that is still in use can't be deleted.
+  colour. A category that is still in use can't be deleted. Since v2.2,
+  "Sits under" makes it a sub-subject of a top-level subject (one level);
+  sub-subjects show as chips on their subject's page.
 - **Quizzes:** questions with 2–6 answers.
   - Mark the correct answer, add an explanation, and optionally link an
     article ("Read more").
@@ -111,11 +137,31 @@ cd admin && fvm flutter run -d chrome --dart-define=USE_EMULATORS=true
 - **Field guides:** articles readers download for offline use. Mark one or two
   *Free* as a sample; the rest need Premium. Changing the article list raises
   the version, so readers with an older download are offered an update.
+- **Collections:** reading lists on a theme shown on Explore; readers can
+  save them and see how many they've read. Same draft → publish workflow.
 - **Today:** a month calendar. Pick a day's article, a teaser line and a quiz
   question. Empty days use the app's automatic rotation.
 - **Sources & packages:** credits shown on the app's About screen, and the
   packages imported with `tool/content_package`. Removing a package deletes
   everything it imported, through the `adminRemovePackage` Cloud Function.
+- **Quizzes, paths, collections, answers and field guides** (v2.2): the
+  same Request changes / Reject (with a note), Schedule and History as
+  articles.
+- **Review queue:** everything in review across articles, quizzes,
+  paths, answers, field guides and collections, oldest first, and drafts
+  sent back with a note.
+- **Home sections:** the featured article on Discover and up to 30 editors'
+  picks on Explore (admins). Trending and recently updated fill themselves.
+- **Translations:** each article's Vietnamese status (complete, partly done,
+  none) and whether the English changed since; updated on every save.
+- **Media library:** pictures with title, description, licence, credit and
+  source link. Licences that require credit can't be saved without one; only
+  complete entries can be picked in the editor. Removing an entry keeps the
+  file, since articles may still use it.
+- **Reader feedback:** "Report a problem" from the app, by status (new,
+  looking into it, fixed, no change needed) with an optional note.
+- **Audit log** (admins): role changes, package removals and scheduled
+  publishing, written by Cloud Functions.
 - **Users:** every account, with role and bookmark count. Roles change
   through the `adminSetUserRole` Cloud Function.
 

@@ -167,17 +167,10 @@ void main() {
     late PrefsService prefs;
     setUp(() async => prefs = await testPrefs());
 
-    testWidgets('shows the Vietnamese under the English, only where translated', (tester) async {
+    Future<void> pumpWith(WidgetTester tester, Map<String, dynamic> vi) async {
       final db = await seededFirestore();
       await db.collection('articles').doc('volcano').update({
-        'i18n': {
-          'vi': {
-            'summary': 'Về núi lửa.',
-            'sections': [
-              {'heading': 'Tổng quan'},
-            ],
-          },
-        },
+        'i18n': {'vi': vi},
       });
       await prefs.setBilingual(true);
       await tester.pumpWidget(testApp(const ArticlePage(articleId: 'volcano'), overrides: [
@@ -186,9 +179,29 @@ void main() {
         ...premiumOverrides(billing: ScriptedBilling(), remote: ScriptedRemote()),
       ]));
       await tester.pumpAndSettle();
-      expect(find.byType(SecondLanguageText), findsNWidgets(2));
+    }
+
+    testWidgets('shows the Vietnamese under the English when the article is translated', (tester) async {
+      await pumpWith(tester, {
+        'title': 'Núi lửa',
+        'summary': 'Về núi lửa.',
+        'sections': [
+          {'heading': 'Tổng quan', 'body': 'Nội dung núi lửa.'},
+        ],
+      });
+      expect(find.byType(SecondLanguageText), findsNWidgets(3));
       expect(find.textContaining('Về núi lửa.', findRichText: true), findsOneWidget);
       expect(find.textContaining('Tổng quan', findRichText: true), findsOneWidget);
+    });
+
+    testWidgets('a half-translated article is never mixed in', (tester) async {
+      await pumpWith(tester, {
+        'summary': 'Về núi lửa.',
+        'sections': [
+          {'heading': 'Tổng quan'},
+        ],
+      });
+      expect(find.byType(SecondLanguageText), findsNothing);
     });
 
     testWidgets('off by default', (tester) async {

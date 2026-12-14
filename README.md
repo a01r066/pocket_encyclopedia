@@ -14,6 +14,15 @@ publisher supplies, and is imported with its own credit line (see below).
 
 | Area | Where | Notes |
 |---|---|---|
+| Navigation & look (v2.0) | `core/routing/shell_scaffold.dart`, `core/theme/` | Discover · Explore · Search · Saved · Profile; editorial design tokens (`docs/design-system.md`); sidebar and reading column on wide screens |
+| Discover & Explore (v2.0) | `encyclopedia/presentation/pages/discover_page.dart`, `features/explore` | Featured article and Today on Discover; subjects, editors' picks, trending and recently updated on Explore |
+| Profile & settings (v2.0) | `features/profile` | Account, readers, Premium, settings (language, appearance, reading, notifications, privacy with account deletion), policy pages |
+| Reading library (v2.0) | `features/history`, `features/collections`, `bookmarks_page.dart` | History synced across devices (newest wins) with "continue where you left off"; editor-made collections; Saved tab with articles, collections and history |
+| Richer articles (v2.0) | `article_blocks.dart`, `article_block_view.dart`, `features/feedback` | Callouts, quotes, lists, infoboxes, tables, timelines; numbered citations; people/places/events; whole-article language rule; Report a problem |
+| Timeline and Map (v2.2) | `features/atlas`, `assets/maps/` | Dated articles in periods; places on an offline Equal Earth world map (Natural Earth outline, no map service) with a list view; "On the timeline / On the map" in articles |
+| Connections and offline (v2.2) | `connections_providers.dart`, `connections_page.dart`, `field_guides_providers.dart` | Typed links between articles shown from both sides with a walkable explorer; "Because you read …" on Discover; single articles saved on the device for offline reading (up to 50, no account) |
+| Reading counts (v2.0) | `features/usage`, `functions/src/stats.js` | Anonymous totals (views, searches, words that found nothing) batched to the `logUsage` function; trending list rebuilt daily |
+| Web reader (v2.0) | `web/`, `docs/web-reader.md` | The same app in the browser (`--dart-define=FLAVOR=…`) |
 | Topic browser | `features/encyclopedia` | Categories grid → article list → article |
 | Illustrated articles | `article_page.dart`, `labelled_illustration.dart` | Tappable image labels, key facts, “Keep exploring” trail, sources, visible review status |
 | Search | `features/search` | Topic names *and* questions (“Why do volcanoes erupt?”), debounced, ranked, recent searches |
@@ -35,11 +44,11 @@ publisher supplies, and is imported with its own credit line (see below).
 | Explore by picture | `features/pictures` | Grid of labelled pictures and a "find it" tapping game |
 | Side-by-side reading | `bilingual_providers.dart`, `article_page.dart` | English under Vietnamese (or the reverse), paragraph by paragraph |
 | Family report | `features/progress/presentation/pages/family_report_page.dart` | Each reader's week for parents, with a question to talk about |
-| Web sign-up | `web_onboarding/`, `functions/src/paypal.js` | Parents sign up and subscribe with PayPal on the web; Premium follows the account into the app. Setup: `docs/web-onboarding.md` |
+| Web sign-up | `premium/presentation/widgets/web_checkout.dart`, `functions/src/paypal.js` | In the web reader (`/family`), parents subscribe with PayPal; Premium follows the account into the app. Setup: `docs/web-onboarding.md` |
 | Link previews & contents | `article_preview_sheet.dart`, `article_page.dart` | Peek at related topics before leaving; jump-to-section sheet |
 | Auth | `features/auth` | Email/password; guest mode everywhere; `/account` requires sign-in |
 | L10n | `lib/l10n/*.arb`, `core/firestore/localized_json.dart` | English + Vietnamese UI; content shows `i18n.vi` on Vietnamese devices with per-string English fallback |
-| Admin portal | `admin/`, `functions/` | Flutter web portal for editors and admins: bilingual editors, publishing workflow, Today calendar, packages, roles. See `docs/admin-portal.md` |
+| Admin portal | `admin/`, `functions/` | Flutter web portal for editors and admins: bilingual editors, publishing workflow, Today calendar, packages, roles; since v2.0 review queue with request changes, scheduling, revisions, media library, translations, home sections, reader feedback and audit log. See `docs/admin-portal.md` |
 | Credits | `features/about`, `article_page.dart` | Credit line under each article; About lists every content source and the open-source licences |
 
 ## Architecture
@@ -182,16 +191,22 @@ after editing it.
 
 ## Tests
 
+Every push and pull request runs all of these on GitHub Actions
+(`.github/workflows/ci.yml`, see `docs/ci.md`).
+
 ```bash
 flutter analyze
-flutter test                            # 86 tests: unit, datasource (fake Firestore), widget, content
-cd firebase/rules-test && npm install && npm test   # 20 Firestore + Storage rules tests, incl. staff roles
-cd tool/content_package && npm test     # content-package validator and Firestore mapping
-cd functions && npm install && npm test # admin Cloud Functions on the emulators
-cd web_onboarding && npm ci && npm test  # web sign-up page helpers and translations
+flutter test                            # app: unit, datasource (fake Firestore), widget, content
+cd firebase/rules-test && npm ci && npm test        # Firestore + Storage rules, incl. staff roles
+cd tool/content_package && npm ci && npm test       # content-package validator and Firestore mapping
+cd functions && npm ci && npm run test:unit         # purchases, PayPal, SEO pages
+cd functions && PATH=$PWD/../firebase/rules-test/node_modules/.bin:$PATH npm test   # functions on the emulators
+cd tool/seed && npm ci && node seed.mjs --dry-run && npm test   # seed data is valid; data migrations
 cd admin && fvm flutter test            # admin portal: workflow + page tests
 cd admin/contract_test && fvm flutter test   # portal writes read correctly in the app (EN + VI)
 ```
+
+Before a release, go through `docs/release-checklist.md`.
 
 `test/content/seed_content_test.dart` loads the real `content.json` and checks
 that every suggested question on the Search tab finds the intended article,

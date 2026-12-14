@@ -1,6 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'article_blocks.dart';
 import 'reading_level.dart';
+import 'connection.dart';
+import 'when_where.dart';
+
+export 'article_blocks.dart';
+export 'connection.dart';
+export 'when_where.dart';
 
 part 'article.freezed.dart';
 
@@ -15,6 +22,12 @@ abstract class Article with _$Article {
     required String summary,
     /// Simpler summary for younger readers; falls back to [summary].
     String? juniorSummary,
+    @Default(ContentType.article) ContentType contentType,
+    /// One line under the title.
+    String? subtitle,
+    /// The language the reader asked for when this article isn't written in
+    /// it yet (the text shown is English); null otherwise.
+    String? missingLanguage,
     @Default(3) int readingMinutes,
     Illustration? hero,
     @Default([]) List<ArticleSection> sections,
@@ -24,11 +37,21 @@ abstract class Article with _$Article {
     @Default([]) List<GlossaryTerm> glossary,
     DateTime? publishedAt,
     DateTime? reviewedAt,
+    DateTime? updatedAt,
     String? reviewedBy,
     /// Credit shown under the article, e.g. "Text © 2026 Publisher".
     String? creditLine,
     /// Content source id; details are on the About screen.
     String? sourceId,
+
+    /// When it happened or lived (Timeline).
+    ArticleWhen? when,
+
+    /// Where it is (Map).
+    ArticlePlace? place,
+
+    /// Typed links set on this article (How it connects).
+    @Default([]) List<ArticleConnection> connections,
   }) = _Article;
 
   bool get isReviewed => reviewedAt != null;
@@ -76,12 +99,20 @@ abstract class ArticleSection with _$ArticleSection {
     required String body,
     /// Simpler text for younger readers; falls back to [body].
     String? juniorBody,
+    /// Numbered source markers in [body] / [juniorBody].
+    @Default([]) List<Citation> citations,
+    @Default([]) List<Citation> juniorCitations,
+    /// Quotes, lists, tables, callouts, infoboxes and timelines after the text.
+    @Default([]) List<ArticleBlock> blocks,
   }) = _ArticleSection;
 
-  String bodyFor(ReadingLevel level) =>
-      level == ReadingLevel.junior && (juniorBody?.isNotEmpty ?? false)
-          ? juniorBody!
-          : body;
+  bool _junior(ReadingLevel level) =>
+      level == ReadingLevel.junior && (juniorBody?.isNotEmpty ?? false);
+
+  String bodyFor(ReadingLevel level) => _junior(level) ? juniorBody! : body;
+
+  List<Citation> citationsFor(ReadingLevel level) =>
+      _junior(level) ? juniorCitations : citations;
 }
 
 /// A word explained when tapped in the article text.
@@ -106,5 +137,6 @@ abstract class Source with _$Source {
   const factory Source({
     required String title,
     String? url,
+    String? id,
   }) = _Source;
 }

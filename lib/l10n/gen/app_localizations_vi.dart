@@ -1026,4 +1026,634 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reportShowAnswer => 'Xem đáp án';
+
+  @override
+  String get tabDiscover => 'Hôm nay';
+
+  @override
+  String get tabProfile => 'Hồ sơ';
+
+  @override
+  String get seeAll => 'Xem tất cả';
+
+  @override
+  String discoverGreeting(String name) {
+    return 'Chào $name';
+  }
+
+  @override
+  String get discoverSubheading => 'Hôm nay có điều mới để cùng tò mò nè.';
+
+  @override
+  String get exploreFeatured => 'Nổi bật';
+
+  @override
+  String get exploreTrending => 'Được đọc nhiều tuần này';
+
+  @override
+  String get exploreRecentlyUpdated => 'Mới cập nhật';
+
+  @override
+  String get exploreEditorsPicks => 'Biên tập viên chọn';
+
+  @override
+  String get exploreMoreWays => 'Thêm cách khám phá';
+
+  @override
+  String get exploreQuizzesSubtitle =>
+      'Thử xem bạn biết gì, mỗi đáp án đều có giải thích.';
+
+  @override
+  String get exploreSectionEmpty => 'Chưa có gì ở đây. Hãy quay lại sau nhé.';
+
+  @override
+  String get profileFamilyGroup => 'Gia đình';
+
+  @override
+  String get profileReportSubtitle => 'Xem cả nhà đã đọc gì trong tuần';
+
+  @override
+  String get settingsTitle => 'Cài đặt';
+
+  @override
+  String get profileAboutGroup => 'Giới thiệu và chính sách';
+
+  @override
+  String get profileAboutSubtitle => 'Nguồn, ghi công và giấy phép';
+
+  @override
+  String profileVersion(String version) {
+    return 'Phiên bản $version';
+  }
+
+  @override
+  String get profileSignedOutTitle => 'Đọc liền mạch trên mọi thiết bị';
+
+  @override
+  String get profileSignedOutBody =>
+      'Người lớn có thể đăng nhập để lưu bài, giữ lịch sử đọc và Premium trên mọi thiết bị.';
+
+  @override
+  String get profileFamilyAccount => 'Tài khoản gia đình';
+
+  @override
+  String get profileManageAccount => 'Quản lý';
+
+  @override
+  String profileReadingNow(String name) {
+    return '$name đang đọc';
+  }
+
+  @override
+  String get profileSwitchReader => 'Chạm để đổi người đọc';
+
+  @override
+  String get profilePremiumOn => 'Premium đang bật';
+
+  @override
+  String get profilePremiumOff =>
+      'Thêm người đọc, mọi cẩm nang và lộ trình học';
+
+  @override
+  String get profilePremiumWeb =>
+      'Mua gói gia đình bằng PayPal, hoặc đăng nhập tài khoản đã có Premium';
+
+  @override
+  String get settingsLanguage => 'Ngôn ngữ';
+
+  @override
+  String get settingsReading => 'Đọc';
+
+  @override
+  String get settingsNotifications => 'Thông báo';
+
+  @override
+  String get settingsPrivacy => 'Quyền riêng tư';
+
+  @override
+  String get legalEditorialPolicy => 'Cách chúng tôi viết bài';
+
+  @override
+  String get legalSourcesPolicy => 'Nguồn thông tin của chúng tôi';
+
+  @override
+  String get legalCopyright => 'Bản quyền và ghi công';
+
+  @override
+  String get legalPrivacy => 'Quyền riêng tư';
+
+  @override
+  String get legalTerms => 'Điều khoản sử dụng';
+
+  @override
+  String get legalReadFull => 'Đọc bản đầy đủ';
+
+  @override
+  String get languageDevice => 'Ngôn ngữ của thiết bị';
+
+  @override
+  String get languageDeviceHint => 'Theo điện thoại hoặc trình duyệt';
+
+  @override
+  String get languageHint => 'Ngôn ngữ của ứng dụng và các bài viết.';
+
+  @override
+  String get languageArticlesNote =>
+      'Khi một bài chưa được viết bằng ngôn ngữ này, ứng dụng sẽ báo và đưa ra phiên bản hiện có.';
+
+  @override
+  String settingsReadingHint(String name) {
+    return 'Cài đặt đọc cho $name. Mỗi người đọc có mức đọc riêng.';
+  }
+
+  @override
+  String get settingsNotificationsHint =>
+      'Mỗi ngày một lời nhắc nhẹ nhàng, chỉ khi bạn bật.';
+
+  @override
+  String get privacyOnDeviceTitle => 'Trên thiết bị này';
+
+  @override
+  String get privacyOnDeviceBody =>
+      'Người đọc, mức đọc, chuỗi ngày đọc, báo cáo gia đình và tìm kiếm gần đây được lưu trên thiết bị này.';
+
+  @override
+  String get privacyAccountTitle => 'Khi có tài khoản gia đình';
+
+  @override
+  String get privacyAccountBody =>
+      'Bài đã lưu, lịch sử đọc và Premium được giữ cùng tài khoản để theo bạn sang thiết bị khác.';
+
+  @override
+  String get privacyNeverTitle => 'Không bao giờ';
+
+  @override
+  String get privacyNeverBody =>
+      'Không quảng cáo, không công cụ theo dõi quảng cáo, không phân tích của bên thứ ba và không bán thông tin cá nhân.';
+
+  @override
+  String get privacyClearSearches => 'Xoá tìm kiếm gần đây';
+
+  @override
+  String get privacySearchesCleared => 'Đã xoá tìm kiếm gần đây';
+
+  @override
+  String get deleteAccountTitle => 'Xoá tài khoản';
+
+  @override
+  String get deleteAccountSubtitle =>
+      'Xoá tài khoản và mọi dữ liệu đã lưu cùng nó';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Xoá tài khoản này?';
+
+  @override
+  String get deleteAccountConfirmBody =>
+      'Bài đã lưu, lịch sử đọc và chính tài khoản sẽ bị xoá. Không thể hoàn tác. Gói đăng ký không bị huỷ: hãy huỷ trong App Store, Google Play hoặc PayPal trước.';
+
+  @override
+  String get deleteAccountConfirm => 'Xoá';
+
+  @override
+  String get deleteAccountDone => 'Tài khoản của bạn đã được xoá';
+
+  @override
+  String historyContinueAt(int percent) {
+    return 'Đọc tiếp · $percent%';
+  }
+
+  @override
+  String collectionArticleCount(int count) {
+    return '$count bài';
+  }
+
+  @override
+  String get collectionsTitle => 'Bộ sưu tập';
+
+  @override
+  String get collectionsSubtitle =>
+      'Danh sách bài đọc theo chủ đề do biên tập viên chọn';
+
+  @override
+  String get collectionNotFound => 'Bộ sưu tập này không còn nữa.';
+
+  @override
+  String get collectionKicker => 'Bộ sưu tập';
+
+  @override
+  String collectionProgress(int done, int total) {
+    return 'Đã đọc $done/$total';
+  }
+
+  @override
+  String get collectionContinue => 'Đọc tiếp';
+
+  @override
+  String get collectionStart => 'Bắt đầu đọc';
+
+  @override
+  String get collectionSave => 'Lưu bộ sưu tập';
+
+  @override
+  String get collectionUnsave => 'Bỏ lưu';
+
+  @override
+  String get collectionSignInToSave =>
+      'Người lớn có thể đăng nhập để lưu bộ sưu tập.';
+
+  @override
+  String get collectionsBrowse => 'Xem các bộ sưu tập';
+
+  @override
+  String get historyFinished => 'Đã đọc xong';
+
+  @override
+  String historyProgress(int percent) {
+    return 'Đã đọc $percent%';
+  }
+
+  @override
+  String get savedArticlesTab => 'Bài viết';
+
+  @override
+  String get historyTitle => 'Lịch sử';
+
+  @override
+  String get savedCollectionsEmpty => 'Bộ sưu tập bạn lưu sẽ hiện ở đây.';
+
+  @override
+  String get historyEmpty => 'Bài bạn đã đọc sẽ hiện ở đây để bạn đọc tiếp.';
+
+  @override
+  String get historySynced =>
+      'Đồng bộ trên mọi thiết bị đăng nhập tài khoản này.';
+
+  @override
+  String get historyThisDevice =>
+      'Lưu trên thiết bị này. Đăng nhập để giữ trên mọi thiết bị.';
+
+  @override
+  String get historyClear => 'Xoá';
+
+  @override
+  String get historyClearTitle => 'Xoá lịch sử đọc?';
+
+  @override
+  String get historyClearBody =>
+      'Thao tác này xoá danh sách và vị trí đang đọc của từng bài, trên thiết bị này và trong tài khoản.';
+
+  @override
+  String get searchTitleSuggestions => 'Tiêu đề';
+
+  @override
+  String get searchResultsHeading => 'Kết quả';
+
+  @override
+  String get searchAllSubjects => 'Mọi chủ đề';
+
+  @override
+  String citationLabel(int number) {
+    return 'Nguồn $number';
+  }
+
+  @override
+  String get typeArticle => 'Bài viết';
+
+  @override
+  String get typePerson => 'Nhân vật';
+
+  @override
+  String get typePlace => 'Địa danh';
+
+  @override
+  String get typeEvent => 'Sự kiện';
+
+  @override
+  String get typeConcept => 'Khái niệm';
+
+  @override
+  String get typeOrganization => 'Tổ chức';
+
+  @override
+  String get typeSpecies => 'Loài';
+
+  @override
+  String get searchAllTypes => 'Mọi loại';
+
+  @override
+  String get feedbackReport => 'Báo lỗi';
+
+  @override
+  String get feedbackThanks => 'Cảm ơn bạn. Biên tập viên sẽ xem xét.';
+
+  @override
+  String get feedbackMistake => 'Có thông tin sai';
+
+  @override
+  String get feedbackUnclear => 'Khó hiểu';
+
+  @override
+  String get feedbackPicture => 'Lỗi hình ảnh';
+
+  @override
+  String get feedbackOther => 'Vấn đề khác';
+
+  @override
+  String get feedbackNote => 'Chúng tôi nên xem gì? (không bắt buộc)';
+
+  @override
+  String get feedbackNoteHint =>
+      'Vui lòng không ghi tên, email hay thông tin cá nhân khác.';
+
+  @override
+  String get feedbackSend => 'Gửi';
+
+  @override
+  String get articleNotInVietnamese =>
+      'Bài này chưa có bản tiếng Việt, nên bạn đang đọc bản tiếng Anh.';
+
+  @override
+  String get articleNotInLanguage =>
+      'Bài này chưa có bằng ngôn ngữ của bạn, nên bạn đang đọc bản tiếng Anh.';
+
+  @override
+  String get privacyCountsTitle => 'Số liệu ẩn danh';
+
+  @override
+  String get privacyCountsBody =>
+      'Để biết bài nào được đọc và tìm kiếm nào không có kết quả, ứng dụng gửi các con số tổng mà không kèm tài khoản, thiết bị hay thông tin người đọc: bài nào được mở, số lượt tìm kiếm, những từ đơn không tìm thấy gì (lưu trong 30 ngày), và ứng dụng chạy trên iPhone, Android hay web với ngôn ngữ nào. Báo cáo gửi qua “Báo lỗi” cũng không kèm thông tin tài khoản.';
+
+  @override
+  String get webPayIntro =>
+      'Premium gắn với tài khoản gia đình, nên cũng dùng được trong ứng dụng trên mọi điện thoại hoặc máy tính bảng bạn đăng nhập.';
+
+  @override
+  String get webPayAnnual => 'Gia đình, theo năm';
+
+  @override
+  String get webPayMonthly => 'Gia đình, theo tháng';
+
+  @override
+  String webPayPerYear(String price) {
+    return '$price/năm';
+  }
+
+  @override
+  String webPayPerMonth(String price) {
+    return '$price/tháng';
+  }
+
+  @override
+  String webPayTrialThen(int days, String price) {
+    return 'Miễn phí $days ngày, sau đó $price/năm';
+  }
+
+  @override
+  String webPaySave(int percent) {
+    return 'Tiết kiệm $percent%';
+  }
+
+  @override
+  String webPayTrialBadge(int days) {
+    return 'Miễn phí $days ngày';
+  }
+
+  @override
+  String get webPayAdult =>
+      'Tôi là bố mẹ hoặc người giám hộ, từ 18 tuổi trở lên, và tôi sẽ thanh toán gói này';
+
+  @override
+  String get webPaySignInBody =>
+      'Hãy đăng nhập hoặc tạo tài khoản gia đình trước. Premium sẽ gắn với tài khoản đó.';
+
+  @override
+  String get webPaySignIn => 'Đăng nhập hoặc tạo tài khoản';
+
+  @override
+  String webPaySignedInAs(String email) {
+    return 'Đã đăng nhập: $email';
+  }
+
+  @override
+  String get webPayBody =>
+      'Bạn sẽ xác nhận gói đăng ký trong PayPal, bằng số dư PayPal, tài khoản ngân hàng hoặc thẻ.';
+
+  @override
+  String get webPayRenew =>
+      'Tự động gia hạn cho đến khi bạn huỷ. Có thể huỷ bất cứ lúc nào trong PayPal trước kỳ thanh toán tiếp theo. Premium dành cho một tài khoản gia đình và tối đa 5 người đọc.';
+
+  @override
+  String get webPayChecking => 'Đang xác nhận với PayPal…';
+
+  @override
+  String get webPayNotReady => 'Trang này chưa được thiết lập thanh toán.';
+
+  @override
+  String webPayNotReadyDev(String list) {
+    return 'Thiếu cài đặt PayPal: $list. Xem docs/web-onboarding.md.';
+  }
+
+  @override
+  String get webPayLoadFailed =>
+      'Không tải được PayPal. Hãy kiểm tra kết nối và thử lại.';
+
+  @override
+  String get webPayDoneTitle => 'Premium đã bật!';
+
+  @override
+  String webPayDoneBody(String email) {
+    return 'Trên điện thoại hoặc máy tính bảng của bé, mở Pocket Encyclopedia, chạm nút tài khoản và đăng nhập bằng $email.';
+  }
+
+  @override
+  String webPayDoneTrial(int days) {
+    return 'Thời gian dùng thử kết thúc sau $days ngày. PayPal sẽ gửi email trước lần thanh toán đầu tiên.';
+  }
+
+  @override
+  String get webPayErrPayment =>
+      'Thanh toán chưa thành công. Bạn chưa bị trừ tiền.';
+
+  @override
+  String get webPayErrVerify =>
+      'PayPal đã chấp thuận nhưng chúng tôi chưa xác nhận được. Premium sẽ tự bật trong vài phút; bạn sẽ không bị trừ tiền hai lần.';
+
+  @override
+  String get webPayErrOtherAccount =>
+      'Gói đăng ký này thuộc về tài khoản khác.';
+
+  @override
+  String get webPayManage =>
+      'Quản lý hoặc huỷ bất cứ lúc nào trong tài khoản PayPal, mục Thanh toán tự động.';
+
+  @override
+  String get webSiteDescription =>
+      'Những bài viết có minh hoạ, được biên tập cẩn thận, cho trẻ ham tìm hiểu và người lớn cùng đọc. Bằng tiếng Anh và tiếng Việt.';
+
+  @override
+  String categoryPartOf(String subject) {
+    return 'Thuộc $subject';
+  }
+
+  @override
+  String searchShowMore(int count) {
+    return 'Xem thêm ($count bài nữa)';
+  }
+
+  @override
+  String get timelineTitle => 'Dòng thời gian';
+
+  @override
+  String get timelineSubtitle => 'Sự kiện và cuộc đời theo thứ tự';
+
+  @override
+  String get timelineEmpty =>
+      'Chưa có gì trên dòng thời gian. Bài viết sẽ xuất hiện khi biên tập viên thêm thời điểm.';
+
+  @override
+  String get timelineBce => 'TCN';
+
+  @override
+  String timelineBefore(String year) {
+    return 'Trước $year';
+  }
+
+  @override
+  String timelineSince(String year) {
+    return '$year đến nay';
+  }
+
+  @override
+  String get mapTitle => 'Bản đồ';
+
+  @override
+  String get mapSubtitle => 'Địa danh khắp thế giới';
+
+  @override
+  String get mapEmpty =>
+      'Chưa có địa điểm nào trên bản đồ. Bài viết sẽ xuất hiện khi biên tập viên thêm vị trí.';
+
+  @override
+  String get mapShowList => 'Xem dạng danh sách';
+
+  @override
+  String get mapShowMap => 'Xem bản đồ';
+
+  @override
+  String mapSemantics(int count) {
+    return 'Bản đồ thế giới với $count địa điểm. Dùng danh sách để xem từng nơi.';
+  }
+
+  @override
+  String mapHere(int count) {
+    return '$count bài viết ở đây';
+  }
+
+  @override
+  String get mapRead => 'Đọc';
+
+  @override
+  String get mapZoomHint => 'Chụm hoặc cuộn để phóng to. Chạm vào một chấm.';
+
+  @override
+  String get mapCredit =>
+      'Đường viền bản đồ: Natural Earth (phạm vi công cộng)';
+
+  @override
+  String get articleSeeOnTimeline => 'Trên dòng thời gian';
+
+  @override
+  String get articleSeeOnMap => 'Trên bản đồ';
+
+  @override
+  String articleWhen(String value) {
+    return 'Thời gian: $value';
+  }
+
+  @override
+  String articleWhere(String value) {
+    return 'Địa điểm: $value';
+  }
+
+  @override
+  String get offlineSave => 'Đọc ngoại tuyến';
+
+  @override
+  String get offlineSaved => 'Đã lưu trên máy';
+
+  @override
+  String get offlineSaving => 'Đang lưu…';
+
+  @override
+  String get offlineRemove => 'Xoá khỏi máy này';
+
+  @override
+  String offlineFull(int count) {
+    return 'Bạn có thể lưu tối đa $count bài trên máy. Hãy xoá bớt một bài trước.';
+  }
+
+  @override
+  String get offlineFailed => 'Chưa lưu được. Hãy kiểm tra kết nối và thử lại.';
+
+  @override
+  String get offlineTitle => 'Trên máy này';
+
+  @override
+  String get offlineHint => 'Đọc được khi không có mạng. Không cần tài khoản.';
+
+  @override
+  String becauseYouRead(String title) {
+    return 'Vì bạn đã đọc $title';
+  }
+
+  @override
+  String get connectionsTitle => 'Các mối liên hệ';
+
+  @override
+  String get connectionsExplore => 'Khám phá mối liên hệ';
+
+  @override
+  String connectionsMapLabel(String title, int count) {
+    return 'Các mối liên hệ của $title: $count bài. Danh sách bên dưới nêu từng bài.';
+  }
+
+  @override
+  String get connPartOf => 'Là một phần của';
+
+  @override
+  String get connIncludes => 'Bao gồm';
+
+  @override
+  String get connCauses => 'Dẫn đến';
+
+  @override
+  String get connCausedBy => 'Do';
+
+  @override
+  String get connInfluenced => 'Ảnh hưởng đến';
+
+  @override
+  String get connInfluencedBy => 'Chịu ảnh hưởng từ';
+
+  @override
+  String get connCreatedBy => 'Được tạo bởi';
+
+  @override
+  String get connCreated => 'Đã tạo ra';
+
+  @override
+  String get connLocatedIn => 'Nằm ở';
+
+  @override
+  String get connLocationOf => 'Là nơi có';
+
+  @override
+  String get connRelatedTo => 'Liên quan đến';
+
+  @override
+  String get connectionsEmpty =>
+      'Chủ đề này chưa có liên kết nào. Mở bài viết để đọc riêng nhé.';
+
+  @override
+  String get connectionsOpenArticle => 'Mở bài viết';
 }

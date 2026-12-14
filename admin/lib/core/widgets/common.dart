@@ -66,6 +66,7 @@ class StatusChip extends StatelessWidget {
     final (bg, fg) = switch (status) {
       ContentStatus.published => (AdminColors.positiveSoft, AdminColors.positive),
       ContentStatus.review => (AdminColors.warningSoft, AdminColors.warning),
+      ContentStatus.scheduled => (AdminColors.infoSoft, AdminColors.info),
       ContentStatus.archived => (AdminColors.muted, AdminColors.textFaint),
       ContentStatus.draft => (AdminColors.muted, AdminColors.textMuted),
     };
@@ -427,4 +428,83 @@ class ListEditor<T> extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Asks for a short note (e.g. what to change). Null when cancelled. With
+/// [optional] the note may be left empty (returns ''); otherwise the button
+/// stays off until something is written.
+Future<String?> askForNote(
+  BuildContext context, {
+  required String title,
+  required String hint,
+  required String action,
+  bool optional = false,
+}) =>
+    showDialog<String>(
+      context: context,
+      builder: (_) => _NoteDialog(title: title, hint: hint, action: action, optional: optional),
+    );
+
+class _NoteDialog extends StatefulWidget {
+  const _NoteDialog({required this.title, required this.hint, required this.action, required this.optional});
+  final String title;
+  final String hint;
+  final String action;
+  final bool optional;
+
+  @override
+  State<_NoteDialog> createState() => _NoteDialogState();
+}
+
+class _NoteDialogState extends State<_NoteDialog> {
+  // Owned by the dialog so it outlives the closing animation.
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = _controller.text.trim();
+    return AlertDialog(
+      title: Text(widget.title),
+      content: SizedBox(
+        width: 460,
+        child: TextField(
+          controller: _controller,
+          autofocus: true,
+          minLines: 3,
+          maxLines: 6,
+          maxLength: 1000,
+          decoration: InputDecoration(labelText: widget.hint),
+          onChanged: (_) => setState(() {}),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        FilledButton(
+          onPressed: widget.optional || text.isNotEmpty ? () => Navigator.pop(context, _controller.text.trim()) : null,
+          child: Text(widget.action),
+        ),
+      ],
+    );
+  }
+}
+
+/// Picks a date and time in the future. Null when cancelled.
+Future<DateTime?> pickFutureDateTime(BuildContext context) async {
+  final now = DateTime.now();
+  final date = await showDatePicker(
+    context: context,
+    firstDate: now,
+    lastDate: now.add(const Duration(days: 365)),
+    initialDate: now.add(const Duration(days: 1)),
+  );
+  if (date == null || !context.mounted) return null;
+  final time = await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 8, minute: 0));
+  if (time == null) return null;
+  return DateTime(date.year, date.month, date.day, time.hour, time.minute);
 }

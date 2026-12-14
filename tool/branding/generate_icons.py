@@ -84,6 +84,19 @@ def android_icons(res, legacy_svg, foreground_svg, with_background):
                  folder / "ic_launcher_background.png", opaque=True)
 
 
+def web_icons():
+    """Icons for the web reader (web/): favicon, PWA icons, maskable icons
+    with the art inside the safe circle on a brand-orange background."""
+    web = ROOT / "web"
+    save(render("app_icon_notext.svg", 32, 32), web / "favicon.png")
+    for px in (192, 512):
+        save(render("app_icon_notext.svg", px, px), web / "icons" / f"Icon-{px}.png", opaque=True)
+        art = render("android_foreground.svg", px, px)
+        bg = Image.new("RGBA", (px, px), (238, 106, 26, 255))
+        bg.alpha_composite(art)
+        save(bg, web / "icons" / f"Icon-maskable-{px}.png", opaque=True)
+
+
 def main():
     print("iOS app icons")
     ios_icon_set("AppIcon", "app_icon.svg")
@@ -115,6 +128,8 @@ def main():
     print("Store icons")
     save(render("app_icon.svg", 1024, 1024), ROOT / "assets/branding/store/app_store_1024.png", opaque=True)
     save(render("app_icon_notext.svg", 512, 512), ROOT / "assets/branding/store/play_store_512.png", opaque=True)
+    print("Web reader icons")
+    web_icons()
     print("Done.")
 
 

@@ -12,7 +12,19 @@
       },
       {
         "heading": "Kinds of clouds",
-        "body": "Puffy cumulus clouds look like cotton wool. Stratus clouds spread across the sky in flat grey sheets. Thin, wispy cirrus clouds float very high up, where it is cold enough for them to be made of ice."
+        "body": "Puffy cumulus clouds look like cotton wool. Stratus clouds spread across the sky in flat grey sheets. Thin, wispy cirrus clouds float very high up, where it is cold enough for them to be made of ice.",
+        "blocks": [
+          {
+            "id": "cloud-kinds",
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "Cumulus: puffy, like cotton wool",
+              "Stratus: flat grey sheets",
+              "Cirrus: thin, wispy and high up"
+            ]
+          }
+        ]
       },
       {
         "heading": "From cloud to rain",
@@ -73,7 +85,16 @@
           },
           {
             "heading": "Các loại mây",
-            "body": "Mây tích (cumulus) phồng lên như bông gòn. Mây tầng (stratus) trải khắp bầu trời thành những lớp phẳng màu xám. Mây ti (cirrus) mỏng như sợi tơ, trôi rất cao, nơi đủ lạnh để chúng được tạo thành từ băng."
+            "body": "Mây tích (cumulus) phồng lên như bông gòn. Mây tầng (stratus) trải khắp bầu trời thành những lớp phẳng màu xám. Mây ti (cirrus) mỏng như sợi tơ, trôi rất cao, nơi đủ lạnh để chúng được tạo thành từ băng.",
+            "blocks": [
+              {
+                "items": [
+                  "Mây tích: bồng bềnh như bông",
+                  "Mây tầng: những lớp xám phẳng",
+                  "Mây ti: mỏng, như sợi và ở rất cao"
+                ]
+              }
+            ]
           },
           {
             "heading": "Từ mây thành mưa",
@@ -106,6 +127,8 @@
     "readingMinutes": 2,
     "summary": "A rainbow appears when sunlight shines through raindrops and splits into a band of colours.",
     "juniorSummary": "When sunshine and rain meet, the sky can paint a stripe of colours called a rainbow.",
+    "contentType": "concept",
+    "subtitle": "Sunlight, raindrops and a band of colours",
     "hero": {
       "imageUrl": "https://example.com/rainbow.png",
       "altText": "A rainbow arching over two white clouds with rain falling on the right",
@@ -139,7 +162,16 @@
       },
       {
         "heading": "Where to look",
-        "body": "To see a rainbow, stand with the Sun behind you and rain in front of you. A rainbow is really a full circle, but the ground usually hides the bottom part. From an aeroplane you can sometimes see the whole ring."
+        "body": "To see a rainbow, stand with the Sun behind you and rain in front of you. A rainbow is really a full circle, but the ground usually hides the bottom part. From an aeroplane you can sometimes see the whole ring.",
+        "blocks": [
+          {
+            "id": "look-tip",
+            "type": "callout",
+            "tone": "tip",
+            "title": "Try it",
+            "text": "Stand with the sun behind you and look towards the rain."
+          }
+        ]
       },
       {
         "heading": "Double rainbows",
@@ -174,6 +206,15 @@
         "title": "Pocket Encyclopedia editorial team (original)"
       }
     ],
+    "connections": [
+      {
+        "type": "relatedTo",
+        "articleId": "clouds"
+      }
+    ],
+    "connectionIds": [
+      "clouds"
+    ],
     "searchTerms": [
       "rainbow",
       "cầu",
@@ -197,6 +238,7 @@
     "i18n": {
       "vi": {
         "title": "Cầu vồng",
+        "subtitle": "Ánh nắng, giọt mưa và một dải màu sắc",
         "summary": "Cầu vồng xuất hiện khi ánh nắng chiếu qua những giọt mưa và tách thành một dải nhiều màu sắc.",
         "juniorSummary": "Khi nắng và mưa gặp nhau, bầu trời có thể vẽ nên một dải màu gọi là cầu vồng.",
         "creditLine": "Nội dung và hình minh họa © 2026 Bách khoa bỏ túi",
@@ -226,7 +268,13 @@
           },
           {
             "heading": "Nhìn về đâu",
-            "body": "Muốn thấy cầu vồng, hãy đứng quay lưng về phía Mặt Trời và nhìn về phía có mưa. Cầu vồng thật ra là một vòng tròn trọn vẹn, nhưng mặt đất thường che mất phần dưới. Từ trên máy bay, đôi khi ta có thể thấy cả vòng tròn."
+            "body": "Muốn thấy cầu vồng, hãy đứng quay lưng về phía Mặt Trời và nhìn về phía có mưa. Cầu vồng thật ra là một vòng tròn trọn vẹn, nhưng mặt đất thường che mất phần dưới. Từ trên máy bay, đôi khi ta có thể thấy cả vòng tròn.",
+            "blocks": [
+              {
+                "title": "Thử xem",
+                "text": "Đứng quay lưng về phía mặt trời và nhìn về phía cơn mưa."
+              }
+            ]
           },
           {
             "heading": "Cầu vồng đôi",

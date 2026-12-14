@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/contrast.dart';
 import '../../../../core/routing/route_names.dart';
 import '../../../../l10n/l10n.dart';
 import '../../domain/entities/article.dart';
@@ -52,7 +53,9 @@ class _ArticlePreview extends ConsumerWidget {
                 if (category != null)
                   Text(
                     category.title,
-                    style: theme.textTheme.labelLarge?.copyWith(color: visual.color),
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: readableOn(visual.color, theme.colorScheme.surfaceContainerLow),
+                    ),
                   ),
                 const Spacer(),
                 Text(

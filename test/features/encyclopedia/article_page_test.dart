@@ -113,7 +113,22 @@ class _FakeRepo implements EncyclopediaRepository {
       const Right([]);
 
   @override
+  ResultFuture<List<Article>> getArticlesByCategories(List<String> categoryIds) async => const Right([]);
+
+  @override
+  ResultFuture<List<Article>> getDatedArticles() async => const Right([]);
+
+  @override
+  ResultFuture<List<Article>> getPlacedArticles() async => const Right([]);
+
+  @override
+  ResultFuture<List<Article>> getArticlesConnectedTo(String id) async => const Right([]);
+
+  @override
   ResultFuture<List<Article>> getPublishedArticles({int limit = 200}) async => const Right([volcano]);
+
+  @override
+  ResultFuture<List<Article>> getRecentlyUpdated({int limit = 12}) async => const Right([volcano]);
 }
 
 void main() {

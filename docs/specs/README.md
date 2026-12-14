@@ -2,6 +2,21 @@
 
 One file per feature. Status values: draft → approved → implemented.
 
+## v2.0 — Blueprint update (look, navigation, web reader)
+
+| Spec | Status |
+|---|---|
+| [Navigation, look, settings and the web reader](v2.0-navigation-and-look.md) | implemented |
+| [Reading library: history, collections, search filters](v2.0-reading-library.md) | implemented |
+| [Richer articles: blocks, citations, kinds, one language at a time, report a problem](v2.0-richer-articles.md) | implemented |
+| [CMS upgrades and anonymous reading counts](v2.0-cms-and-analytics.md) | implemented |
+| [Family plan in the web reader](v2.0-web-family-plan.md) | implemented |
+| [Launch readiness: CI, web SEO, related fallback, accessibility](v2.1-launch-readiness.md) | implemented |
+| [Sub-subjects, longer search results, data migrations](v2.2a-subjects-search-migrations.md) | implemented |
+| [Timeline and Map](v2.2b-timeline-and-map.md) | implemented |
+| [Connections, Because you read, single articles offline](v2.2c-connections-recommendations-offline.md) | implemented |
+| [Editor follow-ups: packages carry v2.x fields, review and history for all content](v2.2d-editor-follow-ups.md) | implemented |
+
 ## v1.6 — Family sign-up on the web
 
 | Spec | Status |

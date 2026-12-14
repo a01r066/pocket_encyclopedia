@@ -10,6 +10,7 @@ import '../../../core/model/content_status.dart';
 import '../../../core/model/display_language.dart';
 import '../../../core/widgets/common.dart';
 import '../../articles/domain/article_draft.dart';
+import '../../operations/operations_pages.dart';
 import '../data/dashboard_repository.dart';
 
 class DashboardPage extends ConsumerWidget {
@@ -55,6 +56,8 @@ class DashboardPage extends ConsumerWidget {
                     : Column(children: lists);
               },
             ),
+            const SizedBox(height: 24),
+            const UsageCard(),
           ],
         ),
       ),

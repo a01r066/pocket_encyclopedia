@@ -107,3 +107,94 @@ describe('removePackage', () => {
     await assert.rejects(removePackage(db, bucket, { actorUid: 'ada', packageId: '' }), { code: 'invalid-argument' });
   });
 });
+
+describe('deleteAccount', () => {
+  beforeEach(async () => {
+    await clearAuth();
+    await clearCollection('entitlements');
+    await clearCollection('purchaseLinks');
+    await auth.createUser({ uid: 'leaver', email: 'leaver@example.com' });
+    await auth.createUser({ uid: 'stayer', email: 'stayer@example.com' });
+    await db.doc('users/leaver/bookmarks/rainbows').set({ articleId: 'rainbows' });
+    await db.doc('users/leaver/history/rainbows').set({ articleId: 'rainbows' });
+    await db.doc('users/stayer/bookmarks/clouds').set({ articleId: 'clouds' });
+    await db.doc('entitlements/leaver').set({ active: true });
+    await db.doc('purchaseLinks/paypal:I-LEAVER').set({ uid: 'leaver' });
+    await db.doc('purchaseLinks/paypal:I-STAYER').set({ uid: 'stayer' });
+  });
+
+  test('removes the account, its data and links, and nobody else\'s', async () => {
+    const { deleteAccount } = await import('../src/account.js');
+    const result = await deleteAccount(auth, db, 'leaver');
+    assert.deepEqual(result, { deleted: true, purchaseLinks: 1 });
+    assert.equal((await db.collection('users/leaver/bookmarks').get()).size, 0);
+    assert.equal((await db.collection('users/leaver/history').get()).size, 0);
+    assert.equal((await db.doc('entitlements/leaver').get()).exists, false);
+    assert.equal((await db.doc('purchaseLinks/paypal:I-LEAVER').get()).exists, false);
+    assert.equal((await db.doc('purchaseLinks/paypal:I-STAYER').get()).exists, true);
+    assert.equal((await db.collection('users/stayer/bookmarks').get()).size, 1);
+    await assert.rejects(auth.getUser('leaver'), { code: 'auth/user-not-found' });
+    // Running it again is harmless.
+    assert.equal((await deleteAccount(auth, db, 'leaver')).deleted, true);
+  });
+});
+
+describe('usage stats and scheduling (v2.0)', () => {
+  beforeEach(async () => {
+    for (const c of ['articles', 'adminAudit']) await clearCollection(c);
+    const days = await db.collection('stats/daily/days').get();
+    await Promise.all(days.docs.map((d) => d.ref.delete()));
+    await db.doc('articles/volcanoes').set({ title: 'Volcanoes', status: 'published' });
+    await db.doc('articles/saturn').set({ title: 'Saturn', status: 'published' });
+    await db.doc('articles/secret').set({ title: 'Secret', status: 'draft' });
+  });
+
+  test('only counts survive: junk ids, long text and extra fields are dropped', async () => {
+    const { sanitizeUsage } = await import('../src/stats.js');
+    const u = sanitizeUsage({
+      views: { volcanoes: 3, 'Bad Id!': 2, saturn: 999 },
+      searches: 4, zeroResults: 9, zeroTerms: ['Dragons', 'my name is ann', 'x', 'dragons'],
+      platform: 'ios', language: 'vi', uid: 'someone', email: 'a@b.c',
+    });
+    assert.deepEqual(u, {
+      views: { volcanoes: 3, saturn: 50 }, searches: 4, zeroResults: 4, zeroTerms: ['dragons'],
+      platform: 'ios', language: 'vi',
+    });
+  });
+
+  test('batches add up per day; trending lists the most read published articles', async () => {
+    const { recordUsage, computeTrending } = await import('../src/stats.js');
+    const now = new Date('2026-12-10T10:00:00Z');
+    await recordUsage(db, { views: { volcanoes: 2, secret: 9 }, searches: 2, zeroResults: 1, zeroTerms: ['dragons'] }, now);
+    await recordUsage(db, { views: { volcanoes: 1, saturn: 5 }, searches: 1 }, now);
+    const day = (await db.doc('stats/daily/days/2026-12-10').get()).data();
+    assert.deepEqual(day.views, { volcanoes: 3, secret: 9, saturn: 5 });
+    assert.equal(day.totalViews, 17);
+    assert.equal(day.searches, 3);
+    assert.equal(day.zeroResults, 1);
+    assert.deepEqual(day.zeroTerms, { dragons: 1 });
+    const { articleIds } = await computeTrending(db, now);
+    assert.deepEqual(articleIds, ['saturn', 'volcanoes'], 'drafts never trend');
+    assert.deepEqual((await db.doc('stats/trending').get()).data().articleIds, ['saturn', 'volcanoes']);
+    // Zero-result words are forgotten after 30 days.
+    await computeTrending(db, new Date('2027-01-20T10:00:00Z'));
+    assert.equal((await db.doc('stats/daily/days/2026-12-10').get()).data().zeroTerms, undefined);
+  });
+
+  test('scheduled items publish themselves when their time comes', async () => {
+    const { publishScheduled } = await import('../src/stats.js');
+    const { Timestamp } = await import('firebase-admin/firestore');
+    await db.doc('articles/soon').set({ title: 'Soon', status: 'scheduled', scheduledAt: Timestamp.fromDate(new Date('2026-12-10T09:00:00Z')) });
+    await db.doc('articles/later').set({ title: 'Later', status: 'scheduled', scheduledAt: Timestamp.fromDate(new Date('2026-12-11T09:00:00Z')) });
+    await db.doc('quizzes/q-soon').set({ title: 'Quiz', status: 'scheduled', scheduledAt: Timestamp.fromDate(new Date('2026-12-10T08:00:00Z')) });
+    const { published } = await publishScheduled(db, new Date('2026-12-10T10:00:00Z'));
+    assert.deepEqual(published, ['articles/soon', 'quizzes/q-soon']);
+    assert.equal((await db.doc('quizzes/q-soon').get()).data().status, 'published');
+    const soon = (await db.doc('articles/soon').get()).data();
+    assert.equal(soon.status, 'published');
+    assert.equal(soon.updatedBy, 'scheduler');
+    assert.equal(soon.scheduledAt, undefined);
+    assert.ok(soon.publishedAt);
+    assert.equal((await db.doc('articles/later').get()).data().status, 'scheduled');
+  });
+});

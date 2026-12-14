@@ -90,25 +90,36 @@ Future<FakeFirebaseFirestore> importedFirestore() async {
 
 void main() {
   test(
-    'articles and categories read in Vietnamese with English fallback',
+    'articles are shown whole in one language: Vietnamese when fully translated, else English with a note',
     () async {
       final db = await importedFirestore();
       final vi = EncyclopediaRemoteDataSource(db, language: 'vi');
-      final article = (await vi.getArticle('rainbows')).toEntity();
-      expect(article.title, 'Cầu vồng');
+      // The fixture's Vietnamese has no summary: not fully translated.
+      var article = (await vi.getArticle('rainbows')).toEntity();
+      expect(article.title, 'Rainbows');
       expect(article.summary, 'Sunlight split by raindrops.');
+      expect(article.sections.single.body, 'Sunlight is a mix of colours.');
+      expect(article.missingLanguage, 'vi');
+      expect(article.creditLine, 'Text and illustrations © 2026 Pocket Encyclopedia');
+      expect((await vi.getCategories()).single.title, 'Thời tiết');
+
+      await db.doc('articles/rainbows').update({'i18n.vi.summary': 'Ánh nắng bị giọt mưa tách ra.'});
+      article = (await vi.getArticle('rainbows')).toEntity();
+      expect(article.title, 'Cầu vồng');
+      expect(article.summary, 'Ánh nắng bị giọt mưa tách ra.');
       expect(article.sections.single.body, 'Ánh nắng là hỗn hợp màu.');
       expect(article.glossary.single.term, 'giọt mưa');
+      expect(article.missingLanguage, isNull);
       expect(
         article.creditLine,
         'Nội dung và hình minh họa © 2026 Pocket Encyclopedia',
       );
       expect(article.sourceId, 'pocket-original');
-      expect((await vi.getCategories()).single.title, 'Thời tiết');
 
       final en = EncyclopediaRemoteDataSource(db);
       final enArticle = (await en.getArticle('rainbows')).toEntity();
       expect(enArticle.title, 'Rainbows');
+      expect(enArticle.missingLanguage, isNull);
       expect(
         enArticle.creditLine,
         'Text and illustrations © 2026 Pocket Encyclopedia',

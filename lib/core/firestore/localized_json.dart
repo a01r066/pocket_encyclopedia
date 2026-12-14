@@ -24,6 +24,7 @@ Map<String, dynamic> localizedJson(Map<String, dynamic> json, String language) {
 const _nonTextKeys = {
   'id',
   'categoryId',
+  'parentId',
   'status',
   'icon',
   'accent',
@@ -33,9 +34,13 @@ const _nonTextKeys = {
   'sourceId',
   'packageId',
   'relatedIds',
+  'connectionIds',
   'searchTerms',
   'coverUrl',
   'articleIds',
+  'contentType',
+  'type',
+  'tone',
 };
 
 Map<String, dynamic> _mergeMap(Map<String, dynamic> base, Map overlay) {
@@ -70,4 +75,34 @@ Object? _merge(Object? base, Object? overlay) {
     ];
   }
   return base;
+}
+
+/// Whether an article document is fully written in [language]: title,
+/// summary and every section's heading and text. English is always
+/// complete. Articles are shown whole in one language; a half-translated
+/// article is shown in English with a note, never mixed.
+bool isArticleTranslated(Map<String, dynamic> json, String language) {
+  if (language == 'en') return true;
+  final i18n = json['i18n'];
+  final overlay = i18n is Map ? i18n[language] : null;
+  if (overlay is! Map) return false;
+  bool filled(Object? v) => v is String && v.trim().isNotEmpty;
+  if (!filled(overlay['title']) || !filled(overlay['summary'])) return false;
+  final base = json['sections'];
+  final translated = overlay['sections'];
+  if (base is List && base.isNotEmpty) {
+    if (translated is! List || translated.length < base.length) return false;
+    for (var i = 0; i < base.length; i++) {
+      final t = translated[i];
+      if (t is! Map || !filled(t['heading']) || !filled(t['body'])) return false;
+    }
+  }
+  return true;
+}
+
+/// Article JSON in [language] when it is fully translated; otherwise the
+/// English text with `missingLanguage` set so the app can say so.
+Map<String, dynamic> localizedArticleJson(Map<String, dynamic> json, String language) {
+  if (isArticleTranslated(json, language)) return localizedJson(json, language);
+  return {...localizedJson(json, 'en'), 'missingLanguage': language};
 }

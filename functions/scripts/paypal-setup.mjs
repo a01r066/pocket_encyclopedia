@@ -100,5 +100,5 @@ PAYPAL_PLAN_ANNUAL=${annualPlan.id}
 PAYPAL_PLAN_MONTHLY=${monthlyPlan.id}
 PAYPAL_WEBHOOK_ID=${webhookId || '(run again with --webhook-url, or create it in the PayPal dashboard)'}
 
-and to web_onboarding/config/<flavor>.json: paypalClientId, plans.annual, plans.monthly, prices.
+and to lib/features/premium/domain/web_checkout.dart (dev or prod): clientId, planAnnual, planMonthly, prices.
 `);

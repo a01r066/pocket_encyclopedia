@@ -10,7 +10,7 @@
     "test": "firebase emulators:exec --only auth,firestore,storage --project demo-encyclopedia --config ../firebase.json 'node --test test/*.test.mjs'",
     "grant-role": "node scripts/grant-role.mjs",
     "emulator-seed": "node scripts/emulator-seed.mjs",
-    "test:unit": "node --test test/purchases.test.mjs test/paypal.test.mjs",
+    "test:unit": "node --test test/purchases.test.mjs test/paypal.test.mjs test/seo.test.mjs",
     "paypal-setup": "node scripts/paypal-setup.mjs"
   },
   "dependencies": {
