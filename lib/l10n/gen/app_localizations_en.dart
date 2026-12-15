@@ -22,9 +22,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSaved => 'Saved';
 
   @override
-  String get tabQuizzes => 'Quizzes';
-
-  @override
   String get exploreHeading => 'What would you like to explore?';
 
   @override
@@ -246,9 +243,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountTitle => 'Account';
 
   @override
-  String get accountTooltip => 'Account';
-
-  @override
   String accountSignedInAs(String email) {
     return 'Signed in as $email';
   }
@@ -447,11 +441,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadingArticle => 'Loading article';
-
-  @override
-  String readingProgress(int percent) {
-    return '$percent% read';
-  }
 
   @override
   String get readingLevelLabel => 'Reading level';
@@ -1586,16 +1575,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get articleSeeOnMap => 'On the map';
-
-  @override
-  String articleWhen(String value) {
-    return 'When: $value';
-  }
-
-  @override
-  String articleWhere(String value) {
-    return 'Where: $value';
-  }
 
   @override
   String get offlineSave => 'Read offline';

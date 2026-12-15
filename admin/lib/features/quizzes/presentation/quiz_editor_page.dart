@@ -8,10 +8,10 @@ import '../../../core/model/localized_text.dart';
 import '../../../core/model/slug.dart';
 import '../../../core/model/workflow.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/content_editor.dart';
 import '../../../core/widgets/workflow_widgets.dart';
 import '../data/quiz_codec.dart';
 import '../../../core/widgets/localized_field.dart';
-import '../../../core/widgets/unsaved_changes.dart';
 import '../../articles/presentation/widgets/article_picker.dart';
 import '../../categories/data/categories_repository.dart';
 import '../data/quizzes_repository.dart';
@@ -38,9 +38,7 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(unsavedChangesProvider.notifier).set(false);
-    });
+    reportUnsaved(this, ref, false);
     _load();
   }
 
@@ -72,9 +70,7 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
   void _update(QuizDraft next) {
     setState(() => _draft = next);
     final dirty = next != (_original ?? next.copyWith(title: LocalizedText.empty));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(unsavedChangesProvider.notifier).set(dirty);
-    });
+    reportUnsaved(this, ref, dirty);
   }
 
   List<String> _problems() => [
@@ -89,50 +85,41 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
       ];
 
   Future<void> _run(WorkflowAction action) async {
-    final problems = _problems();
-    if (problems.isNotEmpty) {
-      showError(context, problems.first);
-      return;
-    }
-    final extras = await askWorkflowExtras(context, action, what: 'quiz');
-    if (extras == null || !mounted) return;
-    setState(() => _saving = true);
-    try {
-      final repo = ref.read(quizzesRepositoryProvider);
-      await repo.save(edited: _draft, original: _original, staff: ref.read(currentStaffProvider), action: action, note: extras.note, scheduledAt: extras.at);
-      final saved = await repo.get(_draft.id);
-      ref.read(unsavedChangesProvider.notifier).set(false);
-      if (!mounted) return;
-      showDone(context, '${action == WorkflowAction.save ? 'Saved' : action.label} · ${_draft.title.en}');
-      if (_isNew) {
-        context.go(Paths.quiz(_draft.id));
-      } else {
-        setState(() {
-          _original = saved;
-          _draft = saved ?? _draft;
-        });
-      }
-    } catch (e) {
-      if (mounted) showError(context, e);
-    } finally {
-      if (mounted) setState(() => _saving = false);
+    final result = await runWorkflowSave(
+      context,
+      ref,
+      action: action,
+      problems: _problems(),
+      what: 'quiz',
+      label: _draft.title.en,
+      setSaving: (v) => setState(() => _saving = v),
+      save: (extras) async {
+        final repo = ref.read(quizzesRepositoryProvider);
+        await repo.save(edited: _draft, original: _original, staff: ref.read(currentStaffProvider), action: action, note: extras.note, scheduledAt: extras.at);
+        return repo.get(_draft.id);
+      },
+    );
+    if (result == null || !mounted) return;
+    if (_isNew) {
+      context.go(Paths.quiz(_draft.id));
+    } else {
+      setState(() {
+        _original = result.item;
+        _draft = result.item ?? _draft;
+      });
     }
   }
 
   Future<void> _delete() async {
-    if (!await confirm(context,
-        title: 'Delete "${_draft.title.en}"?',
-        message: 'Today picks that use this quiz will fall back to automatic.',
-        typeToConfirm: _draft.id)) {
-      return;
-    }
-    try {
-      await ref.read(quizzesRepositoryProvider).delete(_draft.id);
-      ref.read(unsavedChangesProvider.notifier).set(false);
-      if (mounted) context.go(Paths.quizzes);
-    } catch (e) {
-      if (mounted) showError(context, e);
-    }
+    final gone = await confirmAndDelete(
+      context,
+      ref,
+      title: 'Delete "${_draft.title.en}"?',
+      message: 'Today picks that use this quiz will fall back to automatic.',
+      id: _draft.id,
+      delete: () => ref.read(quizzesRepositoryProvider).delete(_draft.id),
+    );
+    if (gone && mounted) context.go(Paths.quizzes);
   }
 
   @override
@@ -143,26 +130,19 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
     final actions = allowedActions(staff, _original?.status, reviewable: false, schedulable: true);
     final editable = actions.contains(WorkflowAction.save);
     final categories = ref.watch(categoriesProvider).value ?? const [];
-    final theme = Theme.of(context);
     final problems = _problems();
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(32, 28, 40, 48),
       children: [
-        Row(
-          children: [
-            IconButton(onPressed: () => context.go(Paths.quizzes), icon: const Icon(Icons.arrow_back)),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(_isNew ? 'New quiz' : _draft.title.en, style: theme.textTheme.headlineMedium),
-            ),
-            if (_original != null) StatusChip(_original!.status),
-          ],
+        EditorHeader(
+          title: _isNew ? 'New quiz' : _draft.title.en,
+          onBack: () => context.go(Paths.quizzes),
+          status: _original?.status,
         ),
         const SizedBox(height: 20),
         if (_original != null) WorkflowBanner(stored: _original!.passthrough),
-        if (!editable)
-          const Card(child: Padding(padding: EdgeInsets.all(12), child: Text('Published quizzes can only be changed by an admin.'))),
+        if (!editable) const ReadOnlyNotice('Published quizzes can only be changed by an admin.'),
         SectionCard(
           title: 'Quiz',
           child: Column(
@@ -244,33 +224,13 @@ class _QuizEditorPageState extends ConsumerState<QuizEditorPage> {
             itemBuilder: (context, i, q, update) => _QuestionEditor(question: q, enabled: editable, onChanged: update),
           ),
         ),
-        SectionCard(
-          title: 'Save',
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final p in problems)
-                Text('• $p', style: TextStyle(color: theme.colorScheme.error)),
-              if (problems.isNotEmpty) const SizedBox(height: 8),
-              if (_saving) const LinearProgressIndicator(),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final a in actions)
-                    a == WorkflowAction.save || a == WorkflowAction.publish
-                        ? FilledButton(onPressed: _saving ? null : () => _run(a), child: Text(a.label))
-                        : OutlinedButton(onPressed: _saving ? null : () => _run(a), child: Text(a.label)),
-                  if (staff.isAdmin && _original != null)
-                    TextButton(
-                      style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
-                      onPressed: _saving ? null : _delete,
-                      child: const Text('Delete quiz'),
-                    ),
-                ],
-              ),
-            ],
-          ),
+        WorkflowActionsCard(
+          problems: problems,
+          saving: _saving,
+          actions: actions,
+          onRun: _run,
+          onDelete: canDelete(staff, _original) ? _delete : null,
+          deleteLabel: 'Delete quiz',
         ),
         if (_original != null)
           HistoryCard(

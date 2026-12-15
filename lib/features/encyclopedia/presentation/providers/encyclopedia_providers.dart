@@ -42,11 +42,6 @@ final categoryProvider = Provider.family<Category?, String>((ref, id) {
   return null;
 });
 
-/// Top-level subjects (Explore grid, search filters).
-final topCategoriesProvider = Provider<List<Category>>(
-  (ref) => (ref.watch(categoriesProvider).value ?? const <Category>[]).topLevel,
-);
-
 /// Sub-subjects of [id], in order.
 final subCategoriesProvider = Provider.family<List<Category>, String>(
   (ref, id) => (ref.watch(categoriesProvider).value ?? const <Category>[]).childrenOf(id),

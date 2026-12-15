@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/auth/staff.dart';
 import '../../../core/firebase/firebase_providers.dart';
 import '../../../core/firestore/content_history.dart';
-import '../../../core/firestore/staff_write.dart';
 import '../../../core/model/workflow.dart';
 import '../domain/guide_draft.dart';
 import 'guide_codec.dart';
@@ -50,32 +49,25 @@ class GuidesRepository {
     /// When a scheduled item publishes itself.
     DateTime? scheduledAt,
   }) async {
-    checkSchedule(action, scheduledAt);
-    final plan = planSave(
+    late GuideDraft draft;
+    await writeWithWorkflow(
+      db: _db,
+      ref: _col.doc(edited.id),
       staff: staff,
       action: action,
       current: original?.status,
       publishedAt: original?.publishedAt,
-      reviewed: false,
-      contentChanged: true,
-      reviewable: false,
-      schedulable: true,
+      isNew: original == null,
+      note: note,
+      scheduledAt: scheduledAt,
+      encode: (status) => GuideCodec.toDoc(
+        draft = edited.copyWith(
+          status: status,
+          publishedAt: original?.publishedAt,
+          version: nextVersion(edited, original),
+        ),
+      ),
     );
-    final draft = edited.copyWith(
-      status: plan.status,
-      publishedAt: original?.publishedAt,
-      version: nextVersion(edited, original),
-    );
-    final doc = stampedBy(staff, GuideCodec.toDoc(draft));
-    if (plan.stampPublishedAt) doc['publishedAt'] = FieldValue.serverTimestamp();
-    applyWorkflowExtras(doc, action: action, status: plan.status, staff: staff, note: note, scheduledAt: scheduledAt);
-    final ref = _col.doc(draft.id);
-    if (original == null) {
-      await createOnly(_db, ref, doc);
-    } else {
-      await ref.set(doc);
-    }
-    await recordRevision(ref, doc, staff, action);
     return draft;
   }
 

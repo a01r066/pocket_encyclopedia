@@ -8,10 +8,10 @@ import '../../../core/model/localized_text.dart';
 import '../../../core/model/slug.dart';
 import '../../../core/model/workflow.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/content_editor.dart';
 import '../../../core/widgets/workflow_widgets.dart';
 import '../data/collection_codec.dart';
 import '../../../core/widgets/localized_field.dart';
-import '../../../core/widgets/unsaved_changes.dart';
 import '../../articles/data/articles_repository.dart';
 import '../../articles/presentation/widgets/article_picker.dart';
 import '../data/collections_repository.dart';
@@ -42,9 +42,7 @@ class _CollectionEditorPageState extends ConsumerState<CollectionEditorPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(unsavedChangesProvider.notifier).set(false);
-    });
+    reportUnsaved(this, ref, false);
     _load();
   }
 
@@ -77,9 +75,7 @@ class _CollectionEditorPageState extends ConsumerState<CollectionEditorPage> {
   void _update(CollectionDraft next) {
     setState(() => _draft = next);
     final dirty = next != (_original ?? next.copyWith(title: LocalizedText.empty));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(unsavedChangesProvider.notifier).set(dirty);
-    });
+    reportUnsaved(this, ref, dirty);
   }
 
   List<String> _problems() => [
@@ -93,51 +89,42 @@ class _CollectionEditorPageState extends ConsumerState<CollectionEditorPage> {
       ];
 
   Future<void> _run(WorkflowAction action) async {
-    final problems = _problems();
-    if (problems.isNotEmpty) {
-      showError(context, problems.first);
-      return;
-    }
-    final extras = await askWorkflowExtras(context, action, what: 'collection');
-    if (extras == null || !mounted) return;
-    setState(() => _saving = true);
-    try {
-      final repo = ref.read(collectionsRepositoryProvider);
-      await repo.save(edited: _draft, original: _original, staff: ref.read(currentStaffProvider), action: action, note: extras.note, scheduledAt: extras.at);
-      final saved = await repo.get(_draft.id);
-      ref.read(unsavedChangesProvider.notifier).set(false);
-      if (!mounted) return;
-      showDone(context, '${action == WorkflowAction.save ? 'Saved' : action.label} · ${_draft.title.en}');
-      if (_isNew) {
-        context.go(Paths.collection(_draft.id));
-      } else {
-        setState(() {
-          _original = saved;
-          _draft = saved ?? _draft;
-        });
-      }
-    } catch (e) {
-      if (mounted) showError(context, e);
-    } finally {
-      if (mounted) setState(() => _saving = false);
+    final result = await runWorkflowSave(
+      context,
+      ref,
+      action: action,
+      problems: _problems(),
+      what: 'collection',
+      label: _draft.title.en,
+      setSaving: (v) => setState(() => _saving = v),
+      save: (extras) async {
+        final repo = ref.read(collectionsRepositoryProvider);
+        await repo.save(edited: _draft, original: _original, staff: ref.read(currentStaffProvider), action: action, note: extras.note, scheduledAt: extras.at);
+        return repo.get(_draft.id);
+      },
+    );
+    if (result == null || !mounted) return;
+    if (_isNew) {
+      context.go(Paths.collection(_draft.id));
+    } else {
+      setState(() {
+        _original = result.item;
+        _draft = result.item ?? _draft;
+      });
     }
   }
 
   Future<void> _delete() async {
-    if (!await confirm(context,
-        title: 'Delete "${_draft.title.en}"?',
-        message: 'Readers who downloaded it keep their copy until they remove it, '
+    final gone = await confirmAndDelete(
+      context,
+      ref,
+      title: 'Delete "${_draft.title.en}"?',
+      message: 'Readers who downloaded it keep their copy until they remove it, '
             'but it disappears from the app.',
-        typeToConfirm: _draft.id)) {
-      return;
-    }
-    try {
-      await ref.read(collectionsRepositoryProvider).delete(_draft.id);
-      ref.read(unsavedChangesProvider.notifier).set(false);
-      if (mounted) context.go(Paths.collections);
-    } catch (e) {
-      if (mounted) showError(context, e);
-    }
+      id: _draft.id,
+      delete: () => ref.read(collectionsRepositoryProvider).delete(_draft.id),
+    );
+    if (gone && mounted) context.go(Paths.collections);
   }
 
   Future<void> _addArticle() async {
@@ -146,12 +133,6 @@ class _CollectionEditorPageState extends ConsumerState<CollectionEditorPage> {
     if (a == null) return;
     _titles[a.id] = a.title.en;
     _update(_draft.copyWith(articleIds: [..._draft.articleIds, a.id]));
-  }
-
-  void _move(int from, int to) {
-    final ids = [..._draft.articleIds];
-    ids.insert(to, ids.removeAt(from));
-    _update(_draft.copyWith(articleIds: ids));
   }
 
   @override
@@ -168,22 +149,14 @@ class _CollectionEditorPageState extends ConsumerState<CollectionEditorPage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(32, 28, 40, 48),
       children: [
-        Row(
-          children: [
-            IconButton(onPressed: () => context.go(Paths.collections), icon: const Icon(Icons.arrow_back)),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(_isNew ? 'New collection' : _draft.title.en, style: theme.textTheme.headlineMedium),
-            ),
-            if (_original != null) StatusChip(_original!.status),
-          ],
+        EditorHeader(
+          title: _isNew ? 'New collection' : _draft.title.en,
+          onBack: () => context.go(Paths.collections),
+          status: _original?.status,
         ),
         const SizedBox(height: 20),
         if (_original != null) WorkflowBanner(stored: _original!.passthrough),
-        if (!editable)
-          const Card(
-              child: Padding(
-                  padding: EdgeInsets.all(12), child: Text('Published collections can only be changed by an admin.'))),
+        if (!editable) const ReadOnlyNotice('Published collections can only be changed by an admin.'),
         SectionCard(
           title: 'Collection',
           child: Column(
@@ -260,73 +233,25 @@ class _CollectionEditorPageState extends ConsumerState<CollectionEditorPage> {
                 style: theme.textTheme.bodySmall,
               ),
               const SizedBox(height: 8),
-              for (final (i, id) in ids.indexed)
-                ListTile(
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  leading: Text('${i + 1}.'),
-                  title: Text(_titles[id] ?? id),
-                  subtitle: _titles.containsKey(id) ? Text(id) : const Text('Not found'),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        tooltip: 'Move up',
-                        onPressed: editable && i > 0 ? () => _move(i, i - 1) : null,
-                        icon: const Icon(Icons.arrow_upward, size: 18),
-                      ),
-                      IconButton(
-                        tooltip: 'Move down',
-                        onPressed: editable && i < ids.length - 1 ? () => _move(i, i + 1) : null,
-                        icon: const Icon(Icons.arrow_downward, size: 18),
-                      ),
-                      IconButton(
-                        tooltip: 'Remove from collection',
-                        onPressed: editable
-                            ? () => _update(_draft.copyWith(articleIds: [...ids]..removeAt(i)))
-                            : null,
-                        icon: const Icon(Icons.close, size: 18),
-                      ),
-                    ],
-                  ),
-                ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: editable && ids.length < CollectionEditorPage.maxArticles ? _addArticle : null,
-                  icon: const Icon(Icons.add),
-                  label: const Text('Add article'),
-                ),
+              OrderedArticleList(
+                ids: ids,
+                titles: _titles,
+                editable: editable,
+                max: CollectionEditorPage.maxArticles,
+                removeTooltip: 'Remove from collection',
+                onChanged: (next) => _update(_draft.copyWith(articleIds: next)),
+                onAdd: _addArticle,
               ),
             ],
           ),
         ),
-        SectionCard(
-          title: 'Save',
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final p in problems) Text('• $p', style: TextStyle(color: theme.colorScheme.error)),
-              if (problems.isNotEmpty) const SizedBox(height: 8),
-              if (_saving) const LinearProgressIndicator(),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final a in actions)
-                    a == WorkflowAction.save || a == WorkflowAction.publish
-                        ? FilledButton(onPressed: _saving ? null : () => _run(a), child: Text(a.label))
-                        : OutlinedButton(onPressed: _saving ? null : () => _run(a), child: Text(a.label)),
-                  if (staff.isAdmin && _original != null)
-                    TextButton(
-                      style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
-                      onPressed: _saving ? null : _delete,
-                      child: const Text('Delete collection'),
-                    ),
-                ],
-              ),
-            ],
-          ),
+        WorkflowActionsCard(
+          problems: problems,
+          saving: _saving,
+          actions: actions,
+          onRun: _run,
+          onDelete: canDelete(staff, _original) ? _delete : null,
+          deleteLabel: 'Delete collection',
         ),
         if (_original != null)
           HistoryCard(

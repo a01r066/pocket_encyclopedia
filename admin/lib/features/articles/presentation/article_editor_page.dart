@@ -12,6 +12,7 @@ import '../../../core/model/search_terms.dart';
 import '../../../core/model/slug.dart';
 import '../../../core/model/workflow.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/content_editor.dart';
 import '../../../core/widgets/localized_field.dart';
 import '../../../core/widgets/unsaved_changes.dart';
 import '../../categories/data/categories_repository.dart';
@@ -47,9 +48,7 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
   void initState() {
     super.initState();
     // A fresh editor starts clean, whatever the last one left behind.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(unsavedChangesProvider.notifier).set(false);
-    });
+    reportUnsaved(this, ref, false);
     _load();
   }
 
@@ -80,9 +79,7 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
     setState(() => _draft = next);
     final baseline = _original ?? const ArticleDraft(id: '');
     final dirty = _isNew ? next.copyWith(id: '') != baseline : next != baseline;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(unsavedChangesProvider.notifier).set(dirty);
-    });
+    reportUnsaved(this, ref, dirty);
   }
 
   Future<void> _run(WorkflowAction action) async {
@@ -172,20 +169,15 @@ class _ArticleEditorPageState extends ConsumerState<ArticleEditorPage> {
   }
 
   Future<void> _delete() async {
-    final ok = await confirm(
+    final gone = await confirmAndDelete(
       context,
+      ref,
       title: 'Delete "${_draft.title.en}"?',
       message: 'This removes the article for everyone and can\'t be undone. Archiving hides it instead.',
-      typeToConfirm: _draft.id,
+      id: _draft.id,
+      delete: () => ref.read(articlesRepositoryProvider).delete(_draft.id),
     );
-    if (!ok || !mounted) return;
-    try {
-      await ref.read(articlesRepositoryProvider).delete(_draft.id);
-      ref.read(unsavedChangesProvider.notifier).set(false);
-      if (mounted) context.go(Paths.articles);
-    } catch (e) {
-      if (mounted) showError(context, e);
-    }
+    if (gone && mounted) context.go(Paths.articles);
   }
 
   Set<String>? _categoryIds() => ref.read(categoriesProvider).value?.map((c) => c.id).toSet();

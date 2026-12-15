@@ -4,7 +4,6 @@
   "tabExplore": "Explore",
   "tabSearch": "Search",
   "tabSaved": "Saved",
-  "tabQuizzes": "Quizzes",
   "exploreHeading": "What would you like to explore?",
   "exploreSubheading": "Pick a subject to start a trail.",
   "categoryArticlesEmpty": "No topics here yet — new ones are on the way.",
@@ -129,7 +128,6 @@
   "emailInvalid": "Enter a valid email address",
   "passwordTooShort": "Use at least 8 characters",
   "accountTitle": "Account",
-  "accountTooltip": "Account",
   "accountSignedInAs": "Signed in as {email}",
   "@accountSignedInAs": {
     "placeholders": {
@@ -207,14 +205,6 @@
   "surpriseMe": "Surprise me",
   "surpriseMeEmpty": "There's nothing to show yet. Check back soon!",
   "loadingArticle": "Loading article",
-  "readingProgress": "{percent}% read",
-  "@readingProgress": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "readingLevelLabel": "Reading level",
   "parentalGateTitle": "Ask a grown-up",
   "parentalGateBody": "This part is for parents. To continue, type the answer.",
@@ -939,22 +929,6 @@
   "mapCredit": "Map outline: Natural Earth (public domain)",
   "articleSeeOnTimeline": "On the timeline",
   "articleSeeOnMap": "On the map",
-  "articleWhen": "When: {value}",
-  "@articleWhen": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "articleWhere": "Where: {value}",
-  "@articleWhere": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "offlineSave": "Read offline",
   "offlineSaved": "On this device",
   "offlineSaving": "Saving…",

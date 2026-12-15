@@ -22,9 +22,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tabSaved => 'Đã lưu';
 
   @override
-  String get tabQuizzes => 'Đố vui';
-
-  @override
   String get exploreHeading => 'Hôm nay bạn muốn khám phá gì?';
 
   @override
@@ -243,9 +240,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get accountTitle => 'Tài khoản';
 
   @override
-  String get accountTooltip => 'Tài khoản';
-
-  @override
   String accountSignedInAs(String email) {
     return 'Đã đăng nhập: $email';
   }
@@ -443,11 +437,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get loadingArticle => 'Đang tải bài viết';
-
-  @override
-  String readingProgress(int percent) {
-    return 'Đã đọc $percent%';
-  }
 
   @override
   String get readingLevelLabel => 'Mức đọc';
@@ -1564,16 +1553,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get articleSeeOnMap => 'Trên bản đồ';
-
-  @override
-  String articleWhen(String value) {
-    return 'Thời gian: $value';
-  }
-
-  @override
-  String articleWhere(String value) {
-    return 'Địa điểm: $value';
-  }
 
   @override
   String get offlineSave => 'Đọc ngoại tuyến';

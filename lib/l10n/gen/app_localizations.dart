@@ -122,12 +122,6 @@ abstract class AppLocalizations {
   /// **'Saved'**
   String get tabSaved;
 
-  /// No description provided for @tabQuizzes.
-  ///
-  /// In en, this message translates to:
-  /// **'Quizzes'**
-  String get tabQuizzes;
-
   /// No description provided for @exploreHeading.
   ///
   /// In en, this message translates to:
@@ -493,12 +487,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account'**
   String get accountTitle;
-
-  /// No description provided for @accountTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Account'**
-  String get accountTooltip;
 
   /// No description provided for @accountSignedInAs.
   ///
@@ -877,12 +865,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading article'**
   String get loadingArticle;
-
-  /// No description provided for @readingProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% read'**
-  String readingProgress(int percent);
 
   /// No description provided for @readingLevelLabel.
   ///
@@ -2677,18 +2659,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On the map'**
   String get articleSeeOnMap;
-
-  /// No description provided for @articleWhen.
-  ///
-  /// In en, this message translates to:
-  /// **'When: {value}'**
-  String articleWhen(String value);
-
-  /// No description provided for @articleWhere.
-  ///
-  /// In en, this message translates to:
-  /// **'Where: {value}'**
-  String articleWhere(String value);
 
   /// No description provided for @offlineSave.
   ///

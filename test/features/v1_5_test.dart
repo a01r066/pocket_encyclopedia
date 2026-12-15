@@ -8,6 +8,7 @@ import 'package:pocket_encyclopedia/core/clock/clock.dart';
 import 'package:pocket_encyclopedia/core/storage/prefs_service.dart';
 import 'package:pocket_encyclopedia/features/encyclopedia/domain/entities/article.dart';
 import 'package:pocket_encyclopedia/features/encyclopedia/presentation/pages/article_page.dart';
+import 'package:pocket_encyclopedia/features/encyclopedia/presentation/widgets/second_language_text.dart';
 import 'package:pocket_encyclopedia/features/pictures/domain/find_it_game.dart';
 import 'package:pocket_encyclopedia/features/pictures/presentation/pages/find_it_page.dart';
 import 'package:pocket_encyclopedia/features/pictures/presentation/pages/pictures_page.dart';

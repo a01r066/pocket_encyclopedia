@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../auth/staff.dart';
 import '../model/content_status.dart';
 import '../model/workflow.dart';
+import 'staff_write.dart';
 
 /// Review notes, scheduling and revisions for quizzes, paths, collections,
 /// answers and field guides: the same behaviour articles have (v2.0), in
@@ -84,3 +85,44 @@ Stream<List<StoredRevision>> watchStoredRevisions(DocumentReference<Map<String, 
               snapshot: Map<String, dynamic>.from(d.data()['snapshot'] as Map? ?? const {}),
             ),
         ]);
+
+/// The whole save for one of those five kinds of item: plan the status,
+/// stamp the editor, apply the note and schedule, create or overwrite the
+/// document and record a revision.
+///
+/// [encode] gets the status the plan settled on and returns the document to
+/// write; it is called exactly once. Returns that status.
+Future<ContentStatus> writeWithWorkflow({
+  required FirebaseFirestore db,
+  required DocumentReference<Map<String, dynamic>> ref,
+  required Staff staff,
+  required WorkflowAction action,
+  required ContentStatus? current,
+  required Timestamp? publishedAt,
+  required bool isNew,
+  required Map<String, dynamic> Function(ContentStatus status) encode,
+  String? note,
+  DateTime? scheduledAt,
+}) async {
+  checkSchedule(action, scheduledAt);
+  final plan = planSave(
+    staff: staff,
+    action: action,
+    current: current,
+    publishedAt: publishedAt,
+    reviewed: false,
+    contentChanged: true,
+    reviewable: false,
+    schedulable: true,
+  );
+  final doc = stampedBy(staff, encode(plan.status));
+  if (plan.stampPublishedAt) doc['publishedAt'] = FieldValue.serverTimestamp();
+  applyWorkflowExtras(doc, action: action, status: plan.status, staff: staff, note: note, scheduledAt: scheduledAt);
+  if (isNew) {
+    await createOnly(db, ref, doc);
+  } else {
+    await ref.set(doc);
+  }
+  await recordRevision(ref, doc, staff, action);
+  return plan.status;
+}
